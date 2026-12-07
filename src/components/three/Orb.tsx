@@ -7,7 +7,7 @@ import { live, subscribe } from '@/lib/store';
 
 const COLORS = ['#2B3BFF', '#2B3BFF', '#0A0A0A', '#FF5A1F', '#7C8BFF'];
 
-function Particles({ count }: { count: number }) {
+function Particles({ count, pour }: { count: number; pour: boolean }) {
   const points = useRef<THREE.Points>(null);
   const { viewport, camera } = useThree();
   const data = useMemo(() => {
@@ -33,12 +33,13 @@ function Particles({ count }: { count: number }) {
       }
       home.set([x, y, z], i * 3);
       // Start scattered so it "pours" into shape.
-      pos.set([x * 3 + (Math.random() - 0.5) * 2, y * 3 + 2 + Math.random(), z * 3], i * 3);
+      if (pour) pos.set([x * 2.2 + (Math.random() - 0.5) * 1.5, y * 2.2 + 1.5 + Math.random(), z * 2.2], i * 3);
+      else pos.set([x, y, z], i * 3);
       c.set(COLORS[i % COLORS.length]);
       col.set([c.r, c.g, c.b], i * 3);
     }
     return { home, pos, vel, col };
-  }, [count]);
+  }, [count, pour]);
 
   const pointer = useRef({ x: 0, y: 0, px: 0, py: 0, active: false });
   const tmp = useMemo(() => new THREE.Vector3(), []);
@@ -102,7 +103,7 @@ function Particles({ count }: { count: number }) {
   );
 }
 
-export default function Orb() {
+export default function Orb({ pour = false }: { pour?: boolean }) {
   const [on, setOn] = useState(false);
   const [small, setSmall] = useState(false);
   useEffect(() => {
@@ -121,7 +122,7 @@ export default function Orb() {
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       eventPrefix="client"
     >
-      <Particles count={small ? 1800 : 3600} />
+      <Particles count={small ? 1800 : 3600} pour={pour} />
     </Canvas>
   );
 }

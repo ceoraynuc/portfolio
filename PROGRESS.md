@@ -1,0 +1,54 @@
+# Redesign loop log (7 Dec 2026)
+
+Method: plan → build → test → re-plan, per Rayyan's rules.
+
+## Plan
+
+Goal: replace the static site with the two briefs on `docs/design-reference` (DESIGN_BRIEF.md + LOOP_STYLE.md): few words, no scrollbar, scenes that move instead of the page, all real content.
+
+Steps and how each is tested:
+
+1. Next.js static export + Netlify config → `npm run build` produces `out/` with all old URLs.
+2. Portrait cut-out → visual check of the PNG.
+3. 18 scenes on one fixed stage scrubbed by scroll → headless screenshots at every scene, 1440×900 and 390×844.
+4. Input → real wheel, keys, touch swipes, nav links, focus, in Playwright.
+5. Reduced motion → emulated `prefers-reduced-motion`.
+6. Recordings → Playwright video converted to MP4.
+
+## Loop 1
+
+Built everything. Tests found:
+
+- The colour wipe sat behind the hero photo (scenes had no stacking context) → `isolation: isolate` per scene.
+- Skill chips showed before their burst → from-states applied at build.
+- The outline draw was invisible: `vector-effect: non-scaling-stroke` breaks `pathLength` dashes → removed on that path.
+- The orb canvas was measured while its parent was scaled (60% size) → R3F `resize={{ offsetSize: true }}`.
+- Work cards too small; phone mock-up showed a blank screenshot; hello gaps too thin.
+
+## Loop 2
+
+- Touch swipes did nothing on phones: hidden R3F canvases forced `pointer-events: auto` / `touch-action: none` over the whole screen → no pointer events inside hidden scenes, `touch-action: pan-y` on the orb.
+- Phone: role chips overlapped the name, chips clipped at the edges, email and wordmark too wide → fixed.
+- 98 KB render-blocking CSS from the full Chinese font → 1 KB two-glyph subset.
+- Scroll length shortened (0.62 viewport per timeline unit on desktop, 0.75 on phones).
+
+## Loop 3
+
+- Nav targets landed mid-animation in About, Journey, Stack, Together, Contact → targets moved to rest points.
+- Work heading overlapped the first card → card space fades in after the heading leaves.
+- Stack hover preview flashed at the top-left corner → positioned on enter.
+- Orb starts formed; "Reset" pours it.
+
+## Final checks (all on the built `out/` folder)
+
+- Wheel from top to bottom visits all 18 scenes in order; touch swipes (390×844) visit all 18 in order.
+- No scrollbar (`scrollbar-width: none`, 0 px gutter) on desktop and phone.
+- Keys: Page Down, arrows, Home, End move through scenes.
+- Nav links Work, Lab, Stack, About, Contact and "Hire me" land on their scenes; mobile menu works.
+- Copy email → "Copied"; sound toggle → `aria-pressed=true`; map items switch the map.
+- Orb Runner starts, page scroll is locked while playing, Esc pauses.
+- Focusing a link in an off-screen scene brings it on screen.
+- Reduced motion: all 18 scenes visible as a normal page.
+- No console errors. Remaining console warning: `THREE.Clock` deprecation, printed by @react-three/fiber itself.
+
+Not covered: real iOS Safari / Android Chrome devices (only emulated), and frame rate on real GPUs (headless uses software WebGL).

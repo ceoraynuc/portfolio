@@ -3,7 +3,6 @@ import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource/instrument-serif/latin-400-italic.css';
 import '@fontsource/instrument-serif/latin-400.css';
 import '@fontsource/noto-naskh-arabic/arabic-700.css';
-import '@fontsource/noto-sans-sc/700.css';
 import './globals.css';
 
 const url = 'https://ceorayyan.netlify.app/';

@@ -170,11 +170,11 @@ export function initMotion(): Api {
   const w0 = 15.9;
   const wd = 0.8;
   scene('work', 15.0, 15.9 + P * wd + 0.3, w0 + 0.1);
-  fromTo('.work__head', { y: 40, opacity: 0 }, { y: 0, opacity: 1 }, 15.25, 0.35);
-  to('.work__head', { y: -30, opacity: 0 }, 15.75, 0.3);
+  fromTo('.work__head', { y: 40, opacity: 0 }, { y: 0, opacity: 1 }, 15.2, 0.3);
+  to('.work__head', { y: -30, opacity: 0 }, 15.7, 0.25);
   const proxy = { v: 0 };
   tl.fromTo(proxy, { v: 0 }, { v: P - 1, duration: (P - 1) * wd, onUpdate: () => { live.work = proxy.v; }, immediateRender: false }, w0 + 0.2);
-  fromTo('.work__space', { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1 }, 15.3, 0.5);
+  fromTo('.work__space', { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1 }, 15.8, 0.4);
   fromTo('.work__dots', { opacity: 0, x: -20 }, { opacity: 1, x: 0 }, 15.6, 0.3);
   const items = $$('.work__item');
   const dots = $$('.work__dots li');
@@ -208,14 +208,14 @@ export function initMotion(): Api {
 
   /* ---------------- 10 · Lab ---------------- */
   const l0 = g0 + 2.1;
-  scene('lab', l0, l0 + 2.5, l0 + 0.7);
+  scene('lab', l0, l0 + 2.5, l0 + 0.8);
   fromTo('.lab__copy > *', { y: 40, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.07 }, l0 + 0.1, 0.45);
   fromTo('.arena', { scale: 0.9, opacity: 0, rotationX: 12 }, { scale: 1, opacity: 1, rotationX: 0, ease: 'power2.out' }, l0 + 0.2, 0.5);
   to('.lab', { opacity: 0, y: -40 }, l0 + 2.1, 0.35);
 
   /* ---------------- 11 · Stack ---------------- */
   const k0 = l0 + 2.35;
-  scene('stack', k0, k0 + 3.0, k0 + 0.8);
+  scene('stack', k0, k0 + 3.0, k0 + 1.0);
   fromTo('.stack__inner > .eyebrow, .stack__inner > .h-l, .stats > span', { y: 40, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.06 }, k0 + 0.1, 0.4);
   fromTo('.stack__row', { y: 30, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.04 }, k0 + 0.35, 0.5);
   tl.to('.stack__inner', {
@@ -226,7 +226,7 @@ export function initMotion(): Api {
 
   /* ---------------- 12 · About ---------------- */
   const a0 = k0 + 2.6;
-  scene('about', a0, a0 + 2.4, a0 + 1.0);
+  scene('about', a0, a0 + 2.4, a0 + 1.45);
   fromTo('.mono__disc', { scale: 0.5, opacity: 0, transformOrigin: '50% 50%' }, { scale: 1, opacity: 1, ease: 'back.out(1.4)' }, a0 + 0.3, 0.4);
   fromTo('.mono__ring', { strokeDashoffset: 1 }, { strokeDashoffset: 0, stagger: 0.15 }, a0 + 0.4, 0.7);
   fromTo('.mono__glyph', { strokeDashoffset: 1 }, { strokeDashoffset: 0, stagger: 0.2 }, a0 + 0.6, 0.7);
@@ -236,7 +236,7 @@ export function initMotion(): Api {
 
   /* ---------------- 13 · Journey ---------------- */
   const j0 = a0 + 2.15;
-  scene('journey', j0, j0 + 2.6, j0 + 0.7);
+  scene('journey', j0, j0 + 2.6, j0 + 1.0);
   fromTo('.s-journey .h-l', { y: 40, opacity: 0 }, { y: 0, opacity: 1 }, j0 + 0.1, 0.35);
   fromTo('.jr__col .eyebrow', { opacity: 0 }, { opacity: 1 }, j0 + 0.25, 0.3);
   fromTo('.jr__row', { x: -30, opacity: 0 }, { x: 0, opacity: 1, stagger: 0.05 }, j0 + 0.3, 0.6);
@@ -248,7 +248,7 @@ export function initMotion(): Api {
 
   /* ---------------- 14 · Places ---------------- */
   const m0 = j0 + 2.4;
-  scene('places', m0, m0 + 2.9, m0 + 0.6);
+  scene('places', m0, m0 + 2.9, m0 + 0.8);
   fromTo('.s-map', { opacity: 0 }, { opacity: 1 }, m0, 0.3);
   fromTo('.map__copy > *', { y: 40, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.07 }, m0 + 0.1, 0.4);
   fromTo('.map__frame', { y: 60, opacity: 0, rotationX: 10 }, { y: 0, opacity: 1, rotationX: 0 }, m0 + 0.2, 0.5);
@@ -275,13 +275,13 @@ export function initMotion(): Api {
   fromTo('.s-cta', { clipPath: 'circle(0% at 50% 50%)' }, { clipPath: 'circle(150% at 50% 50%)', ease: 'power1.in' }, c0 - 0.2, 0.5);
 
   /* ---------------- 16 · Together ---------------- */
-  scene('together', c0 - 0.2, c0 + 1.6, c0 + 0.5);
+  scene('together', c0 - 0.2, c0 + 1.6, c0 + 0.75);
   fromTo('.s-cta > *', { y: 50, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08 }, c0 + 0.1, 0.45);
   fromTo('.s-contact', { yPercent: 100 }, { yPercent: 0, ease: 'power2.inOut' }, c0 + 1.2, 0.45);
 
   /* ---------------- 17 · Contact ---------------- */
   const t0 = c0 + 1.2;
-  scene('contact', t0, t0 + 2.2, t0 + 0.8);
+  scene('contact', t0, t0 + 2.2, t0 + 1.3);
   fromTo('.s-contact .eyebrow, .s-contact .h-l', { y: 40, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08 }, t0 + 0.35, 0.35);
   fromTo('.giant', { clipPath: 'inset(0 100% 0 0)', x: -40 }, { clipPath: 'inset(0 0% 0 0)', x: 0, ease: 'power2.out' }, t0 + 0.5, 0.5);
   fromTo('.s-contact .pill, .cols > div', { y: 30, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.06 }, t0 + 0.7, 0.45);
@@ -297,7 +297,7 @@ export function initMotion(): Api {
 
   /* ---------------- Drive it ---------------- */
   const total = tl.duration();
-  const UNIT = () => Math.max(520, vh() * (small() ? 0.85 : 0.72));
+  const UNIT = () => Math.max(480, vh() * (small() ? 0.75 : 0.62));
   const spacer = $('.spacer');
   const sizeSpacer = () => { spacer.style.height = `${total * UNIT() + vh()}px`; };
   sizeSpacer();
@@ -372,7 +372,7 @@ export function initMotion(): Api {
   const onResize = () => ScrollTrigger.refresh();
   window.addEventListener('orientationchange', onResize);
   // Small hook for automated tests / screenshots.
-  (window as unknown as { __ra: unknown }).__ra = { marks, total, yFor, tl, ranges: ranges.map((r) => ({ id: r.id, start: r.start, end: r.end })) };
+  (window as unknown as { __ra: unknown }).__ra = { marks, total, yFor, tl, lenis, ranges: ranges.map((r) => ({ id: r.id, start: r.start, end: r.end })) };
   html.classList.add('motion-ready');
   emit();
 

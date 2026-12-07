@@ -122,6 +122,13 @@ export default function Site() {
   const [preview, setPreview] = useState<number | null>(null);
   const [orbKey, setOrbKey] = useState(0);
   const previewRef = useRef<HTMLDivElement>(null);
+  const orbSeen = useRef(false);
+  const [calmMode, setCalmMode] = useState(false);
+  useEffect(() => setCalmMode(document.documentElement.classList.contains('calm')), []);
+  // 3D loads lazily: the orb mounts only when its scene is close (or on the static, reduced-motion page).
+  const orbNear = useLive(() => ['skills', 'apps', 'intro', 'process'].includes(live.scene));
+  const orbReady = orbNear || orbSeen.current || calmMode;
+  if (orbReady) orbSeen.current = true;
   const navApi = useRef<{ go: (id: string) => void } | null>(null);
 
   useEffect(() => {
@@ -138,6 +145,13 @@ export default function Site() {
       cleanup?.();
     };
   }, []);
+
+  const movePreview = (x: number, y: number) => {
+    const el = previewRef.current;
+    if (!el) return;
+    const px = Math.min(x + 24, window.innerWidth - 260);
+    el.style.transform = `translate3d(${px}px, ${Math.max(70, y - 80)}px, 0) rotate(-4deg)`;
+  };
 
   const go = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault();
@@ -311,7 +325,7 @@ export default function Site() {
           </div>
           <div className="intro__orb">
             <div className="orb" data-orb>
-              <Orb key={orbKey} />
+              {orbReady && <Orb key={orbKey} pour={orbKey > 0} />}
             </div>
             <div className="orb__ui">
               <span>Move to stir</span>
@@ -409,12 +423,9 @@ export default function Site() {
             <ul className="stack__list">
               {stack.map((s, i) => (
                 <li key={s.name} className="stack__row" tabIndex={0}
-                  onMouseEnter={() => setPreview(i)} onMouseLeave={() => setPreview(null)}
-                  onFocus={() => setPreview(i)} onBlur={() => setPreview(null)}
-                  onMouseMove={(e) => {
-                    const el = previewRef.current;
-                    if (el) el.style.transform = `translate3d(${e.clientX + 24}px, ${e.clientY - 80}px, 0) rotate(-4deg)`;
-                  }}>
+                  onMouseEnter={(e) => { movePreview(e.clientX, e.clientY); setPreview(i); sfx.tick(); }} onMouseLeave={() => setPreview(null)}
+                  onFocus={(e) => { const r = e.currentTarget.getBoundingClientRect(); movePreview(r.right - 280, r.top); setPreview(i); }} onBlur={() => setPreview(null)}
+                  onMouseMove={(e) => movePreview(e.clientX, e.clientY)}>
                   <span className="stack__icon" aria-hidden="true">{s.icon}</span>
                   <span className="stack__text"><b>{s.name}</b><small>{s.note}</small></span>
                   <span className="stack__tag">{s.tag}</span>
@@ -504,6 +515,7 @@ export default function Site() {
             {copied ? 'Copied' : 'Copy email'}
           </button>
           <dl className="cols">
+            <div><dt>Email</dt><dd><a href={`mailto:${person.email}`}>{person.email}</a></dd></div>
             <div><dt>Call</dt><dd><a href={person.phoneHref}>{person.phone}</a></dd></div>
             <div><dt>GitHub</dt><dd><a href={person.github} target="_blank" rel="noopener noreferrer">{person.githubLabel}</a></dd></div>
             <div><dt>LinkedIn</dt><dd><a href={person.linkedin} target="_blank" rel="noopener noreferrer">{person.linkedinLabel}</a></dd></div>

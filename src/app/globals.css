@@ -3,6 +3,9 @@
    One visual system: cool paper, true black, cobalt accent (italic serif words),
    ember for the colour wipe, lemon for dark-scene highlights.
    ========================================================================== */
+/* Only the two glyphs of 你好 (Noto Sans SC Bold, OFL), subset so the intro stays light. */
+@font-face { font-family: 'Hello SC'; src: url('/fonts/hello-sc.woff2') format('woff2'); font-weight: 700; font-display: swap; unicode-range: U+4F60, U+597D; }
+
 :root {
   --paper: #ecedef;
   --paper-2: #f7f7f8;
@@ -19,7 +22,7 @@
   --night-2: #0c0c0e;
   --line: rgba(0, 0, 0, 0.12);
   --line-d: rgba(255, 255, 255, 0.12);
-  --sans: 'Archivo Variable', 'Noto Naskh Arabic', 'Noto Sans SC', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sans: 'Archivo Variable', 'Noto Naskh Arabic', 'Hello SC', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
   --gut: clamp(16px, 6vw, 96px);
   --bar-h: 64px;
@@ -145,6 +148,9 @@ html:not(.motion) .spacer { display: none; }
 html.motion .stage { position: fixed; inset: 0; overflow: hidden; }
 html.motion .scene { position: absolute; inset: 0; overflow: hidden; isolation: isolate; }
 html.motion.motion-ready .scene:not(.is-live) { opacity: 0 !important; pointer-events: none; }
+html.motion .scene:not(.is-live) * { pointer-events: none !important; }
+.work__space, .work__space * { pointer-events: none !important; }
+.orb canvas { touch-action: pan-y !important; }
 html.motion:not(.motion-ready) .scene:not(#hello) { opacity: 0 !important; pointer-events: none; }
 html.motion #hello { z-index: 5; }
 
@@ -170,7 +176,7 @@ html:not(.motion) .hello__bars, html:not(.motion) .hello__bg, html:not(.motion) 
 html:not(.motion) .hello__words { position: static; }
 .hello__w { grid-area: 1 / 1; position: relative; white-space: nowrap; }
 .hello__w[lang='ur'], .hello__w[lang='ar'], .hello__w[lang='pnb'] { font-family: 'Noto Naskh Arabic', var(--sans); font-weight: 700; letter-spacing: 0; line-height: 1.4; }
-.hello__w[lang='zh'] { font-family: 'Noto Sans SC', var(--sans); font-weight: 700; letter-spacing: 0; }
+.hello__w[lang='zh'] { font-family: 'Hello SC', var(--sans); font-weight: 700; letter-spacing: 0; }
 .hello__w:not(:first-child) { opacity: 0; }
 html:not(.motion) .hello__w:not(:first-child) { display: none; }
 .hello__w.is-glitch { animation: jolt 0.3s steps(2) both; }
@@ -460,11 +466,11 @@ html:not(.motion) .s-cta { min-height: 90svh; }
 /* ---------- 17 · Contact ---------- */
 .s-contact { padding: max(calc(var(--bar-h) + 60px), 16svh) var(--gut) 40px; display: flex; flex-direction: column; align-items: flex-start; }
 html:not(.motion) .s-contact { min-height: 100svh; }
-.giant { display: block; margin: 30px 0 22px; font-size: min(8vw, 150px); font-weight: 800; font-stretch: 92%; letter-spacing: -0.045em; line-height: 1; white-space: nowrap; transition: color 0.25s; }
+.giant { display: block; margin: 30px 0 22px; font-size: min(7.1vw, 140px); font-weight: 800; font-stretch: 92%; letter-spacing: -0.045em; line-height: 1; white-space: nowrap; transition: color 0.25s; }
 .giant:hover { color: var(--cobalt); }
-.cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; width: 100%; margin-top: auto; padding-top: 30px; border-top: 1px solid var(--line); }
+.cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; width: 100%; margin-top: auto; padding-top: 30px; border-top: 1px solid var(--line); }
 .cols dt { font-size: 12px; font-weight: 600; color: var(--mute); margin-bottom: 6px; }
-.cols dd { font-size: clamp(15px, 1.3vw, 19px); font-weight: 650; }
+.cols dd { font-size: clamp(15px, 1.3vw, 19px); font-weight: 650; overflow-wrap: anywhere; }
 .cols a:hover { color: var(--cobalt); }
 
 /* ---------- 18 · Footer ---------- */
@@ -473,7 +479,7 @@ html:not(.motion) .s-foot { min-height: 80svh; }
 .foot__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: center; }
 .foot__links { display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 15px; color: rgba(255, 255, 255, 0.7); }
 .foot__links a:hover { color: #fff; }
-.wordmark { margin: auto 0; text-align: center; font-size: 21vw; font-weight: 900; font-stretch: 105%; letter-spacing: -0.04em; line-height: 0.8; }
+.wordmark { margin: auto 0; text-align: center; font-size: 19vw; font-weight: 900; font-stretch: 105%; letter-spacing: -0.04em; line-height: 0.8; }
 .wordmark span { color: var(--cobalt); }
 .foot__base { display: flex; justify-content: space-between; font-size: 13px; color: rgba(255, 255, 255, 0.5); }
 .foot__base a:hover { color: #fff; }
@@ -558,6 +564,7 @@ html:not(.motion) .s-foot { min-height: 80svh; }
 
   .giant { font-size: 6.4vw; letter-spacing: -0.035em; }
   .cols { grid-template-columns: 1fr 1fr; gap: 18px; }
+  .cols > div:first-child { grid-column: 1 / -1; }
   .wordmark { font-size: 18vw; }
   .foot__links { gap: 8px 18px; font-size: 14px; }
 }
