@@ -7,6 +7,10 @@ import Hero from './components/Hero';
 import Ring from './components/Ring';
 import Aliph from './components/Aliph';
 import About from './components/About';
+import Intro from './components/Intro';
+import Marquee from './components/Marquee';
+import Programs from './components/Programs';
+import Wipe from './components/Wipe';
 import Locations from './components/Locations';
 import Stories from './components/Stories';
 import Donate, { GetInvolved } from './components/Donate';
@@ -47,19 +51,17 @@ export default function App() {
 
     const ctx = gsap.context(() => {
       if (reduced) return;
-      gsap.from('.hero__title .line > span', { yPercent: 110, duration: 1.1, ease: 'power4.out', stagger: 0.09, delay: 0.1 });
-      gsap.from('.hero .reveal', { y: 24, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.1, delay: 0.4 });
-      gsap.from('.hero__object', { scale: 0.9, opacity: 0, duration: 1.4, ease: 'power3.out', delay: 0.2 });
+      const d0 = document.body.classList.contains('intro-on') ? 1.8 : 0;
+      gsap.from('.hero__title .line > span', { yPercent: 110, duration: 1.1, ease: 'power4.out', stagger: 0.09, delay: d0 + 0.1 });
+      gsap.from('.hero .reveal', { y: 24, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.1, delay: d0 + 0.4 });
+      gsap.from('.hero__object', { scale: 0.9, opacity: 0, duration: 1.4, ease: 'power3.out', delay: d0 + 0.2 });
       gsap.utils.toArray<HTMLElement>('main section:not(.hero) .h2').forEach((h) => {
         gsap.from(h, { y: 40, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 88%' } });
       });
-      gsap.utils.toArray<HTMLElement>('.program, .icard, .aliph__row, .place, .cols > div').forEach((el) => {
+      gsap.utils.toArray<HTMLElement>('.icard, .bento__card, .place, .cols > div, .timeline__item, .vm__card, .stat').forEach((el) => {
         gsap.from(el, { y: 30, opacity: 0, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%' } });
       });
-      gsap.utils.toArray<SVGPathElement>('.monogram .draw').forEach((p, i) => {
-        const len = p.getTotalLength();
-        gsap.fromTo(p, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.6, delay: i * 0.2, ease: 'power2.inOut', scrollTrigger: { trigger: '.monogram', start: 'top 75%' } });
-      });
+      gsap.fromTo('.timeline', { '--line': 0 }, { '--line': 1, ease: 'none', scrollTrigger: { trigger: '.timeline', start: 'top 70%', end: 'bottom 60%', scrub: true } });
       gsap.to('.giant', { scrollTrigger: { trigger: '.footer', start: 'top bottom', end: 'bottom bottom', scrub: true }, letterSpacing: '0.02em', yPercent: -6 });
     });
 
@@ -97,6 +99,7 @@ export default function App() {
 
   return (
     <>
+      <Intro />
       <a className="skip" href="#main">Skip to content</a>
       <div className="concept-strip" role="note">
         Unofficial student concept by Rayyan Ahmed — not affiliated with The Citizens Foundation. Visit <a href="https://www.tcf.org.pk/" target="_blank" rel="noopener noreferrer">tcf.org.pk</a>
@@ -104,9 +107,12 @@ export default function App() {
       <TopBar />
       <main id="main">
         <Hero />
+        <Marquee />
+        <About />
+        <Wipe />
+        <Programs />
         <Ring />
         <Aliph />
-        <About />
         <Locations />
         <Stories />
         <GetInvolved />

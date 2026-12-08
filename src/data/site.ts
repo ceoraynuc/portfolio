@@ -130,3 +130,13 @@ export const INVOLVED: { name: string; text: string; url: string }[] = [
   { name: 'Fundraise for TCF', text: 'Start your own fundraising page on TCF’s official platform.', url: 'https://fundraise.tcfglobal.org/' },
   { name: 'Careers at TCF', text: 'Teaching and office roles across Pakistan.', url: 'https://careers.tcf.org.pk/' },
 ];
+
+export const TIMELINE: { year: string; title: string; text: string; src: SourceKey }[] = [
+  { year: '1995', title: 'Six citizens, one idea', text: 'Founded in Karachi by Mushtaq Chhapra, Ateed Riaz, Ahsan M. Saleem, Hamid Jafar, Rashid Abdulla and Arshad Abdulla.', src: 'ssir' },
+  { year: '1996', title: 'The first five schools', text: 'Five schools open in Karachi’s katchi abadis, built with the founders’ own money. About 800 children enrol.', src: 'ssir' },
+  { year: '2004–05', title: 'Aagahi begins', text: 'Adult literacy classes for out-of-school girls and women start in TCF schools.', src: 'tcfCommunity' },
+  { year: '2014', title: 'Ramon Magsaysay Award', text: 'TCF is honoured with what is often called Asia’s Nobel Prize.', src: 'rmaward' },
+  { year: '2016', title: 'TCF College & government schools', text: 'A college pilot launches in Karachi, and TCF starts running adopted government schools.', src: 'dawnCollege' },
+  { year: '2017', title: 'UNESCO Confucius Prize', text: 'Aagahi wins the UNESCO Confucius Prize for Literacy.', src: 'tcfCommunity' },
+  { year: 'Today', title: '2,342 school units', text: '343,000 students across Sindh, Punjab, KP, Balochistan and AJK.', src: 'tcfHome' },
+];

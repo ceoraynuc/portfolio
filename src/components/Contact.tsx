@@ -40,8 +40,8 @@ export default function Contact() {
   return (
     <section className="contact" id="contact" aria-labelledby="contact-title">
       <div className="container">
-        <p className="eyebrow">Contact</p>
-        <h2 id="contact-title" className="h2">Say <em className="accent">hello.</em></h2>
+        <p className="kicker"><span className="mono">09</span> Contact</p>
+        <h2 id="contact-title" className="h2">Say <em className="serif">hello.</em></h2>
         <a className="contact__big" href={CONTACT.phoneHref}>{CONTACT.phone}</a>
         <div className="contact__copy">
           <CopyPill text={CONTACT.phone} label="Copy the number" />
@@ -56,7 +56,7 @@ export default function Contact() {
         <p className="tiny muted">TCF’s publicly listed contact details, from <a href={SOURCES.tcfContact.url} target="_blank" rel="noopener noreferrer">tcf.org.pk/contact-us</a>. This concept site doesn’t answer messages — TCF does.</p>
 
         <form className="cform" onSubmit={send} aria-labelledby="cform-title">
-          <h3 id="cform-title" className="h3">Write to <em className="accent">TCF</em></h3>
+          <h3 id="cform-title" className="h3">Write to <em className="serif">TCF</em></h3>
           <p className="tiny muted">This form opens your own email app with a message to {CONTACT.email}. Nothing is sent from this site.</p>
           <div className="cform__row">
             <label>Your name<input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" /></label>
@@ -70,7 +70,7 @@ export default function Contact() {
             </label>
           </div>
           <label>Message<textarea required rows={4} value={msg} onChange={(e) => setMsg(e.target.value)} /></label>
-          <button type="submit" className="pill pill--red pill--lg">Open in my email app <Arrow /></button>
+          <button type="submit" className="pill pill--green pill--lg">Open in my email app <Arrow /></button>
         </form>
       </div>
     </section>
@@ -86,7 +86,7 @@ export function Footer() {
             <h2 id="footer-title" className="sr-only">About this site</h2>
             <Mark size={40} />
             <p className="footer__notice">Unofficial student concept by Rayyan Ahmed — not affiliated with The Citizens Foundation. Visit <a href="https://www.tcf.org.pk/" target="_blank" rel="noopener noreferrer">tcf.org.pk</a>.</p>
-            <a className="pill pill--red" href="https://www.tcf.org.pk/donate/" target="_blank" rel="noopener noreferrer">Donate on tcf.org.pk <ExtIcon /></a>
+            <a className="pill pill--sun" href="https://www.tcf.org.pk/donate/" target="_blank" rel="noopener noreferrer">Donate on tcf.org.pk <ExtIcon /></a>
           </div>
           <nav aria-label="Footer">
             <a href="#about">Our story</a><a href="#five-cs">5Cs</a><a href="#aliph">ALIPH</a><a href="#campuses">Campuses</a>

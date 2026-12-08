@@ -54,8 +54,8 @@ export default function Ring() {
     <section className="ring" id="five-cs" ref={section} aria-labelledby="ring-title">
       <div className="ring__pin">
         <div className="ring__copy">
-          <p className="eyebrow">The 5Cs</p>
-          <h2 id="ring-title" className="h2">The 5Cs of <em className="accent">quality education.</em></h2>
+          <p className="kicker"><span className="mono">03</span> The 5Cs</p>
+          <h2 id="ring-title" className="h2">The 5Cs of <em className="serif">quality education.</em></h2>
           <p className="muted ring__intro">TCF defines quality education through five Cs. Scroll — or pick one — to walk the circle.</p>
           <div className="ring__step" aria-live="polite">
             <span className="ring__count">0{step + 1} / 0{FIVE_CS.length}</span>

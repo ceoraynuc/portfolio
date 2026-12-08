@@ -10,101 +10,65 @@ const ICONS: Record<string, JSX.Element> = {
   leaf: <path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14zm0 0l8-8" />,
 };
 
-function Icon({ name }: { name: string }) {
+const fmt = (n: number) => n.toLocaleString('en-US');
+
+/** Digits roll into place like an odometer when the number scrolls into view. */
+function Rolling({ value }: { value: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [go, setGo] = useState(prefersReducedMotion());
+  useEffect(() => {
+    if (go) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setGo(true); io.disconnect(); } }, { threshold: 0.5 });
+    io.observe(ref.current!);
+    return () => io.disconnect();
+  }, [go]);
+  const chars = fmt(value).split('');
   return (
-    <svg viewBox="0 0 24 24" className="aliph__icon" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-      {ICONS[name]}
-    </svg>
+    <span className="roll" ref={ref} aria-hidden="true">
+      {chars.map((c, i) => /\d/.test(c) ? (
+        <span className="roll__col" key={i}>
+          <span className="roll__strip" style={{ transform: `translateY(${go ? -Number(c) * 10 : 0}%)`, transitionDelay: `${i * 70}ms` }}>
+            {Array.from({ length: 10 }, (_, d) => <span key={d}>{d}</span>)}
+          </span>
+        </span>
+      ) : <span key={i}>{c}</span>)}
+    </span>
   );
 }
 
-const fmt = (n: number) => n.toLocaleString('en-US');
-
-function Counter({ value }: { value: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const [shown, setShown] = useState(prefersReducedMotion() ? value : 0);
-  useEffect(() => {
-    if (prefersReducedMotion()) return;
-    const el = ref.current!;
-    let raf = 0;
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      io.disconnect();
-      const t0 = performance.now(), dur = 1600;
-      const tick = (t: number) => {
-        const p = Math.min(1, (t - t0) / dur);
-        setShown(Math.round(value * (1 - Math.pow(1 - p, 3))));
-        if (p < 1) raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
-    }, { threshold: 0.4 });
-    io.observe(el);
-    return () => { io.disconnect(); cancelAnimationFrame(raf); };
-  }, [value]);
-  return <span ref={ref} aria-hidden="true">{fmt(shown)}</span>;
-}
-
 export default function Aliph() {
-  const [hover, setHover] = useState<number | null>(null);
-  const card = useRef<HTMLDivElement>(null);
-  const listRef = useRef<HTMLDivElement>(null);
-
-  const onMove = (e: React.PointerEvent) => {
-    if (!card.current || !listRef.current) return;
-    const r = listRef.current.getBoundingClientRect();
-    card.current.style.transform = `translate(${e.clientX - r.left + 24}px, ${e.clientY - r.top - 90}px)`;
-  };
-
   return (
     <section className="dark aliph" id="aliph" aria-labelledby="aliph-title">
       <div className="container">
-        <p className="eyebrow">Values · ALIPH</p>
-        <h2 id="aliph-title" className="h2">Five letters, <em className="accent">one character.</em></h2>
-
         <div className="stats" role="list" aria-label="TCF in numbers">
           {STATS.map((s) => (
             <div className="stat" role="listitem" key={s.label}>
-              <span className="stat__num">
-                <Counter value={s.value} />
-                <span className="sr-only">{fmt(s.value)}</span>
-              </span>
-              <span className="stat__label">{s.label} <a className="src" href={SOURCES[s.src].url} target="_blank" rel="noopener noreferrer" aria-label={`Source: ${SOURCES[s.src].label}`}>source</a></span>
+              <span className="stat__num"><Rolling value={s.value} /><span className="sr-only">{fmt(s.value)}</span></span>
+              <span className="stat__label">{s.label}</span>
+              <a className="stat__src mono" href={SOURCES[s.src].url} target="_blank" rel="noopener noreferrer" aria-label={`Source for ${s.label}: ${SOURCES[s.src].label}`}>source ↗</a>
             </div>
           ))}
         </div>
 
-        <p className="note-pill tiny">ALIPH as shared by Rayyan Ahmed, a TCF alumnus — we couldn’t find it on a public TCF page, so treat it as an alumnus’s memory, not an official statement.</p>
+        <div className="aliph__head">
+          <div>
+            <p className="kicker kicker--light"><span className="mono">04</span> Values · ALIPH</p>
+            <h2 id="aliph-title" className="h2">Five letters, <em className="serif">one character.</em></h2>
+          </div>
+          <p className="aliph__note tiny">Shared by Rayyan Ahmed, a TCF alumnus. Not found on a public TCF page, so read it as an alumnus’s memory, not an official statement.</p>
+        </div>
 
-        <div className="aliph__wrap" ref={listRef} onPointerMove={onMove} onPointerLeave={() => setHover(null)}>
-        <ul className="aliph__list">
+        <ul className="bento">
           {ALIPH.map((v, i) => (
-            <li
-              key={v.name}
-              className={`aliph__row ${hover === i ? 'is-hover' : ''}`}
-              onPointerEnter={(e) => { setHover(i); onMove(e); }}
-              tabIndex={0}
-              onFocus={() => setHover(i)}
-              onBlur={() => setHover(null)}
-            >
-              <span className="aliph__thumb"><Icon name={v.icon} /></span>
-              <span className="aliph__text">
-                <strong>{v.name}</strong>
-                <span>{v.note}</span>
-              </span>
-              <span className="aliph__letter" aria-hidden="true">{v.letter}</span>
+            <li key={v.name} className={`bento__card bento__card--${i}`} tabIndex={0}>
+              <span className="bento__letter serif" aria-hidden="true">{v.letter}</span>
+              <svg viewBox="0 0 24 24" className="bento__icon" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{ICONS[v.icon]}</svg>
+              <span className="mono bento__tag">0{i + 1} / {v.letter}</span>
+              <strong>{v.name}</strong>
+              <span className="bento__note">{v.note}</span>
             </li>
           ))}
         </ul>
-          <div className={`aliph__card ${hover !== null ? 'is-visible' : ''}`} ref={card} aria-hidden="true">
-            {hover !== null && (
-              <>
-                <span className="aliph__card-letter">{ALIPH[hover].letter}</span>
-                <Icon name={ALIPH[hover].icon} />
-                <strong>{ALIPH[hover].name}</strong>
-              </>
-            )}
-          </div>
-        </div>
       </div>
     </section>
   );

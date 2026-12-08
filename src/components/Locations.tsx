@@ -75,8 +75,8 @@ export default function Locations() {
     <section className="locations" id="campuses" aria-labelledby="loc-title">
       <div className="container locations__grid">
         <div className="locations__list">
-          <p className="eyebrow">Campuses & offices</p>
-          <h2 id="loc-title" className="h2">Across <em className="accent">Pakistan.</em></h2>
+          <p className="kicker"><span className="mono">05</span> Campuses & offices</p>
+          <h2 id="loc-title" className="h2">Across <em className="serif">Pakistan.</em></h2>
           <div className="chips" role="group" aria-label="Filter places">
             {FILTERS.map((f) => (
               <button key={f.id} type="button" className={`chip ${filter === f.id ? 'is-active' : ''}`} aria-pressed={filter === f.id} onClick={() => { setFilter(f.id); play('tick'); }}>
@@ -116,7 +116,7 @@ export default function Locations() {
 
         <div className="map" aria-label={`Map of Pakistan showing ${selected.name}`} role="img">
           <div className="map__now">
-            <span className="eyebrow">Now showing</span>
+            <span className="mono now-label">Now showing</span>
             <strong>{selected.name}</strong>
             <span className="tiny muted">{selected.city} · {selected.lat.toFixed(2)}° N, {selected.lng.toFixed(2)}° E (approx.)</span>
           </div>

@@ -57,8 +57,8 @@ export default function HeroBook() {
     const col = new Float32Array(COUNT * 3);
     const size = new Float32Array(COUNT);
     let target: Float32Array = new Float32Array(COUNT * 2);
-    const ink = new THREE.Color('#1d1a17');
-    const red = new THREE.Color('#d8322a');
+    const ink = new THREE.Color('#0f5a36');
+    const red = new THREE.Color('#e9b52f');
     for (let i = 0; i < COUNT; i++) {
       const a = Math.random() * Math.PI * 2, r = 0.2 + Math.random() * 0.6;
       pos[i * 3] = Math.cos(a) * r; pos[i * 3 + 1] = Math.sin(a) * r;
