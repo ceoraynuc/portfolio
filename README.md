@@ -1,49 +1,79 @@
-# Rayyan Ahmed — Portfolio
+# Rayyan Ahmed · Portfolio
 
-A static, no-build portfolio: plain HTML + CSS + ES modules. Open it through any static server.
+Live: [ceorayyan.netlify.app](https://ceorayyan.netlify.app)
+
+A scroll-driven portfolio. The page never visibly scrolls: one fixed stage holds 18 full-screen scenes, and the (hidden) scroll position scrubs a single GSAP timeline. Wheel, touchpad, touch swipes and keys (arrows, Page Up/Down, Space, Home/End) all drive it.
+
+Built with Next.js 16 (App Router, TypeScript, static export), GSAP + ScrollTrigger, Lenis, React Three Fiber + drei (the orb and the floating work cards) and plain Three.js (the Orb Runner demo). Everything is bundled with npm; no runtime CDNs.
 
 ## Run locally
 
-```powershell
-npx serve .
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # static site in out/
+npx serve out      # preview the build
 ```
 
-(Any static server works. Opening `index.html` straight from disk won't load the ES modules, because browsers block module imports over `file://`.)
+## Netlify
 
-## Structure
+`netlify.toml` already sets it up:
 
-| File | What it does |
+- Build command: `npm run build`
+- Publish directory: `out`
+- Node 22
+
+`public/_headers` is copied into `out/`, so the APK and CV headers still apply.
+
+## Scenes (in order)
+
+| # | Scene | What moves |
+| --- | --- | --- |
+| 1 | Hello | Hello in 8 languages with a glitch cut, over a darkened photo seen through black bars that retract |
+| 2 | Hero | "I am Rayyan Ahmed" behind the person: outline draws → silhouette → cut-out photo |
+| 3 | Colour wipe | Ember circle wipe, floating triangles/circles/squares, "Build." |
+| 4 | Skills | Two skill marquees behind the silhouette (motion blur from scroll speed) burst into colour chips with confetti, then collapse into a cobalt blob |
+| 5 | Devices | Blob fills the screen; laptop + phones with real project screenshots |
+| 6 | Orb | "Code that feels alive." + a particle orb that swirls under the pointer/finger; "Reset" pours it again |
+| 7 | Process ring | Idea → Design → Code → Ship; a dot travels the ring, big number in the centre |
+| 8 | Selected work | 8 projects as floating, tilted 3D cards; left progress dots, meta, tags, "Live site" pill |
+| 9 | GitHub fan | Screenshot cards on a 3D ring that turns with scroll |
+| 10 | Game lab | The Great Cheese Escape (APK download) + the playable Orb Runner demo |
+| 11 | Stack | Dark two-column list with icons; hover shows a floating preview card |
+| 12 | Founder | Line-drawn RA monogram, Raynuc facts, CV |
+| 13 | Journey | Work + study timeline |
+| 14 | Places | Karachi · Orangi · Nigeria list + light map that moves and draws the route |
+| 15 | Kind words | Testimonial excerpts, one at a time |
+| 16 | Work together | CTA |
+| 17 | Say hello | Giant email, copy button, Email · Call · GitHub · LinkedIn · City |
+| 18 | Footer | Giant RAYYAN wordmark |
+
+## Where things live
+
+| Path | What |
 | --- | --- |
-| `index.html` | All content: hero, about, skills, projects, game lab, experience, testimonials, contact, footer |
-| `css/main.css` | Design system (tokens at the top), layout, responsive rules, reduced-motion rules |
-| `js/app.js` | Preloader, Lenis smooth scroll, navigation, cursor, magnetic buttons, GSAP scroll animations, project gallery, testimonials, contact form, lazy-loading the 3D modules |
-| `js/hero-scene.js` | Three.js hero: a procedural aluminium laptop (the only 3D element in the hero) whose lid opens, with a live-typing C# editor on its screen; drag to rotate |
-| `js/expertise-models.js` | The 3D model in each Expertise tile (browser + database, controller, phone, mesh, `</>`, Git graph, chart), all drawn by one shared WebGL renderer |
-| `js/game-demo.js` | "Orb Runner", the playable Three.js demo in the Game Lab (character controller, physics, NPC drone AI, collectibles) |
-| `images/work/` | Optimised project screenshots and the portrait |
-
-Libraries are loaded from CDNs with pinned versions: Three.js 0.160.0 (jsDelivr), GSAP 3.12.5 + ScrollTrigger (cdnjs) and Lenis 1.1.13 (unpkg). If any of them fails to load, the site still works: content stays visible and the hero falls back to a CSS gradient.
-
-The old template files (`css/styles.css`, `css/vendor.css`, `js/main.js`, `js/plugins.js`, `styles.html`, `images/portfolio/`) are kept for reference but are no longer loaded.
+| `src/lib/data.ts` | All text content (projects, stack, journey, places, quotes). Edit here. |
+| `src/components/Site.tsx` | Markup for every scene |
+| `src/components/motion.ts` | The master timeline (scene timings, nav targets) and Lenis |
+| `src/components/three/` | R3F orb and work cards |
+| `src/components/MapPanel.tsx`, `src/lib/map.json` | Map; regenerate with `node scripts/make-map.mjs` (Natural Earth via `world-atlas`) |
+| `src/lib/game-demo.js` | Orb Runner (ported from the old site) |
+| `src/app/globals.css` | Design tokens, every scene, phone layout, reduced-motion layout |
+| `public/` | Served as-is: `cv.pdf`, `cv/cv.html`, `downloads/*.apk`, favicons, `site.webmanifest`, `_headers`, images |
+| `media/redesign/` | Screenshots + screen recordings of the redesign (not served) |
 
 ## Common edits
 
-- **Add a project:** copy one `<li class="work-card">` block in `index.html`, then add a 16:10 screenshot to `images/work/`.
-- **Add Unity builds, gameplay videos or Blender renders:** add entries to `GAME_SHOWCASE` at the top of `js/app.js`. The "Builds & renders" gallery shows up automatically once the list isn't empty.
-- **Contact form delivery:** create a free form at [formspree.io](https://formspree.io) and paste its endpoint into `data-endpoint="…"` on the `<form>` in `index.html`. While `data-endpoint` is empty, the form validates the input and then opens the visitor's email app with the message already filled in, addressed to `devrayyan1@gmail.com`.
-- **Social preview / SEO:** the `<head>` meta tags and JSON-LD point to `https://ceorayyan.netlify.app/`. Change them if the domain changes.
-- **The Great Cheese Escape APK:** the file is `downloads/the-great-cheese-escape.apk` (44 MB) and the Download APK button links to it, so it goes live with the site. `_headers` makes Netlify serve it as an Android package. If your host refuses large files, upload the APK to a GitHub Release instead and change the button's `href` in `index.html`.
-- **Game screenshots / gameplay video:** add them to `GAME_SHOWCASE` at the top of `js/app.js`.
-- **CV:** `cv.pdf` is generated from `cv/cv.html`. Edit the HTML, then print it to PDF in Edge or Chrome (A4, no headers/footers, background graphics on).
-- **Favicon:** the "R" icon set is `favicon.svg`, `favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png` and `android-chrome-*.png`. The `?v=3` in the links forces browsers to load the new icon.
+- **Add a project:** add an entry to `projects` in `src/lib/data.ts` and a 16:10 image to `public/img/`. The cards, dots and timeline adjust automatically.
+- **Portrait:** `public/img/rayyan-cut-bw.webp` is a background-removed cut-out (rembg, `isnet-general-use`) of the old `images/about-photo.jpeg`; `src/lib/silhouette.json` is its traced outline used for the line-draw and silhouette.
+- **CV:** `public/cv.pdf` is generated from `public/cv/cv.html` (print to PDF, A4).
 
-## Screen sizes
+## Accessibility and performance
 
-Sizes are in rem. On screens 1800px and wider the root font size steps up (up to 212.5% at 3700px+), so on 1440p and 4K displays the whole layout grows in proportion instead of sitting small in the middle.
+- No visible scrollbar on any browser; native scrolling is kept, so keyboard and assistive tech still work.
+- Tabbing into an off-screen scene brings that scene on screen. Nav links, skip link and the mobile menu jump to scenes.
+- `prefers-reduced-motion`: the stage is switched off and the page becomes a normal stacked page with every scene in its final state.
+- 3D loads lazily (the orb mounts near its scene, the work cards near theirs, the game when the lab is reached). Images are WebP. The Chinese "你好" uses a 1 KB two-glyph subset of Noto Sans SC (OFL, licence in `public/fonts/`).
+- Sound is off by default; "Sound on" plays tiny synthesized UI ticks (no audio files).
 
-## Performance and accessibility
-
-- The WebGL scenes cap the device pixel ratio, use lighter settings on mobile and low-memory devices, pause when they're off-screen or the tab is hidden, and free their GPU resources on `pagehide`.
-- The game module only loads when its section gets near the viewport.
-- With `prefers-reduced-motion`, smooth scroll, the cursor effects, reveal animations and the marquee are all switched off, and the hero shows a single static 3D frame.
-- Also included: a skip link, keyboard-focusable controls, visible focus styles, `aria-live` form feedback, and a mobile menu with Escape-to-close.
+The previous static site is in git history (commit `4ac81f0` on `main`).

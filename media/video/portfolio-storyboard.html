@@ -1,0 +1,791 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio walkthrough — storyboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;600;700;800&display=block">
+<style>
+:root { color-scheme: dark; --bg: #0b0b0d; --panel: #141417; --ink: #f2f0ea; --dim: #8d8c93; --line: #26262c; --accent: #ffd60a; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 "DM Sans", system-ui, sans-serif; padding: 24px max(16px, env(safe-area-inset-left, 0px)) 40px; }
+.wrap { max-width: 1240px; margin: 0 auto; }
+h1 { font: 700 clamp(26px, 4vw, 38px)/1.1 "DM Sans", sans-serif; margin: 0 0 6px; }
+.sub { color: var(--dim); margin: 0 0 22px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 20px; }
+.beat { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.beat canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+.info { padding: 12px 14px 14px; }
+.info .n { font: 500 13px "DM Mono", monospace; color: var(--accent); letter-spacing: 0.08em; }
+.info dl { margin: 6px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 3px 10px; }
+.info dt { color: var(--dim); font-size: 13px; }
+.info dd { margin: 0; font-size: 14px; }
+h2 { font: 700 22px "DM Sans", sans-serif; margin: 34px 0 10px; }
+ul { padding-left: 20px; margin: 0; } li { margin: 4px 0; color: #d8d6d0; } code { font: 13px "DM Mono", monospace; color: #c9c6ff; }
+</style>
+<div class="wrap">
+  <h1>Portfolio walkthrough — storyboard</h1>
+  <p class="sub">ceorayyan.netlify.app redesign (branch claude/portfolio-redesign) · 31.5 s · 1280×720 · no voiceover, on-screen captions only. Unattended run: built without waiting for approval.</p>
+  <div class="grid" id="grid"></div>
+
+  <h2>Facts and assumptions</h2>
+  <ul>
+    <li><b>Site name and URL</b> “Rayyan”, ceorayyan.netlify.app: <code>README.md</code>, nav markup in <code>src/components/Site.tsx</code>.</li>
+    <li><b>“18 scenes · one scroll”</b> (title pill + outro): <code>README.md</code> (“one fixed stage holds 18 full-screen scenes… the scroll position scrubs a single GSAP timeline”). The video shows 10 of the 18 scenes; the colour wipe, orb, process ring, journey, places, kind words, work-together and footer scenes are skipped for time.</li>
+    <li><b>Nav</b> Work · Lab · Stack · About · Contact, “Sound off”, “Hire me”: <code>src/lib/data.ts</code> (<code>nav</code>), screenshots <code>media/redesign/desktop-*.png</code>.</li>
+    <li><b>Hello</b> words Hello / Hola / Bonjour / Hello.: <code>hellos</code> in <code>data.ts</code> (8 languages on the site; only the Latin-script ones are shown). “Scroll” label: <code>desktop-01-hello.png</code>.</li>
+    <li><b>Hero</b> “I am Rayyan Ahmed”, roles Full-stack / Games / Apps, “Karachi, Pakistan”: <code>person</code> in <code>data.ts</code>, <code>desktop-02-hero.png</code>.</li>
+    <li><b>Skill marquees and 14 chips</b> with their colours: <code>skillsA</code>, <code>skillsB</code>, <code>chips</code> in <code>data.ts</code>; layout from <code>desktop-04-skills-chips.png</code>.</li>
+    <li><b>Devices</b> laptop = Statanex, phones = Raynuc AI and UZMIYA, label “Web, AI &amp; apps.”: <code>Site.tsx</code> scene 5, <code>desktop-05-devices.png</code>.</li>
+    <li><b>Selected work</b> “Built, shipped, live.”, 01 / 08 UZMIYA · Fashion store · JavaScript SPA, PHP, JSON API; 02 / 08 Statanex · Research SaaS · Next.js, Laravel, MySQL; “Live site” pill; 8 progress dots: <code>projects</code> in <code>data.ts</code>, <code>desktop-08-selected-work.png</code>, scroll-through recording.</li>
+    <li><b>GitHub</b> “@ceoraynuc”, “More on GitHub.”, “Follow”: <code>Site.tsx</code> scene 9, <code>desktop-10-github-fan.png</code>.</li>
+    <li><b>Game lab</b> “I build worlds.”, The Great Cheese Escape · Unity 6, C#, URP, NavMesh AI · Download APK 44 MB · Android · 64-bit; Orb Runner “Grab 8 orbs. Dodge the drone.”, Play demo, HUD “Orbs · Lives 0/8 · 3”, “Time”: <code>src/components/GameLab.tsx</code>, <code>desktop-11-game-lab.png</code>. The demo starting on click is verified in <code>PROGRESS.md</code> (“Orb Runner starts”). The running game is a simplified 2D redraw of the Three.js arena.</li>
+    <li><b>Stack</b> “My stack.”, Team 40+ · Shipped 9 · Founder since 2023, the 10 rows with notes and tags, hover preview (Laravel → Statanex image): <code>stats</code> and <code>stack</code> in <code>data.ts</code>, README scene 11, <code>desktop-12-stack.png</code>.</li>
+    <li><b>Founder</b> “Building Raynuc.”, “Rayyan Ahmed · Founder &amp; CEO”, 40+ team · 2023 founded · FAST-NUCES BS SE, “Download CV”, RA monogram: <code>desktop-13-founder.png</code>, <code>Site.tsx</code>.</li>
+    <li><b>Contact</b> “Say hello.”, devrayyan1@gmail.com, “Copy email” → “Copied” (resets after 1.8 s), Email · GitHub ceoraynuc · LinkedIn in/ceoraynuc · City: <code>Site.tsx</code> (<code>copy()</code>), <code>data.ts</code>, <code>desktop-18-say-hello.png</code>. The phone number column is left out of the video on purpose.</li>
+    <li><b>Assumptions</b>: the site’s scene changes are drawn as a short vertical slide (on the real site the scenes animate in place on one fixed stage). The site font Archivo is drawn with Inter 800 (stretched for the hero name); Instrument Serif italic is the real accent face. <b>No photo of Rayyan is used</b>: the hero cut-out and the skills silhouette are plain grey/black placeholder shapes, and the Hello scene’s photo bands are plain grey. Project screenshots are simplified mock-ups. The “Email copied” notification card is a video overlay, not part of the site. Small text is enlarged slightly for phone legibility.</li>
+  </ul>
+</div>
+<script>
+
+// =====================================================================================================
+// CREATOR MOTION GRAPHICS  ·  core helpers (CM), sound kit (SFX), style, player
+// Every frame is a pure function of t. All randomness is seeded. Times are seconds.
+// =====================================================================================================
+const CM = (() => {
+  const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
+  const lerp = (a, b, u) => a + (b - a) * u;
+  const span = (t, a, b) => clamp((t - a) / (b - a));
+  const rotl = (x, k) => (x << k) | (x >>> (32 - k));
+  const hash = (s) => { s = String(s); let h = 0x9e3779b1; for (let i = 0; i < s.length; i++) { h = Math.imul(h ^ s.charCodeAt(i), 0x85ebca6b); h ^= h >>> 13; } return h >>> 0; };
+  // xoshiro128** style generator, seeded from a number or string
+  const rng = (seed) => {
+    const s = typeof seed === 'number' ? seed >>> 0 : hash(seed);
+    let a = (s ^ 0xa5a5a5a5) >>> 0, b = (Math.imul(s, 0x27d4eb2d) >>> 0) || 1, c = (0x165667b1 ^ s) >>> 0, d = (rotl(s, 7) >>> 0) || 7;
+    const r = () => { const res = Math.imul(rotl(Math.imul(b, 5), 7), 9) >>> 0; const t = b << 9; c ^= a; d ^= b; b ^= c; a ^= d; c ^= t; d = rotl(d, 11); return res / 4294967296; };
+    for (let i = 0; i < 8; i++) r();
+    r.in = (lo, hi) => lo + r() * (hi - lo);
+    r.pick = (arr) => arr[(r() * arr.length) | 0];
+    return r;
+  };
+  // smooth 1D value noise, roughly -1..1
+  const noise1 = (seed) => { const r = rng(seed), v = Float32Array.from({ length: 256 }, () => r() * 2 - 1); return (x) => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return lerp(v[i & 255], v[(i + 1) & 255], u); }; };
+  const ez = {
+    out3: (u) => 1 - Math.pow(1 - u, 3),
+    in3: (u) => u * u * u,
+    inout3: (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2),
+    outExpo: (u) => (u >= 1 ? 1 : 1 - Math.pow(2, -10 * u)),
+    back: (u, s = 1.7) => (u <= 0 ? 0 : u >= 1 ? 1 : 1 + (s + 1) * Math.pow(u - 1, 3) + s * Math.pow(u - 1, 2)),
+    spring: (u) => (u <= 0 ? 0 : u >= 1 ? 1 : 1 - Math.exp(-6 * u) * Math.cos(13 * u)),
+  };
+  const layer = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+  return { clamp, lerp, span, hash, rng, noise1, ez, layer };
+})();
+
+// =====================================================================================================
+// SFX: synthesized creator-edit sound kit. Plain Web Audio, no files.
+// voiceover mode keeps the music low under narration and plays sounds marked `soft` at 55%.
+// =====================================================================================================
+const SFX = (() => {
+  const SEMI = { C: -9, D: -7, E: -5, F: -4, G: -2, A: 0, B: 2 };
+  const hz = (n) => { if (typeof n === 'number') return n; const m = /^([A-G])(#|b)?(-?\d)$/.exec(n); return 440 * Math.pow(2, (SEMI[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0) + (+m[3] - 4) * 12) / 12); };
+
+  function kit(ac, o = {}) {
+    const VO = !!o.voiceover, SR = ac.sampleRate, T0 = o.from || 0, base = ac.currentTime + (o.lead || 0);
+    // snap every start a little past the sample grid (avoids level spikes on some browsers)
+    const at = (t) => (Math.round((base + (t - T0)) * SR) + 0.3) / SR;
+    const skip = (t, dur) => at(t) + dur < ac.currentTime || (t < T0 - 0.005 && dur < 1.2);
+
+    const comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -14; comp.knee.value = 6; comp.ratio.value = 4; comp.attack.value = 0.003; comp.release.value = 0.15;
+    const master = ac.createGain(); master.gain.value = o.master == null ? 0.85 : o.master;
+    comp.connect(master); master.connect(o.dest || ac.destination);
+    const mk = (g) => { const n = ac.createGain(); n.gain.value = g; n.connect(comp); return n; };
+    const bus = { fx: mk(VO ? 0.78 : 0.95), music: mk(VO ? 0.3 : 0.62), amb: mk(0.45) };
+    const duckIn = ac.createGain(); duckIn.connect(bus.music);
+    const DUCKS = [];
+
+    // generated plate-style reverb
+    const verb = ac.createConvolver();
+    { const n = Math.floor(1.5 * SR), ir = ac.createBuffer(2, n, SR);
+      for (let ch = 0; ch < 2; ch++) { const r = CM.rng('plate' + ch), d = ir.getChannelData(ch); let lp = 0; for (let i = 0; i < n; i++) { const u = i / n; lp += (0.7 - 0.5 * u) * ((r() * 2 - 1) - lp); d[i] = lp * Math.pow(1 - u, 2.6) * 0.9; } }
+      verb.buffer = ir; }
+    const verbIn = ac.createGain(); verbIn.gain.value = 0.8; verbIn.connect(verb); verb.connect(comp);
+
+    // seeded noise buffers
+    const NB = {};
+    { const n = Math.floor(2 * SR);
+      for (const kind of ['white', 'pink', 'brown']) {
+        const b = ac.createBuffer(1, n, SR), d = b.getChannelData(0), r = CM.rng('nz' + kind); let b0 = 0, b1 = 0, b2 = 0, br = 0;
+        for (let i = 0; i < n; i++) { const w = r() * 2 - 1;
+          if (kind === 'white') d[i] = w;
+          else if (kind === 'pink') { b0 = 0.99765 * b0 + w * 0.099; b1 = 0.963 * b1 + w * 0.2965; b2 = 0.57 * b2 + w * 1.0527; d[i] = (b0 + b1 + b2 + w * 0.1848) * 0.18; }
+          else { br = (br + 0.02 * w) / 1.02; d[i] = br * 3.4; } }
+        NB[kind] = b; } }
+
+    const ramp = (param, v, t) => { if (!Array.isArray(v)) { param.setValueAtTime(v, t); return; } param.setValueAtTime(v[0][1], t + v[0][0]); for (let i = 1; i < v.length; i++) param.exponentialRampToValueAtTime(Math.max(1e-3, v[i][1]), t + v[i][0]); };
+    const env = (g, t, peak, dur, a = 0.004, hold = 0) => {
+      a = Math.min(a, dur * 0.9); hold = Math.min(hold, dur - a);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + a);
+      if (hold > 0) g.gain.setValueAtTime(peak, t + a + hold);
+      g.gain.exponentialRampToValueAtTime(1e-4, t + dur); g.gain.setValueAtTime(0, t + dur + 0.002);
+    };
+    const level = (p, d) => (p.gain == null ? d : p.gain) * (VO && p.soft ? 0.55 : 1);
+    const route = (node, p, t) => {
+      const pan = ac.createStereoPanner();
+      if (Array.isArray(p.pan)) { pan.pan.setValueAtTime(p.pan[0], t); pan.pan.linearRampToValueAtTime(p.pan[1], t + (p.dur || 0.2)); } else pan.pan.value = CM.clamp(p.pan || 0, -1, 1);
+      node.connect(pan); pan.connect(p.bus === 'music' ? duckIn : bus[p.bus || 'fx']);
+      if (p.verb) { const s = ac.createGain(); s.gain.value = p.verb; pan.connect(s); s.connect(verbIn); }
+    };
+    const filt = (p, t) => { if (!p.filter) return null; const f = ac.createBiquadFilter(); f.type = p.filter; f.Q.value = p.q == null ? 0.9 : p.q; ramp(f.frequency, p.ff == null ? 1200 : p.ff, t); return f; };
+
+    // primitive: oscillator voice. f may be a value or [[dt, hz], ...]
+    function voice(time, p) {
+      const dur = p.dur || 0.2; if (skip(time, dur)) return; const t = at(time);
+      const osc = ac.createOscillator(); osc.type = p.type || 'sine';
+      ramp(osc.frequency, Array.isArray(p.f) ? p.f.map(([d, v]) => [d, hz(v)]) : hz(p.f || 440), t);
+      const g = ac.createGain(); env(g, t, level(p, 0.3), dur, p.a, p.hold);
+      const f = filt(p, t); if (f) { osc.connect(f); f.connect(g); } else osc.connect(g);
+      route(g, p, t); osc.start(t); osc.stop(t + dur + 0.03);
+    }
+    // primitive: noise voice
+    function hiss(time, p) {
+      const dur = p.dur || 0.2; if (skip(time, dur)) return; const t = at(time);
+      const src = ac.createBufferSource(); src.buffer = NB[p.color || 'white']; src.loop = true; if (p.rate) src.playbackRate.value = p.rate;
+      const g = ac.createGain(); env(g, t, level(p, 0.3), dur, p.a, p.hold);
+      const f = filt(p, t); if (f) { src.connect(f); f.connect(g); } else src.connect(g);
+      route(g, p, t); src.start(t, CM.rng('off' + time)() * 1.5); src.stop(t + dur + 0.03);
+    }
+    function duck(t, depth = 0.5, hold = 0.25) { DUCKS.push({ t, depth, hold }); }
+
+    // ---------------- named sounds (creator-edit palette) ----------------
+    const S = {
+      // text slam: a tight low thump with a short papery crack
+      slam: (t, o) => { voice(t, { f: [[0, 150], [0.12, 52]], dur: 0.2, gain: 0.42 * o.g, pan: o.pan, soft: o.soft }); hiss(t, { dur: 0.07, filter: 'lowpass', ff: 2600, gain: 0.22 * o.g, pan: o.pan, soft: o.soft }); hiss(t, { dur: 0.012, filter: 'highpass', ff: 5000, gain: 0.12 * o.g, pan: o.pan, soft: o.soft }); },
+      // big drop: sub boom with a dark tail
+      boom: (t, o) => { voice(t, { f: [[0, 90], [0.08, 52], [1.6, 34]], dur: 1.7, gain: 0.7 * o.g, a: 0.006, hold: 0.12 }); hiss(t, { color: 'brown', dur: 0.6, filter: 'lowpass', ff: [[0, 600], [0.5, 90]], gain: 0.35 * o.g, verb: 0.3 }); duck(t, 0.7, 0.35); },
+      pop: (t, o) => { const f = o.f || 760; voice(t, { f: [[0, f * 1.7], [0.05, f]], dur: 0.08, gain: 0.22 * o.g, pan: o.pan, soft: o.soft }); hiss(t, { dur: 0.01, filter: 'highpass', ff: 4500, gain: 0.08 * o.g, pan: o.pan, soft: o.soft }); },
+      tick: (t, o) => hiss(t, { dur: 0.016, filter: 'bandpass', ff: o.f || 3800, q: 3, gain: 0.32 * o.g, pan: o.pan, soft: o.soft }),
+      click: (t, o) => { hiss(t, { dur: 0.012, filter: 'bandpass', ff: 3200, q: 2, gain: 0.35 * o.g, pan: o.pan }); hiss(t + 0.045, { dur: 0.01, filter: 'bandpass', ff: 2400, q: 2, gain: 0.22 * o.g, pan: o.pan }); },
+      whoosh: (t, o) => { const d = o.dur || 0.35, dir = o.dir || 1; hiss(t, { color: 'pink', dur: d, filter: 'bandpass', ff: [[0, 260], [d * 0.55, o.top || 3200], [d, 520]], q: 0.75, gain: 0.5 * o.g, a: d * 0.55, pan: [-0.7 * dir, 0.7 * dir], verb: 0.12, soft: o.soft }); hiss(t + d * 0.2, { dur: d * 0.6, filter: 'highpass', ff: [[0, 3000], [d * 0.6, 7000]], gain: 0.08 * o.g, a: d * 0.3, pan: [-0.4 * dir, 0.5 * dir], soft: o.soft }); },
+      riser: (t, o) => { const d = o.dur || 0.8; hiss(t, { color: 'pink', dur: d, filter: 'bandpass', ff: [[0, 300], [d, 5200]], q: 1.1, gain: 0.32 * o.g, a: d * 0.96, verb: 0.2, soft: o.soft }); voice(t, { type: 'sawtooth', f: [[0, 110], [d, 440]], dur: d, gain: 0.06 * o.g, a: d * 0.95, filter: 'lowpass', ff: [[0, 400], [d, 2400]], soft: o.soft }); },
+      glitch: (t, o) => { const r = CM.rng('gl' + t); for (let i = 0; i < 9; i++) voice(t + i * 0.021, { type: 'square', f: 180 + r() * 2200, dur: 0.018, gain: 0.07 * o.g, a: 0.001, hold: 0.012, pan: r() * 1.4 - 0.7 }); hiss(t, { dur: 0.2, filter: 'bandpass', ff: [[0, 4000], [0.2, 900]], q: 0.7, gain: 0.18 * o.g }); hiss(t + 0.1, { dur: 0.05, color: 'brown', gain: 0.25 * o.g }); },
+      ping: (t, o) => { voice(t, { f: 'E6', dur: 0.5, gain: 0.16 * o.g, a: 0.003, verb: 0.3, pan: o.pan }); voice(t + 0.11, { f: 'B6', dur: 0.7, gain: 0.14 * o.g, a: 0.003, verb: 0.35, pan: o.pan }); },
+      send: (t, o) => { voice(t, { f: [[0, 520], [0.11, 1500]], dur: 0.13, gain: 0.14 * o.g, pan: o.pan }); hiss(t, { dur: 0.1, filter: 'highpass', ff: [[0, 2000], [0.1, 6000]], gain: 0.07 * o.g, pan: o.pan }); },
+      keys: (t, o) => { const r = CM.rng('k' + t), end = t + (o.dur || 0.4); for (let x = t; x < end; x += 0.055 + r() * 0.035) { hiss(x, { dur: 0.014, filter: 'bandpass', ff: 3200 + r() * 900, q: 3, gain: 0.2 * o.g, pan: o.pan, soft: true }); voice(x, { f: 1900 + r() * 300, dur: 0.012, gain: 0.025 * o.g, pan: o.pan, soft: true }); } },
+      // highlighter / marker swipe: grainy felt drag
+      marker: (t, o) => { const d = o.dur || 0.25, r = CM.rng('m' + t); for (let x = 0; x < d; x += 0.022 + r() * 0.012) hiss(t + x, { dur: 0.03, filter: 'bandpass', ff: 1700 + r() * 900, q: 1.4, gain: 0.16 * o.g * (0.6 + r() * 0.5), pan: o.pan, soft: o.soft }); },
+      strike: (t, o) => { hiss(t, { dur: 0.15, filter: 'bandpass', ff: [[0, 1200], [0.15, 3200]], q: 1.2, gain: 0.3 * o.g, a: 0.02, pan: o.pan }); },
+      tapeStop: (t, o) => { voice(t, { type: 'sawtooth', f: [[0, 196], [0.62, 18]], dur: 0.66, gain: 0.22 * o.g, a: 0.004, hold: 0.3, filter: 'lowpass', ff: [[0, 1800], [0.6, 160]] }); voice(t, { f: [[0, 98], [0.62, 12]], dur: 0.66, gain: 0.3 * o.g, a: 0.004, hold: 0.3 }); hiss(t, { color: 'brown', dur: 0.5, filter: 'lowpass', ff: [[0, 900], [0.5, 120]], gain: 0.18 * o.g }); },
+      stamp: (t, o) => { voice(t, { f: [[0, 160], [0.18, 48]], dur: 0.28, gain: 0.6 * o.g }); hiss(t, { dur: 0.06, filter: 'bandpass', ff: 1300, q: 1.1, gain: 0.4 * o.g }); hiss(t + 0.004, { dur: 0.014, filter: 'highpass', ff: 4200, gain: 0.25 * o.g }); },
+      shimmer: (t, o) => { ['C6', 'E6', 'G6', 'B6', 'D7', 'E7'].forEach((n, i) => voice(t + i * 0.035, { f: n, dur: 0.75, gain: 0.045 * o.g, a: 0.003, verb: 0.45, pan: (i % 2 ? 0.35 : -0.35) })); },
+      sparkle: (t, o) => { const r = CM.rng('sp' + t); for (let i = 0; i < 5; i++) voice(t + i * 0.05, { f: 2400 + r() * 2400, dur: 0.25, gain: 0.03 * o.g, a: 0.002, verb: 0.4, pan: r() * 1.2 - 0.6 }); },
+    };
+    function play(name, t, opts = {}) { const fn = S[name]; if (!fn) throw new Error('unknown sound ' + name); fn(t, Object.assign({}, opts, { g: opts.gain == null ? 1 : opts.gain })); }
+
+    // ---------------- music: half-time beat with bass and soft pad ----------------
+    function music(t0, t1, p = {}) {
+      const bpm = p.bpm || 98, step = 60 / bpm / 4, bar = step * 16, g = p.gain == null ? 1 : p.gain;
+      const roots = p.roots || ['A1', 'F1', 'C2', 'G1'];
+      const pads = p.pads || [['A3', 'C4', 'E4'], ['F3', 'A3', 'C4'], ['C4', 'E4', 'G4'], ['G3', 'B3', 'D4']];
+      let bi = 0;
+      for (let tb = t0; tb < t1 - 0.05; tb += bar, bi++) {
+        const root = roots[bi % roots.length], pad = pads[bi % pads.length], blen = Math.min(bar, t1 - tb);
+        pad.forEach((n, k) => voice(tb, { type: 'triangle', f: n, dur: blen + 0.2, gain: 0.03 * g, a: 0.3, hold: blen - 0.5, filter: 'lowpass', ff: 1100, pan: (k - 1) * 0.35, verb: 0.3, bus: 'music' }));
+        for (let s = 0; s < 16; s++) {
+          const ts = tb + s * step; if (ts >= t1 - 0.02) break;
+          if (s === 0 || s === 10) { voice(ts, { f: [[0, 150], [0.09, 46]], dur: 0.32, gain: 0.5 * g, bus: 'music' }); hiss(ts, { dur: 0.012, filter: 'highpass', ff: 3000, gain: 0.05 * g, bus: 'music' }); }
+          if (s === 4 || s === 12) { hiss(ts, { dur: 0.16, filter: 'bandpass', ff: 1700, q: 0.8, gain: 0.26 * g, verb: 0.25, bus: 'music' }); hiss(ts + 0.008, { dur: 0.05, filter: 'highpass', ff: 4500, gain: 0.1 * g, bus: 'music' }); }
+          if (s % 2 === 0) hiss(ts, { dur: s % 4 === 2 ? 0.05 : 0.028, filter: 'highpass', ff: 7500, gain: (s % 4 === 2 ? 0.06 : 0.035) * g, bus: 'music' });
+          if ([0, 3, 6, 10, 14].includes(s)) voice(ts, { type: 'triangle', f: root, dur: step * 2.6, gain: 0.2 * g, a: 0.006, hold: step, filter: 'lowpass', ff: 380, bus: 'music' });
+        }
+      }
+    }
+    function drone(t0, t1, p = {}) { const d = t1 - t0, g = p.gain == null ? 1 : p.gain; voice(t0, { f: p.note || 'A1', dur: d, gain: 0.12 * g, a: d * 0.4, hold: d * 0.4, bus: 'music' }); hiss(t0, { color: 'pink', dur: d, filter: 'bandpass', ff: 900, q: 0.5, gain: 0.03 * g, a: d * 0.5, hold: d * 0.3, bus: 'amb' }); }
+    function finish() {
+      DUCKS.sort((a, b) => a.t - b.t);
+      for (const e of DUCKS) { const s = at(e.t); if (s + e.hold < ac.currentTime) continue; duckIn.gain.setTargetAtTime(1 - e.depth, Math.max(s, ac.currentTime), 0.008); duckIn.gain.setTargetAtTime(1, s + e.hold, 0.14); }
+    }
+    return { play, voice, hiss, music, drone, duck, finish, hz, vo: VO };
+  }
+  function live(score, from, opts = {}) {
+    const ac = new (window.AudioContext || window.webkitAudioContext)();
+    const k = kit(ac, Object.assign({}, opts, { from: from || 0, lead: 0.04 })); score(k); k.finish();
+    return () => { try { ac.close(); } catch (e) {} };
+  }
+  async function render(score, dur, sr = 48000, opts = {}) {
+    const len = Math.ceil(dur * sr), ac = new OfflineAudioContext(2, len, sr);
+    const k = kit(ac, Object.assign({}, opts, { from: 0 })); score(k); k.finish();
+    const buf = await ac.startRendering(), L = buf.getChannelData(0), R = buf.getChannelData(1), inter = new Float32Array(len * 2);
+    let peak = 0; for (let i = 0; i < len; i++) { inter[2 * i] = L[i]; inter[2 * i + 1] = R[i]; peak = Math.max(peak, Math.abs(L[i]), Math.abs(R[i])); }
+    return { inter, peak, sr, frames: len };
+  }
+  return { kit, live, render, hz };
+})();
+
+// ---------- shared UI-style helpers (Clean Tech, Software Walkthrough, Data Story) ----------
+const W = 1280, HH = 720;
+const { clamp, lerp, span, rng, noise1, ez } = CM;
+const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
+// keyframe track: K = [[t, v1, v2, ...], ...], eased in-out between keys
+function track(K, t) {
+  if (t <= K[0][0]) return K[0].slice(1);
+  for (let i = 0; i < K.length - 1; i++) { const a = K[i], b = K[i + 1]; if (t <= b[0]) { const e = ez.inout3((t - a[0]) / Math.max(1e-6, b[0] - a[0])); return a.slice(1).map((v, j) => lerp(v, b[j + 1], e)); } }
+  return K[K.length - 1].slice(1);
+}
+const textW = (c, s, font) => { c.save(); c.font = font; const w = c.measureText(s).width; c.restore(); return w; };
+const pxOf = (font) => parseFloat(/(\d+)px/.exec(font)[1]);
+// a word rises from behind a mask line into place; returns its width
+function rise(c, s, x, y, font, color, t0, t, o = {}) {
+  const w = textW(c, s, font); if (t < t0) return w;
+  const px = pxOf(font), X = o.align === 'center' ? x - w / 2 : o.align === 'right' ? x - w : x, e = ez.outExpo(span(t, t0, t0 + (o.dur || 0.5)));
+  c.save(); c.beginPath(); c.rect(X - 12, y - px * 1.0, w + 24, px * 1.32); c.clip();
+  c.globalAlpha *= Math.min(1, e * 1.6) * (o.alpha == null ? 1 : o.alpha); c.font = font; c.fillStyle = color; c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+  c.fillText(s, X, y + (1 - e) * px * 0.9); c.restore(); return w;
+}
+// a line of words, each rising on its own time. words: [[text, t0, color?]]
+function riseLine(c, words, x, y, font, color, t, o = {}) {
+  const sp = textW(c, ' ', font), ws = words.map(([s]) => textW(c, s, font)), tot = ws.reduce((a, b) => a + b, 0) + sp * (words.length - 1);
+  let cx = o.align === 'center' ? x - tot / 2 : x; const boxes = [];
+  words.forEach(([s, t0, col], i) => { boxes.push({ x: cx, w: ws[i], y }); rise(c, s, cx, y, font, col || color, t0, t, { alpha: o.alpha }); cx += ws[i] + sp; });
+  return boxes;
+}
+// pill highlight behind a word box, growing from the left
+function pillBehind(c, box, font, p, color, pad = 16) {
+  if (p <= 0) return; const px = pxOf(font); c.save(); c.fillStyle = color; rr(c, box.x - pad, box.y - px * 0.88, (box.w + pad * 2) * ez.outExpo(p), px * 1.12, px * 0.26); c.fill(); c.restore();
+}
+const typed = (full, t, a, b) => full.slice(0, Math.floor(full.length * span(t, a, b)));
+function softCard(c, x, y, w, h, r, o = {}) {
+  c.save(); c.shadowColor = o.shadow || 'rgba(13,15,40,0.13)'; c.shadowBlur = o.blur == null ? 44 : o.blur; c.shadowOffsetY = o.offY == null ? 16 : o.offY;
+  c.fillStyle = o.fill || '#ffffff'; rr(c, x, y, w, h, r); c.fill(); c.restore();
+  if (o.border !== false) { c.save(); c.strokeStyle = o.border || 'rgba(13,15,20,0.08)'; c.lineWidth = 1.5; rr(c, x, y, w, h, r); c.stroke(); c.restore(); }
+}
+function cursorArrow(c, x, y, s = 1.3) {
+  c.save(); c.translate(x, y); c.scale(s, s); c.shadowColor = 'rgba(0,0,0,0.3)'; c.shadowBlur = 6; c.shadowOffsetY = 2;
+  c.fillStyle = '#111'; c.strokeStyle = '#fff'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, 22); c.lineTo(5.5, 17); c.lineTo(9.5, 26); c.lineTo(13, 24.5); c.lineTo(9, 15.5); c.lineTo(16, 15.5); c.closePath(); c.fill(); c.shadowColor = 'transparent'; c.stroke(); c.restore();
+}
+function checkMark(c, x, y, r, p, fill = '#18b46b') {
+  if (p <= 0) return; const s = ez.back(clamp(p), 2.2); c.save(); c.translate(x, y); c.scale(s, s); c.fillStyle = fill; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill();
+  c.strokeStyle = '#fff'; c.lineWidth = r * 0.24; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(-r * 0.42, 0.02 * r); c.lineTo(-r * 0.1, r * 0.32); c.lineTo(r * 0.45, -r * 0.3); c.stroke(); c.restore();
+}
+// scenes on transparent layers, with cuts between them
+const LA = CM.layer(W, HH), LB = CM.layer(W, HH);
+function sceneLayer(L, draw, t) { const x = L.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.filter = 'none'; x.clearRect(0, 0, W, HH); draw(x, t); return L; }
+function composite(ctx, t, SCENES, CUTS, background) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.filter = 'none';
+  background(ctx, t);
+  let idx = 0; for (const c of CUTS) if (t >= c.t) idx++;
+  const cut = CUTS.find((c) => t >= c.t && t < c.t + c.d);
+  if (!cut) { ctx.drawImage(sceneLayer(LA, SCENES[idx], t), 0, 0); return; }
+  const u = (t - cut.t) / cut.d, e = ez.inout3(u), A = sceneLayer(LA, SCENES[idx - 1], t), B = sceneLayer(LB, SCENES[idx], t);
+  if (cut.type === 'push') {
+    const dir = cut.dir || 1, s = 1 - 0.05 * Math.sin(Math.PI * u);
+    for (const [L, off] of [[A, -e * W * dir], [B, (1 - e) * W * dir]]) { ctx.save(); ctx.translate(640 + off, 360); ctx.scale(s, s); ctx.drawImage(L, -640, -360); ctx.restore(); }
+  } else if (cut.type === 'zoom') {
+    const z = lerp(1, 3.2, ez.in3(clamp(u / 0.65))); ctx.save(); ctx.globalAlpha = 1 - span(u, 0.38, 0.65); ctx.translate(cut.x, cut.y); ctx.scale(z, z); ctx.drawImage(A, -cut.x, -cut.y); ctx.restore();
+    const zb = lerp(1.1, 1, ez.out3(span(u, 0.35, 1))); ctx.save(); ctx.globalAlpha = span(u, 0.35, 0.72); ctx.translate(640, 360); ctx.scale(zb, zb); ctx.drawImage(B, -640, -360); ctx.restore();
+  } else if (cut.type === 'up') {
+    ctx.save(); ctx.globalAlpha = 1 - e; ctx.drawImage(A, 0, -60 * e); ctx.restore(); ctx.save(); ctx.globalAlpha = e; ctx.drawImage(B, 0, 70 * (1 - e)); ctx.restore();
+  } else { ctx.save(); ctx.globalAlpha = 1 - e; ctx.drawImage(A, 0, 0); ctx.globalAlpha = e; ctx.drawImage(B, 0, 0); ctx.restore(); }
+}
+// a soft synth pad and light percussion on the music bus (for scores)
+function padBed(k, t0, t1, o = {}) {
+  const bpm = o.bpm || 90, beat = 60 / bpm, bar = beat * 4, chords = o.chords, g = o.gain == null ? 1 : o.gain;
+  let i = 0;
+  for (let tb = t0; tb < t1 - 0.1; tb += bar, i++) {
+    const ch = chords[i % chords.length], len = Math.min(bar, t1 - tb);
+    ch.forEach((n, j) => { k.voice(tb, { type: 'triangle', f: n, dur: len + 0.4, gain: 0.026 * g, a: 0.5, hold: Math.max(0, len - 0.9), filter: 'lowpass', ff: o.cut || 1300, pan: (j - (ch.length - 1) / 2) * 0.3, verb: 0.3, bus: 'music' }); });
+    k.voice(tb, { f: k.hz(ch[0]) / 2, dur: len + 0.2, gain: 0.05 * g, a: 0.3, hold: Math.max(0, len - 0.6), bus: 'music' });
+    for (let b = 0; b < 8; b++) {
+      const ts = tb + b * beat / 2; if (ts >= t1 - 0.05) break;
+      if (o.hats && ts >= o.hats[0] && ts < o.hats[1]) k.hiss(ts, { dur: b % 2 ? 0.03 : 0.045, filter: 'highpass', ff: 8000, gain: (b % 2 ? 0.014 : 0.022) * g, bus: 'music' });
+      if (o.kick && ts >= o.kick[0] && ts < o.kick[1] && (b === 0 || b === 4)) k.voice(ts, { f: [[0, 120], [0.09, 46]], dur: 0.26, gain: 0.16 * g, bus: 'music' });
+    }
+  }
+}
+// =====================================================================================================
+// STYLE: Software Walkthrough
+// A screen-recording style tour built entirely in code: a browser window on a soft gradient desktop,
+// a real-feeling cursor with click ripples, a camera that zooms into what matters, spotlight cutouts,
+// numbered step callouts and a calm pad underneath.
+// Story: a guided tour of Rayyan's redesigned portfolio (ceorayyan.netlify.app), redrawn from its
+// screenshots (media/redesign/*) and its content file (src/lib/data.ts). No photos: placeholder shapes.
+// =====================================================================================================
+const C = { ink: '#14161c', mute: '#6a6f7c', faint: '#a3a8b4', line: '#e8eaef', side: '#f8f9fb', bar: '#f3f4f7', acc: '#5b5bf6', accDeep: '#4646e0', accSoft: '#ecebff', green: '#1fb46e', greenSoft: '#e4f6ec', yellow: '#ffd60a', dark: 'rgba(14,16,26,0.92)' };
+const SANS = (px, w = 500) => `${w} ${px}px "DM Sans", system-ui, sans-serif`, MONO = (px, w = 500) => `${w} ${px}px "DM Mono", ui-monospace, monospace`;
+// the site's own look: a heavy grotesque (Archivo on the site; Inter 800 here) + Instrument Serif italic
+const SITE = (px, w = 700) => `${w} ${px}px "Inter", system-ui, sans-serif`, SERIF = (px) => `italic 400 ${px}px "Instrument Serif", Georgia, serif`;
+// the site's design tokens (src/app/globals.css)
+const P = { paper: '#ecedef', ink: '#000', mute: '#8a8c95', cobalt: '#2b3bff', cobaltSoft: '#e2e5ff', ember: '#ff5a1f', lemon: '#ffd23f', sky: '#9aa6ff', sand: '#d9c3a5' };
+const WIN = { x: 80, y: 50, w: 1120, h: 620 };
+// the site viewport inside the browser window: 1200 x 622 site px drawn at S
+const VX = 80, VY = 90, VW = 1200, VH = 622, S = 1120 / 1200;
+const scr = (X, Y) => [VX + X * S, VY + Y * S];
+
+// ---------- the timeline: picture and sound both read these ----------
+const TL = {
+  D: 31.5,
+  intro: { tag: 0.1, w1: [0.25, 0.4], w2: [0.55], meta: 0.95, out: [1.9, 2.3], win: [2.0, 2.6] },
+  steps: [2.5, 7.9, 13.9, 18.6, 23.4], stepsOut: 28.3,
+  clicks: [9.2, 14.3, 16.1, 23.8, 25.5],          // Work, Lab, Play demo, Contact, Copy email
+  hello: [2.4, 2.85, 3.15, 3.4],                    // hello words switch (glitch cut)
+  scrolls: [3.55, 4.95, 7.85, 10.75, 12.55, 18.65, 21.85], // wheel gestures (no click)
+  burst: 5.55, workHead: [9.9, 10.5], card: [10.8, 11.3], play: 16.1, hover: [21.2, 21.85], copied: [25.5, 27.3],
+  notif: [25.75, 27.9],
+  outro: { card: 28.5, w1: 28.65, w2: 29.1 },
+};
+// scene index: 0 hello · 1 hero · 2 skills · 3 devices · 4 work · 5 github · 6 lab · 7 stack · 8 founder · 9 contact
+const POS = [[0, 0], [3.6, 0], [4.2, 1], [5.0, 1], [5.6, 2], [7.9, 2], [8.5, 3], [9.3, 3], [9.9, 4], [12.6, 4], [13.2, 5], [14.4, 5], [15.0, 6], [18.7, 6], [19.3, 7], [21.9, 7], [22.5, 8], [23.9, 8], [24.5, 9], [31.5, 9]];
+const CAM = [[0, 640, 360, 1], [5.75, 640, 360, 1], [6.25, 450, 370, 1.4], [7.2, 450, 370, 1.4], [7.7, 640, 360, 1],
+  [9.95, 640, 360, 1], [10.45, 420, 390, 1.45], [12.0, 420, 390, 1.45], [12.5, 640, 360, 1],
+  [15.05, 640, 360, 1], [15.55, 840, 440, 1.4], [17.6, 840, 440, 1.4], [18.1, 640, 360, 1],
+  [19.35, 640, 360, 1], [19.85, 540, 300, 1.5], [20.6, 540, 300, 1.5], [21.1, 640, 360, 1],
+  [24.55, 640, 360, 1], [25.05, 620, 380, 1.28], [27.4, 620, 380, 1.28], [27.9, 640, 360, 1],
+  [28.4, 640, 380, 0.95], [31.5, 640, 380, 0.93]];
+const NAVX = { Work: 612, Lab: 668, Stack: 724, About: 788, Contact: 862 };
+const CURSOR = [[2.4, 640, 610], [2.9, 900, 520], [5.5, 900, 520], [6.3, 560, 470], [8.6, 560, 470],
+  [9.05, ...scr(NAVX.Work, 32)], [9.35, ...scr(NAVX.Work, 32)], [10.35, 230, 488], [12.4, 230, 488], [13.0, 640, 470], [13.7, 640, 470],
+  [14.15, ...scr(NAVX.Lab, 32)], [14.45, ...scr(NAVX.Lab, 32)], [15.75, 864, 484], [16.3, 864, 484], [17.2, 1000, 580], [18.5, 1000, 580],
+  [19.2, 760, 520], [20.4, 760, 520], [21.15, 380, 388], [21.9, 380, 388], [22.6, 1120, 430], [23.4, 1120, 430],
+  [23.65, ...scr(NAVX.Contact, 32)], [23.95, ...scr(NAVX.Contact, 32)], [25.05, 197, 416], [25.7, 197, 416], [26.6, 430, 530], [28.6, 430, 530]];
+const CURSOR_OUT = 28.3;
+const STEP_NAMES = ['Scroll the story', 'Browse the work', 'Play the game lab', 'Stack and founder', 'Say hello'];
+const pressed = (t) => TL.clicks.some((c) => t > c - 0.02 && t < c + 0.1);
+const pageAt = (t) => track(POS, t)[0];
+
+// ---------- desktop ----------
+function wallpaper(c, t) {
+  const g = c.createLinearGradient(0, 0, W, HH); g.addColorStop(0, '#3b3f8f'); g.addColorStop(0.55, '#2a6f8f'); g.addColorStop(1, '#1c8a7a'); c.fillStyle = g; c.fillRect(-400, -400, W + 800, HH + 800);
+  const b = c.createRadialGradient(300 + Math.sin(t * 0.25) * 80, 140, 0, 300, 140, 700); b.addColorStop(0, 'rgba(255,255,255,0.16)'); b.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = b; c.fillRect(-400, -400, W + 800, HH + 800);
+  const b2 = c.createRadialGradient(1100, 640 + Math.cos(t * 0.2) * 40, 0, 1100, 640, 600); b2.addColorStop(0, 'rgba(120,255,214,0.14)'); b2.addColorStop(1, 'rgba(120,255,214,0)'); c.fillStyle = b2; c.fillRect(-400, -400, W + 800, HH + 800);
+}
+
+// ---------- small site helpers (site px) ----------
+// text squeezed or stretched to a target width (the site's display face is wider than Inter)
+function wide(c, s, x, y, px, w, color, o = {}) {
+  c.save(); c.font = SITE(px, o.weight || 800); c.letterSpacing = (o.ls == null ? -px * 0.03 : o.ls) + 'px'; const m = c.measureText(s).width; c.translate(x, y); c.scale(w / m, 1); c.fillStyle = color; c.fillText(s, 0, 0); c.restore();
+}
+// inline mixed heading: parts [[text, 'sans'|'serif', color]]
+function heading(c, parts, x, y, px, o = {}) {
+  let cx = x; c.save();
+  parts.forEach(([s, kind, col]) => { c.font = kind === 'serif' ? SERIF(px * 1.06) : SITE(px, 800); c.letterSpacing = kind === 'serif' ? '0px' : (-px * 0.035) + 'px'; c.fillStyle = col; c.fillText(s, cx, y); cx += c.measureText(s).width + px * 0.2; });
+  c.restore(); return cx - x;
+}
+function eyebrow(c, s, x, y, col, textCol = col) { c.save(); c.fillStyle = col; c.beginPath(); c.arc(x + 4, y - 6, 4, 0, 7); c.fill(); c.font = SITE(17, 600); c.fillStyle = textCol; c.fillText(s, x + 16, y); c.restore(); }
+function pill(c, s, x, y, h, o = {}) {
+  c.save(); c.font = SITE(o.px || 17, o.weight || 600); const w = o.w || c.measureText(s).width + (o.padX || 22) * 2 + (o.arrow ? 26 : 0);
+  if (o.fill) { c.fillStyle = o.fill; rr(c, x, y, w, h, h / 2); c.fill(); }
+  if (o.stroke) { c.strokeStyle = o.stroke; c.lineWidth = 1.5; rr(c, x, y, w, h, h / 2); c.stroke(); }
+  c.fillStyle = o.color || '#000'; c.fillText(s, x + (o.padX || 22), y + h / 2 + (o.px || 17) * 0.36);
+  if (o.arrow) { const ax = x + w - (o.padX || 22) - 10, ay = y + h / 2; c.strokeStyle = o.color || '#000'; c.lineWidth = 2; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(ax - 7, ay); c.lineTo(ax + 7, ay); c.moveTo(ax + 2, ay - 5); c.lineTo(ax + 7, ay); c.lineTo(ax + 2, ay + 5); c.stroke(); }
+  c.restore(); return w;
+}
+function arrowDisc(c, x, y, r, fill, ink) { c.save(); c.fillStyle = fill; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.strokeStyle = ink; c.lineWidth = 2.2; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(x - 7, y); c.lineTo(x + 7, y); c.moveTo(x + 2, y - 5); c.lineTo(x + 7, y); c.lineTo(x + 2, y + 5); c.stroke(); c.restore(); }
+// paper background with a faint grid (light scenes)
+const PAPER = (() => { const L = CM.layer(VW, VH), c = L.getContext('2d'); const g = c.createRadialGradient(600, 320, 40, 600, 320, 760); g.addColorStop(0, '#f8f8f9'); g.addColorStop(1, P.paper); c.fillStyle = g; c.fillRect(0, 0, VW, VH); c.strokeStyle = 'rgba(0,0,0,0.045)'; c.lineWidth = 1; for (let x = 36; x < VW; x += 44) { c.beginPath(); c.moveTo(x + 0.5, 0); c.lineTo(x + 0.5, VH); c.stroke(); } for (let y = 30; y < VH; y += 44) { c.beginPath(); c.moveTo(0, y + 0.5); c.lineTo(VW, y + 0.5); c.stroke(); } return L; })();
+function night(c, glow) { c.fillStyle = '#050506'; c.fillRect(0, 0, VW, VH); const g = c.createRadialGradient(600, 380, 20, 600, 380, 700); g.addColorStop(0, glow || 'rgba(255,255,255,0.05)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, VW, VH); }
+// placeholder person (no photo): a plain head-and-shoulders shape
+function person(c, cx, top, fill) {
+  c.save(); c.fillStyle = fill; c.beginPath(); c.ellipse(cx, top + 72, 52, 66, 0, 0, 7); c.fill();
+  c.beginPath(); c.moveTo(cx - 24, top + 118); c.lineTo(cx + 24, top + 118); c.lineTo(cx + 30, top + 176); c.lineTo(cx - 30, top + 176); c.closePath(); c.fill();
+  c.beginPath(); c.moveTo(cx - 30, top + 168); c.bezierCurveTo(cx - 90, top + 182, cx - 150, top + 196, cx - 158, top + 260); c.lineTo(cx - 178, VH + 10); c.lineTo(cx + 178, VH + 10); c.lineTo(cx + 158, top + 260); c.bezierCurveTo(cx + 150, top + 196, cx + 90, top + 182, cx + 30, top + 168); c.closePath(); c.fill(); c.restore();
+}
+
+// ---------- mini mock-ups of the real project screenshots used on the site (public/img/*.webp) ----------
+function mockUzmiya(c, x, y, w, h) {
+  c.save(); rr(c, x, y, w, h, Math.min(w, h) * 0.05); c.clip(); c.fillStyle = '#d9d3ca'; c.fillRect(x, y, w, h);
+  c.fillStyle = 'rgba(255,255,255,0.35)'; for (let i = 1; i < 9; i++) c.fillRect(x, y + h * i * 0.055, w, 1.5);
+  c.fillStyle = '#6a90b8'; c.fillRect(x, y + h * 0.52, w, h * 0.17); c.fillStyle = '#e8e4dd'; for (let i = 0; i <= 6; i++) c.fillRect(x + (w / 6) * i - 3, y + h * 0.52, 6, h * 0.17);
+  c.fillStyle = '#cdc8c0'; c.fillRect(x, y + h * 0.69, w, h * 0.31);
+  c.font = SITE(Math.max(8, h * 0.045), 600); c.fillStyle = '#5a5a5a'; c.textAlign = 'center'; c.letterSpacing = '2px'; c.fillText('UZMIYA', x + w / 2, y + h * 0.075); c.letterSpacing = '0px';
+  const fx = x + w * 0.5, fy = y + h * 0.15, s = h / 400; c.fillStyle = '#c9a58c'; c.beginPath(); c.arc(fx, fy + 30 * s, 16 * s, 0, 7); c.fill(); c.fillStyle = '#1e1e1e'; c.beginPath(); c.arc(fx, fy + 22 * s, 17 * s, Math.PI, 0); c.fill();
+  c.fillStyle = '#7d7e82'; c.beginPath(); c.moveTo(fx - 26 * s, fy + 52 * s); c.lineTo(fx + 26 * s, fy + 52 * s); c.lineTo(fx + 48 * s, fy + 290 * s); c.lineTo(fx - 48 * s, fy + 290 * s); c.closePath(); c.fill();
+  c.fillStyle = '#111'; c.fillRect(fx - 16 * s, fy + 290 * s, 12 * s, 26 * s); c.fillRect(fx + 4 * s, fy + 290 * s, 12 * s, 26 * s); c.restore();
+}
+function mockStatanex(c, x, y, w, h) {
+  c.save(); rr(c, x, y, w, h, Math.min(w, h) * 0.05); c.clip(); c.fillStyle = '#fff'; c.fillRect(x, y, w, h);
+  c.fillStyle = '#eef1f3'; c.fillRect(x, y + h * 0.1, w, 1);
+  c.fillStyle = '#1f8a86'; c.beginPath(); c.arc(x + w * 0.09, y + h * 0.055, h * 0.024, 0, 7); c.fill(); c.font = SITE(Math.max(7, h * 0.03), 700); c.fillStyle = '#123'; c.fillText('StataNex.Ai', x + w * 0.12, y + h * 0.066);
+  c.font = `400 ${h * 0.075}px "Instrument Serif", Georgia, serif`; c.fillStyle = '#12232e'; c.fillText('Systematic reviews,', x + w * 0.08, y + h * 0.29); c.fillText('made', x + w * 0.08, y + h * 0.38); const mw = c.measureText('made ').width; c.fillStyle = '#1f6f86'; c.fillText('effortless.', x + w * 0.08 + mw, y + h * 0.38);
+  c.fillStyle = '#e3e7ea'; for (let i = 0; i < 3; i++) c.fillRect(x + w * 0.08, y + h * (0.44 + i * 0.035), w * (0.4 - i * 0.04), h * 0.012);
+  c.fillStyle = '#1f6f7a'; rr(c, x + w * 0.08, y + h * 0.57, w * 0.1, h * 0.05, 3); c.fill();
+  c.strokeStyle = '#eef1f3'; c.lineWidth = 1; for (let r = 1; r <= 3; r++) { c.beginPath(); c.arc(x + w * 0.72, y + h * 0.4, h * 0.05 * r + h * 0.03, 0, 7); c.stroke(); }
+  c.fillStyle = '#1fae8e'; c.beginPath(); c.arc(x + w * 0.72, y + h * 0.4, h * 0.06, 0, 7); c.fill();
+  const g = c.createLinearGradient(x, 0, x + w, 0); g.addColorStop(0, '#1e6f7a'); g.addColorStop(1, '#2ccf9b'); c.fillStyle = g; c.fillRect(x, y + h * 0.7, w, h * 0.3);
+  c.fillStyle = 'rgba(255,255,255,0.16)'; for (let i = 0; i < 4; i++) { rr(c, x + w * (0.13 + i * 0.19), y + h * 0.76, w * 0.17, h * 0.13, 4); c.fill(); }
+  c.restore();
+}
+function mockRaynucAI(c, x, y, w, h) {
+  c.save(); rr(c, x, y, w, h, Math.min(w, h) * 0.08); c.clip(); c.fillStyle = '#e9f8f5'; c.fillRect(x, y, w, h); c.fillStyle = '#0f7a6a'; c.fillRect(x, y + h * 0.06, w, h * 0.09);
+  c.fillStyle = '#fff'; c.fillRect(x, y + h * 0.84, w, h * 0.08); c.fillStyle = '#0f7a6a'; c.fillRect(x, y + h * 0.835, w, 2);
+  c.font = SITE(Math.max(7, w * 0.07), 400); c.fillStyle = '#9aa'; c.fillText('your message...', x + w * 0.06, y + h * 0.89); c.restore();
+}
+function mockUnitDigit(c, x, y, w, h) {
+  c.save(); rr(c, x, y, w, h, Math.min(w, h) * 0.05); c.clip(); c.fillStyle = '#121214'; c.fillRect(x, y, w, h);
+  c.font = SITE(w * 0.1, 600); c.fillStyle = '#fff'; c.fillText('Unit Place Digit', x + w * 0.1, y + h * 0.16);
+  c.fillStyle = '#1c1c20'; rr(c, x + w * 0.08, y + h * 0.24, w * 0.84, h * 0.46, 8); c.fill();
+  c.fillStyle = '#2b2b31'; rr(c, x + w * 0.14, y + h * 0.33, w * 0.72, h * 0.06, 4); c.fill(); rr(c, x + w * 0.14, y + h * 0.47, w * 0.72, h * 0.06, 4); c.fill();
+  c.fillStyle = '#1a6cff'; rr(c, x + w * 0.14, y + h * 0.58, w * 0.72, h * 0.07, h * 0.035); c.fill(); c.restore();
+}
+
+// ---------- the site's fixed nav bar ----------
+const sceneTheme = (s) => (s === 0 || s === 4 || s === 5 || s === 6 || s === 7 ? 'dark' : s === 3 ? 'blue' : 'light');
+const navFor = (s) => ({ 4: 'Work', 5: 'Work', 6: 'Lab', 7: 'Stack', 8: 'About', 9: 'Contact' }[s] || null);
+function activeNav(t, s) {
+  if (t >= TL.clicks[3] && t < 24.5) return 'Contact'; if (t >= TL.clicks[1] && t < 15.0) return 'Lab'; if (t >= TL.clicks[0] && t < 9.9) return 'Work';
+  return navFor(s);
+}
+function navBar(c, t, s) {
+  const th = sceneTheme(s), dark = th === 'dark';
+  c.save(); c.fillStyle = dark ? 'rgba(14,14,16,0.92)' : th === 'blue' ? 'rgba(206,212,255,0.92)' : 'rgba(246,246,248,0.92)'; rr(c, 8, 8, 1184, 50, 14); c.fill();
+  c.strokeStyle = dark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)'; c.lineWidth = 1; rr(c, 8, 8, 1184, 50, 14); c.stroke();
+  c.fillStyle = dark ? '#fff' : '#000'; rr(c, 20, 15, 36, 36, 9); c.fill(); c.font = SITE(14, 800); c.fillStyle = dark ? '#000' : '#fff'; c.textAlign = 'center'; c.fillText('RA', 38, 38);
+  c.textAlign = 'left'; c.font = SITE(19, 700); c.fillStyle = dark ? '#fff' : '#000'; c.fillText('Rayyan', 66, 40);
+  const act = activeNav(t, s);
+  Object.entries(NAVX).forEach(([n, x]) => {
+    const on = n === act, pr = TL.clicks.some((k) => t > k - 0.02 && t < k + 0.12) && on;
+    c.font = SITE(19, on ? 600 : 500); c.textAlign = 'center'; c.fillStyle = dark ? (on ? '#fff' : 'rgba(255,255,255,0.78)') : (on ? '#000' : '#3d3f46'); c.fillText(n, x, 40 + (pr ? 1 : 0));
+    if (on) { const w = c.measureText(n).width; c.fillStyle = dark ? P.lemon : P.cobalt; c.fillRect(x - w / 2, 49, w, 2.5); }
+  });
+  c.textAlign = 'left';
+  c.strokeStyle = dark ? 'rgba(255,255,255,0.18)' : 'rgba(0,0,0,0.14)'; c.lineWidth = 1.2; rr(c, 922, 15, 118, 36, 18); c.stroke();
+  c.fillStyle = dark ? '#fff' : '#000'; for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(940 + i * 4.5, 33, 1.3, 0, 7); c.fill(); }
+  c.font = SITE(15, 600); c.fillText('Sound', 962, 38); c.fillStyle = dark ? 'rgba(255,255,255,0.5)' : P.mute; c.font = SITE(15, 500); c.fillText('off', 1012, 38);
+  pill(c, 'Hire me', 1054, 14, 38, { fill: P.cobalt, color: '#fff', px: 16, padX: 18, arrow: true });
+  c.restore();
+}
+
+// ---------- scenes (site px, 1200 x 622) ----------
+function sHello(c, t) {
+  c.fillStyle = '#000'; c.fillRect(0, 0, VW, VH);
+  // the darkened photo is seen through black bars on the real site; here: plain grey bands (no photo)
+  for (let i = 0; i < 6; i++) { const y = 70 + i * 92, g = c.createLinearGradient(0, 0, VW, 0); g.addColorStop(0, '#2c2c2e'); g.addColorStop(0.5, '#3b3b3e'); g.addColorStop(1, '#262628'); c.fillStyle = g; c.fillRect(0, y, VW, 22); }
+  const H = TL.hello, words = ['Hello', 'Hola', 'Bonjour', 'Hello.']; let i = 0; H.forEach((h, j) => { if (t >= h) i = j; });
+  const g = t - H[i], glitch = g < 0.12 && i > 0 ? 1 - g / 0.12 : 0;
+  c.save(); c.font = SITE(116, 800); c.letterSpacing = '-4px'; c.textAlign = 'center';
+  if (glitch > 0) { c.globalAlpha = 0.9; c.fillStyle = P.ember; c.fillText(words[i], 600 - 9 * glitch, 372); c.fillStyle = P.cobalt; c.fillText(words[i], 600 + 9 * glitch, 372); c.globalAlpha = 1; }
+  c.fillStyle = '#fff'; c.fillText(words[i], 600, 372); c.restore();
+  c.save(); c.font = SITE(14, 500); c.fillStyle = 'rgba(255,255,255,0.6)'; c.textAlign = 'center'; c.fillText('Scroll', 600, 606); c.restore();
+}
+function sHero(c, t) {
+  c.drawImage(PAPER, 0, 0);
+  c.save(); c.font = SITE(40, 800); c.letterSpacing = '-1px'; c.fillStyle = '#000'; c.fillText('I am', 64, 150); c.restore();
+  wide(c, 'Rayyan', 76, 286, 168, 860, '#000'); wide(c, 'Ahmed', 156, 432, 168, 835, '#000');
+  person(c, 596, 112, '#b9bcc4');
+  let x = 70; [['Full-stack', 1], ['Games', 0], ['Apps', 0]].forEach(([s, on]) => { x += pill(c, s, x, 494, 40, { fill: on ? '#000' : '#fff', stroke: on ? null : 'rgba(0,0,0,0.12)', color: on ? '#fff' : '#000', px: 17, padX: 18 }) + 9; });
+  c.save(); c.font = SITE(16, 600); c.fillStyle = '#444'; c.textAlign = 'right'; c.fillText('Karachi, Pakistan', 1130, 520); c.restore();
+}
+const CHIPS = [['Laravel', 'ember', 150, 128], ['Next.js', 'ink', 60, 222], ['Unity 3D', 'cobalt', 196, 316], ['PHP', 'lemon', 40, 412], ['React', 'sky', 222, 500], ['MySQL', 'ember', 318, 92], ['C#', 'ink', 338, 206],
+  ['Flutter', 'cobalt', 846, 96], ['Blender', 'lemon', 1060, 136], ['Tailwind', 'sky', 940, 230], ['Node.js', 'ember', 1092, 330], ['Firebase', 'lemon', 830, 352], ['Game AI', 'cobalt', 1000, 424], ['3D modeling', 'sand', 818, 500]];
+const CHIPCOL = { ember: [P.ember, '#fff'], ink: ['#000', '#fff'], cobalt: [P.cobalt, '#fff'], lemon: [P.lemon, '#000'], sky: [P.sky, '#000'], sand: [P.sand, '#000'] };
+const CONFETTI = (() => { const r = rng('confetti'), cols = [P.ember, P.cobalt, P.lemon, '#222']; return Array.from({ length: 46 }, () => ({ x: r.in(20, 1180), y: r.in(80, 600), a: r.in(0, Math.PI), l: r.in(14, 30), c: r.pick(cols) })); })();
+function sSkills(c, t) {
+  c.drawImage(PAPER, 0, 0);
+  const b = TL.burst, mq = 1 - span(t, b, b + 0.25);
+  if (mq > 0) {
+    c.save(); c.globalAlpha = mq; c.font = SITE(58, 800); c.letterSpacing = '-1.5px';
+    const rowA = ['Laravel', 'Next.js', 'Unity 3D', 'PHP', 'React', 'MySQL', 'C#'].join('  ✦  '), rowB = ['Flutter', 'Blender', 'Tailwind', 'Node.js', 'Firebase', 'REST APIs', 'Dart'].join('  ✦  ');
+    c.fillStyle = '#000'; c.fillText(rowA, -220 - (t - 4) * 90, 250); c.fillStyle = P.cobalt; c.fillText(rowB, -500 + (t - 4) * 90, 400); c.restore();
+  }
+  const cf = span(t, b + 0.05, b + 0.4);
+  if (cf > 0) { c.save(); c.lineWidth = 2.5; c.lineCap = 'round'; CONFETTI.forEach((q, i) => { const e = ez.out3(clamp(cf * 1.3 - i * 0.006)); const x = lerp(600, q.x, e), y = lerp(320, q.y, e); c.globalAlpha = 0.9; c.strokeStyle = q.c; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(q.a) * q.l, y + Math.sin(q.a) * q.l); c.stroke(); }); c.restore(); }
+  person(c, 596, 112, '#000');
+  CHIPS.forEach(([s, k, x, y], i) => {
+    const e = ez.back(span(t, b + i * 0.03, b + i * 0.03 + 0.45), 1.6); if (e <= 0) return; const [bg, fg] = CHIPCOL[k];
+    c.save(); c.font = SITE(20, 700); const w = c.measureText(s).width + 40, cx = lerp(600, x + w / 2, Math.min(1, e)), cy = lerp(330, y + 22, Math.min(1, e));
+    c.translate(cx, cy); c.scale(clamp(e, 0, 1.2), clamp(e, 0, 1.2)); c.shadowColor = 'rgba(0,0,0,0.14)'; c.shadowBlur = 14; c.shadowOffsetY = 5; c.fillStyle = bg; rr(c, -w / 2, -22, w, 44, 22); c.fill(); c.shadowColor = 'transparent';
+    c.fillStyle = fg; c.textAlign = 'center'; c.fillText(s, 0, 7); c.restore();
+  });
+}
+function sDevices(c, t) {
+  const g = c.createLinearGradient(0, 0, 0, VH); g.addColorStop(0, '#3348ff'); g.addColorStop(1, '#2b3bff'); c.fillStyle = g; c.fillRect(0, 0, VW, VH);
+  c.fillStyle = 'rgba(255,255,255,0.06)'; [[250, 0.06], [330, 0.06], [420, 0.06]].forEach(([y0]) => { c.beginPath(); c.moveTo(0, y0); c.bezierCurveTo(300, y0 - 50, 600, y0 + 60, 900, y0); c.bezierCurveTo(1050, y0 - 30, 1150, y0 - 10, 1200, y0); c.lineTo(1200, VH); c.lineTo(0, VH); c.closePath(); c.fill(); });
+  // laptop with Statanex
+  c.save(); c.shadowColor = 'rgba(0,0,0,0.3)'; c.shadowBlur = 30; c.shadowOffsetY = 14; c.fillStyle = '#111'; rr(c, 286, 108, 628, 392, 16); c.fill(); c.restore();
+  mockStatanex(c, 296, 118, 608, 368); c.fillStyle = '#d7dae0'; rr(c, 262, 500, 676, 14, 7); c.fill();
+  // phones: Raynuc AI (left), UZMIYA (right)
+  const phone = (cx, cy, rot, fn) => { c.save(); c.translate(cx, cy); c.rotate(rot); c.shadowColor = 'rgba(0,0,0,0.3)'; c.shadowBlur = 24; c.shadowOffsetY = 12; c.fillStyle = '#111'; rr(c, -92, -180, 184, 360, 28); c.fill(); c.shadowColor = 'transparent'; fn(c, -84, -172, 168, 344); c.restore(); };
+  phone(190, 370, -0.12, mockRaynucAI); phone(1010, 330, 0.12, mockUzmiya);
+  const lp = [['Web, AI &', 'sans', 'rgba(255,255,255,0.7)'], ['apps.', 'serif', 'rgba(255,255,255,0.7)']], lw = heading(c, lp, 0, -999, 56); heading(c, lp, 1140 - lw, 596, 56);
+}
+const WORK = [{ n: '01', kind: 'Fashion store', name: 'UZMIYA', tags: ['JavaScript SPA', 'PHP', 'JSON API'], mock: mockUzmiya }, { n: '02', kind: 'Research SaaS', name: 'Statanex', tags: ['Next.js', 'Laravel', 'MySQL'], mock: mockStatanex }];
+function sWork(c, t) {
+  night(c, 'rgba(255,255,255,0.04)');
+  const [h0, h1] = TL.workHead, ha = span(t, h0 - 0.6, h0) * (1 - span(t, h1 - 0.15, h1 + 0.2));
+  if (ha > 0) { c.save(); c.globalAlpha = ha; c.font = SITE(15, 600); c.fillStyle = P.lemon; c.textAlign = 'center'; c.fillText('Selected work', 600, 270); c.textAlign = 'left'; const w = heading(c, [['Built, shipped,', 'sans', '#fff'], ['live.', 'serif', P.lemon]], 0, -999, 60); heading(c, [['Built, shipped,', 'sans', '#fff'], ['live.', 'serif', P.lemon]], 600 - w / 2, 340, 60); c.restore(); }
+  const ca = span(t, h1 - 0.1, h1 + 0.3); if (ca <= 0) return;
+  c.save(); c.globalAlpha = ca;
+  const k = ez.inout3(span(t, TL.card[0], TL.card[1])), idx = k > 0.5 ? 1 : 0, p = WORK[idx];
+  // progress dots
+  for (let i = 0; i < 8; i++) { const on = i === idx; c.fillStyle = on ? P.lemon : 'rgba(255,255,255,0.3)'; rr(c, 30, 236 + i * 24 - (on ? 4 : 0), 3, on ? 20 : 10, 1.5); c.fill(); }
+  // text block (swaps with a small rise)
+  const sw = idx === 1 ? ez.outExpo(span(t, TL.card[0] + 0.25, TL.card[0] + 0.75)) : 1, fade = idx === 0 ? 1 - span(t, TL.card[0], TL.card[0] + 0.25) : sw;
+  c.save(); c.globalAlpha *= fade; c.translate(0, (1 - sw) * 24);
+  c.font = SITE(17, 500); c.fillStyle = 'rgba(255,255,255,0.6)'; c.fillText(`${p.n} / 08 · ${p.kind}`, 82, 262);
+  c.font = SITE(66, 800); c.letterSpacing = '-2px'; c.fillStyle = '#fff'; c.fillText(p.name, 80, 330); c.letterSpacing = '0px';
+  let x = 82; p.tags.forEach((s) => { x += pill(c, s, x, 352, 34, { stroke: 'rgba(255,255,255,0.22)', color: 'rgba(255,255,255,0.9)', px: 16, padX: 14, weight: 500 }) + 8; });
+  c.fillStyle = 'rgba(255,255,255,0.06)'; rr(c, 82, 404, 152, 50, 25); c.fill(); c.strokeStyle = 'rgba(255,255,255,0.2)'; c.lineWidth = 1.2; rr(c, 82, 404, 152, 50, 25); c.stroke();
+  c.font = SITE(18, 700); c.fillStyle = '#fff'; c.fillText('Live site', 104, 435); arrowDisc(c, 208, 429, 17, P.lemon, '#000');
+  c.restore();
+  // floating, tilted cards (3D on the site)
+  const card = (i, cx, cy, w, h, rot, a) => { if (a <= 0) return; c.save(); c.globalAlpha *= a; c.translate(cx, cy); c.rotate(rot); c.shadowColor = 'rgba(0,0,0,0.5)'; c.shadowBlur = 40; c.shadowOffsetY = 18; c.fillStyle = '#222'; rr(c, -w / 2, -h / 2, w, h, 18); c.fill(); c.shadowColor = 'transparent'; WORK[i].mock(c, -w / 2, -h / 2, w, h); c.restore(); };
+  const fl = Math.sin(t * 1.3) * 4;
+  card(1, lerp(1150, 760, k), 330 + fl * 0.6, lerp(300, 540, k), lerp(240, 340, k), lerp(0.05, -0.02, k), 0.85 + 0.15 * k);
+  card(0, lerp(760, 360, k), 330 + fl, lerp(540, 300, k), lerp(340, 240, k), lerp(-0.02, -0.06, k), 1 - k);
+  c.restore();
+}
+function sGithub(c, t) {
+  night(c);
+  c.font = SITE(17, 600); c.fillStyle = P.lemon; c.fillText('@ceoraynuc', 70, 112);
+  heading(c, [['More on', 'sans', '#fff'], ['GitHub.', 'serif', P.lemon]], 70, 182, 66);
+  pill(c, 'Follow', 70, 212, 48, { fill: P.cobalt, color: '#fff', px: 18, padX: 22, arrow: true });
+  // screenshot cards on a ring that turns with scroll
+  const turn = (pageAt(t) - 5) * 0.6, mocks = [mockUnitDigit, mockUzmiya, mockStatanex, mockRaynucAI];
+  mocks.map((fn, i) => { const a = (i - 1.2) * 0.55 - turn; return { fn, a, z: Math.cos(a) }; }).sort((p, q) => p.z - q.z).forEach(({ fn, a, z }) => {
+    if (z < 0.1) return; const cx = 600 + Math.sin(a) * 330, w = 210 * (0.75 + 0.25 * z) * Math.max(0.4, z), h = 300 * (0.75 + 0.25 * z);
+    c.save(); c.globalAlpha = clamp(z * 1.3); c.shadowColor = 'rgba(0,0,0,0.5)'; c.shadowBlur = 24; c.fillStyle = '#111'; rr(c, cx - w / 2, 440 - h / 2, w, h, 14); c.fill(); c.shadowColor = 'transparent'; fn(c, cx - w / 2, 440 - h / 2, w, h); c.restore();
+  });
+}
+function sLab(c, t) {
+  night(c, 'rgba(255,210,63,0.06)');
+  c.font = SITE(16, 600); c.fillStyle = P.lemon; c.fillText('Game lab', 60, 196);
+  heading(c, [['I build', 'sans', '#fff'], ['worlds.', 'serif', P.lemon]], 58, 262, 62);
+  c.fillStyle = 'rgba(255,255,255,0.04)'; rr(c, 58, 292, 420, 156, 20); c.fill(); c.strokeStyle = 'rgba(255,255,255,0.14)'; c.lineWidth = 1.2; rr(c, 58, 292, 420, 156, 20); c.stroke();
+  const ig = c.createLinearGradient(0, 308, 0, 368); ig.addColorStop(0, '#ffb43a'); ig.addColorStop(1, '#e8641c'); c.fillStyle = ig; rr(c, 76, 308, 60, 60, 14); c.fill();
+  c.fillStyle = P.lemon; c.beginPath(); c.moveTo(84, 352); c.lineTo(128, 352); c.lineTo(128, 340); c.lineTo(100, 324); c.lineTo(84, 340); c.closePath(); c.fill(); c.fillStyle = '#e0a020'; c.beginPath(); c.arc(106, 340, 3.5, 0, 7); c.arc(118, 346, 2.5, 0, 7); c.fill();
+  c.font = SITE(21, 700); c.fillStyle = '#fff'; c.fillText('The Great Cheese Escape', 152, 330);
+  let x = 152; ['Unity 6', 'C#', 'URP', 'NavMesh AI'].forEach((s) => { x += pill(c, s, x, 342, 28, { stroke: 'rgba(255,255,255,0.2)', color: 'rgba(255,255,255,0.85)', px: 13, padX: 11, weight: 500 }) + 6; });
+  c.fillStyle = P.lemon; rr(c, 76, 388, 196, 44, 22); c.fill(); c.font = SITE(17, 700); c.fillStyle = '#000'; c.fillText('Download APK', 96, 416); c.font = SITE(13, 600); c.fillStyle = 'rgba(0,0,0,0.55)'; c.fillText('44 MB', 222, 416);
+  c.font = SITE(14, 500); c.fillStyle = 'rgba(255,255,255,0.55)'; c.fillText('Android · 64-bit', 60, 478);
+  // Orb Runner arena (plain Three.js on the site)
+  const AX = 520, AY = 182, AW = 630, AH = 400, pl = TL.play, run = t > pl ? t - pl : 0;
+  c.save(); rr(c, AX, AY, AW, AH, 22); c.clip(); c.fillStyle = '#0b0b0a'; c.fillRect(AX, AY, AW, AH);
+  const cx = AX + AW / 2, cy = AY + AH * 0.68; c.fillStyle = '#16150f'; c.beginPath(); c.ellipse(cx, cy, 300, 170, 0, 0, 7); c.fill(); c.strokeStyle = 'rgba(255,210,63,0.35)'; c.lineWidth = 1.5; c.stroke();
+  const R = rng('arena'); for (let i = 0; i < 7; i++) { const a = R() * 7, rx = Math.cos(a) * R.in(80, 260), ry = Math.sin(a) * R.in(40, 140), px = cx + rx, py = cy + ry, hh = R.in(30, 60); c.fillStyle = '#1f1f21'; c.fillRect(px - 14, py - hh, 28, hh); c.fillStyle = '#2b2b2e'; c.beginPath(); c.ellipse(px, py - hh, 14, 6, 0, 0, 7); c.fill(); }
+  for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2 + 0.3, px = cx + Math.cos(a) * 230, py = cy + Math.sin(a) * 120 - 16 + Math.sin(t * 3 + i) * 4; c.save(); c.translate(px, py); c.rotate(t * 1.5 + i); c.fillStyle = '#d9a640'; c.fillRect(-6, -6, 12, 12); c.restore(); }
+  if (run > 0) { const a = run * 0.9, bx = cx + Math.cos(a) * 120 - 40, by = cy + Math.sin(a) * 50; c.fillStyle = 'rgba(0,0,0,0.5)'; c.beginPath(); c.ellipse(bx, by + 12, 14, 5, 0, 0, 7); c.fill(); const bg = c.createRadialGradient(bx - 4, by - 6, 2, bx, by, 14); bg.addColorStop(0, '#fff'); bg.addColorStop(1, '#9aa0a8'); c.fillStyle = bg; c.beginPath(); c.arc(bx, by, 13, 0, 7); c.fill();
+    const dx = cx + Math.cos(-run * 0.7 + 2) * 200, dy = cy - 70 + Math.sin(-run * 0.7 + 2) * 60; c.fillStyle = '#ff5a1f'; c.beginPath(); c.arc(dx, dy, 7, 0, 7); c.fill(); c.strokeStyle = 'rgba(255,90,31,0.5)'; c.lineWidth = 2; c.beginPath(); c.moveTo(dx - 16, dy - 4); c.lineTo(dx + 16, dy - 4); c.stroke(); }
+  // overlay (fades when the demo starts)
+  const ov = 1 - span(t, pl + 0.02, pl + 0.32);
+  if (ov > 0) { c.save(); c.globalAlpha = ov; c.fillStyle = 'rgba(0,0,0,0.45)'; c.fillRect(AX, AY, AW, AH); c.textAlign = 'center'; c.font = SITE(54, 800); c.letterSpacing = '-2px'; c.fillStyle = '#fff'; c.fillText('Orb Runner', cx, 330); c.letterSpacing = '0px';
+    c.font = SITE(19, 500); c.fillStyle = 'rgba(255,255,255,0.85)'; c.fillText('Grab 8 orbs. Dodge the drone.', cx, 366);
+    const k = 1 - 0.07 * Math.sin(Math.PI * span(t, pl, pl + 0.2)); c.save(); c.translate(cx, 412); c.scale(k, k); c.fillStyle = P.lemon; rr(c, -66, -24, 132, 48, 24); c.fill(); c.font = SITE(18, 700); c.fillStyle = '#000'; c.fillText('Play demo', 0, 6); c.restore();
+    c.font = SITE(13, 500); c.fillStyle = 'rgba(255,255,255,0.6)'; c.fillText('WASD / arrows · Space jump · Esc pause', cx, 466); c.restore(); }
+  // HUD
+  c.textAlign = 'right'; c.fillStyle = 'rgba(255,255,255,0.05)'; rr(c, AX + AW - 112, AY + 16, 96, 54, 12); c.fill(); rr(c, AX + AW - 88, AY + AH - 70, 72, 54, 12); c.fill();
+  c.font = SITE(11, 500); c.fillStyle = 'rgba(255,255,255,0.45)'; c.fillText('Orbs · Lives', AX + AW - 28, AY + 36); c.fillText('Time', AX + AW - 28, AY + AH - 50);
+  c.font = SITE(17, 700); c.fillStyle = 'rgba(255,255,255,0.85)'; c.fillText('0/8 · 3', AX + AW - 28, AY + 58); c.fillText(Math.max(0, run - 0.05).toFixed(1) + 's', AX + AW - 28, AY + AH - 28);
+  c.restore(); c.strokeStyle = 'rgba(255,255,255,0.16)'; c.lineWidth = 1.2; rr(c, AX, AY, AW, AH, 22); c.stroke();
+}
+const STACK = [['La', 'Laravel', 'Backends & APIs', 'Web'], ['Nx', 'Next.js', 'Fast frontends', 'Web'], ['Ph', 'PHP + MySQL', 'Stores & data', 'Web'], ['Js', 'JavaScript', 'Apps & chatbots', 'Web'], ['Re', 'React + Tailwind', 'Interfaces', 'Web'], ['No', 'Node + Express', 'REST APIs', 'Web'], ['U', 'Unity 6 + C#', 'Android 3D games', 'Games'], ['Bl', 'Blender', 'Model · shade · render', '3D'], ['Fl', 'Flutter + Dart', 'Cross-platform apps', 'Apps'], ['Fb', 'Firebase', 'Auth & data', 'Apps']];
+function sStack(c, t) {
+  night(c, 'rgba(255,255,255,0.03)'); c.fillStyle = 'rgba(12,12,14,1)'; c.fillRect(0, 0, VW, VH);
+  eyebrow(c, 'Stack', 66, 100, P.ember);
+  heading(c, [['My', 'sans', '#fff'], ['stack.', 'serif', P.ember]], 64, 166, 60);
+  let x = 66; [['Team', '40+'], ['Shipped', '9'], ['Founder since', '2023']].forEach(([l, v]) => { c.font = SERIF(34); c.fillStyle = 'rgba(255,255,255,0.75)'; c.fillText(l, x, 236); x += c.measureText(l).width + 12; c.font = SITE(46, 800); c.fillStyle = P.ember; c.fillText(v, x, 238); x += c.measureText(v).width + 34; });
+  const hv = span(t, TL.hover[0], TL.hover[0] + 0.15) * (1 - span(t, TL.hover[1], TL.hover[1] + 0.2));
+  STACK.forEach(([ic, n, note, tag], i) => {
+    const col = i % 2, row = (i / 2) | 0, x0 = col ? 630 : 66, y0 = 266 + row * 66;
+    c.fillStyle = 'rgba(255,255,255,0.1)'; c.fillRect(x0, y0, 504, 1);
+    if (i === 0 && hv > 0) { c.fillStyle = `rgba(255,255,255,${0.06 * hv})`; c.fillRect(x0, y0 + 1, 504, 65); }
+    c.fillStyle = 'rgba(255,255,255,0.06)'; rr(c, x0 + 8, y0 + 13, 40, 40, 10); c.fill(); c.strokeStyle = 'rgba(255,255,255,0.1)'; c.lineWidth = 1; rr(c, x0 + 8, y0 + 13, 40, 40, 10); c.stroke();
+    c.font = SITE(14, 700); c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(ic, x0 + 28, y0 + 38); c.textAlign = 'left';
+    c.font = SITE(20, 600); c.fillStyle = '#fff'; c.fillText(n, x0 + 62, y0 + 32); c.font = SITE(14, 400); c.fillStyle = 'rgba(255,255,255,0.55)'; c.fillText(note, x0 + 62, y0 + 52);
+    c.font = SITE(13, 700); c.fillStyle = P.ember; c.textAlign = 'right'; c.fillText(tag, x0 + 494, y0 + 38); c.textAlign = 'left';
+  });
+  // hover preview: a floating card with the project behind it (Laravel → Statanex)
+  if (hv > 0) { const e = ez.back(hv, 1.6); c.save(); c.globalAlpha = Math.min(1, hv * 1.4); c.translate(440, 300); c.rotate(-0.05); c.scale(0.85 + 0.15 * e, 0.85 + 0.15 * e); c.shadowColor = 'rgba(0,0,0,0.55)'; c.shadowBlur = 30; c.shadowOffsetY = 14; c.fillStyle = '#fff'; rr(c, 0, 0, 260, 168, 14); c.fill(); c.shadowColor = 'transparent'; mockStatanex(c, 0, 0, 260, 168); c.restore(); }
+}
+function sFounder(c, t) {
+  c.drawImage(PAPER, 0, 0);
+  c.fillStyle = P.cobaltSoft; c.beginPath(); c.arc(300, 360, 218, 0, 7); c.fill();
+  const lt = clamp((pageAt(t) - 7.3) / 0.7), dr = ez.inout3(lt);
+  c.save(); c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = P.cobalt; c.lineWidth = 4; c.beginPath(); c.arc(300, 362, 168, Math.PI * 0.82, Math.PI * 0.82 + Math.PI * 1.15 * dr); c.stroke();
+  c.strokeStyle = '#6c74ff'; c.beginPath(); c.arc(300, 362, 168, Math.PI * 2.08, Math.PI * 2.08 + Math.PI * 0.62 * dr); c.stroke();
+  c.strokeStyle = '#000'; c.lineWidth = 8; c.setLineDash([900]); c.lineDashOffset = 900 * (1 - dr);
+  c.beginPath(); c.moveTo(222, 452); c.lineTo(222, 282); c.lineTo(292, 282); c.bezierCurveTo(352, 282, 352, 372, 292, 372); c.lineTo(222, 372); c.moveTo(270, 372); c.lineTo(318, 452); c.moveTo(316, 452); c.lineTo(360, 282); c.lineTo(408, 452); c.moveTo(340, 398); c.lineTo(384, 398); c.stroke(); c.restore();
+  eyebrow(c, 'Founder', 636, 210, P.cobalt, '#333');
+  c.save(); c.font = SITE(84, 800); c.letterSpacing = '-3px'; c.fillStyle = '#000'; c.fillText('Building', 632, 296); c.restore();
+  c.font = SERIF(96); c.fillStyle = P.cobalt; c.fillText('Raynuc.', 630, 378);
+  c.font = SITE(22, 700); c.fillStyle = '#000'; c.fillText('Rayyan Ahmed', 636, 424); const nw = c.measureText('Rayyan Ahmed').width; c.font = SITE(15, 600); c.fillStyle = P.cobalt; c.fillText('Founder & CEO', 648 + nw, 424);
+  let x = 636; [['40+', 'team'], ['2023', 'founded'], ['FAST-NUCES', 'BS SE']].forEach(([a, b]) => { c.font = SITE(16, 700); const w1 = c.measureText(a).width; c.font = SITE(16, 400); const w = w1 + c.measureText(b).width + 40; c.fillStyle = '#fff'; rr(c, x, 446, w, 42, 12); c.fill(); c.strokeStyle = 'rgba(0,0,0,0.1)'; c.lineWidth = 1; rr(c, x, 446, w, 42, 12); c.stroke(); c.font = SITE(16, 700); c.fillStyle = '#000'; c.fillText(a, x + 16, 473); c.font = SITE(16, 400); c.fillStyle = '#555'; c.fillText(b, x + 22 + w1, 473); x += w + 10; });
+  pill(c, 'Download CV', 636, 510, 48, { fill: P.cobalt, color: '#fff', px: 17, padX: 22, arrow: true });
+}
+function sContact(c, t) {
+  c.drawImage(PAPER, 0, 0);
+  eyebrow(c, 'Contact', 66, 116, P.cobalt, '#333');
+  heading(c, [['Say', 'sans', '#000'], ['hello.', 'serif', P.cobalt]], 66, 184, 62);
+  wide(c, 'devrayyan1@gmail.com', 66, 300, 104, 1000, '#000', { ls: -4 });
+  const [q0, q1] = TL.copied, on = t >= q0 && t < q1, k = 1 - 0.07 * Math.sin(Math.PI * span(t, q0, q0 + 0.2));
+  c.save(); c.translate(125, 348); c.scale(k, k); const label = on ? 'Copied' : 'Copy email'; c.font = SITE(16, 600); const w = on ? 124 : c.measureText(label).width + 36;
+  c.fillStyle = on ? '#000' : 'rgba(255,255,255,0.6)'; rr(c, -59, -19, w, 38, 19); c.fill(); c.strokeStyle = 'rgba(0,0,0,0.25)'; c.lineWidth = 1.2; rr(c, -59, -19, w, 38, 19); c.stroke();
+  c.fillStyle = on ? '#fff' : '#000'; c.fillText(label, -41 + (on ? 22 : 0), 6); if (on) checkMark(c, -36, 0, 9, span(t, q0, q0 + 0.25), C.green); c.restore();
+  c.fillStyle = 'rgba(0,0,0,0.14)'; c.fillRect(66, 520, 1068, 1);
+  [['Email', 'devrayyan1@gmail.com'], ['GitHub', 'ceoraynuc'], ['LinkedIn', 'in/ceoraynuc'], ['City', 'Karachi, Pakistan']].forEach(([l, v], i) => { const x = 66 + i * 270; c.font = SITE(13, 500); c.fillStyle = P.mute; c.fillText(l, x, 552); c.font = SITE(19, 600); c.fillStyle = '#000'; c.fillText(v, x, 580); });
+}
+const SCENES = [sHello, sHero, sSkills, sDevices, sWork, sGithub, sLab, sStack, sFounder, sContact];
+
+function site(c, t) {
+  const p = pageAt(t), i = Math.min(SCENES.length - 1, Math.floor(p + 1e-6)), f = p - i;
+  c.save(); c.beginPath(); c.rect(0, 0, VW, VH); c.clip();
+  if (f < 1e-4 || i >= SCENES.length - 1) SCENES[i](c, t);
+  else { c.save(); c.translate(0, -f * VH * 0.35); SCENES[i](c, t); c.fillStyle = `rgba(0,0,0,${0.25 * f})`; c.fillRect(0, 0, VW, VH); c.restore();
+    c.save(); c.translate(0, (1 - f) * VH); c.shadowColor = 'rgba(0,0,0,0.35)'; c.shadowBlur = 30; c.fillStyle = '#000'; c.fillRect(0, 0, VW, VH); c.shadowColor = 'transparent'; SCENES[i + 1](c, t); c.restore(); }
+  navBar(c, t, Math.round(p));
+  c.restore();
+}
+function appWindow(c, t) {
+  const { x, y, w, h } = WIN;
+  c.save(); c.shadowColor = 'rgba(0,0,0,0.35)'; c.shadowBlur = 60; c.shadowOffsetY = 24; c.fillStyle = '#ffffff'; rr(c, x, y, w, h, 14); c.fill(); c.restore();
+  c.save(); rr(c, x, y, w, h, 14); c.clip();
+  c.fillStyle = C.bar; c.fillRect(x, y, w, 40); [0, 1, 2].forEach((i) => { c.fillStyle = '#d5d8de'; c.beginPath(); c.arc(104 + i * 20, 70, 6, 0, 7); c.fill(); });
+  c.fillStyle = '#ffffff'; rr(c, 470, 57, 340, 26, 13); c.fill(); c.strokeStyle = C.line; c.lineWidth = 1; rr(c, 470, 57, 340, 26, 13); c.stroke();
+  c.strokeStyle = C.faint; c.lineWidth = 1.6; rr(c, 486, 66, 9, 8, 2); c.stroke(); c.beginPath(); c.arc(490.5, 66, 3, Math.PI, 0); c.stroke();
+  c.font = SANS(16, 500); c.fillStyle = C.mute; c.textAlign = 'center'; c.fillText('ceorayyan.netlify.app', 645, 76); c.textAlign = 'left';
+  c.translate(VX, VY); c.scale(S, S); site(c, t);
+  c.restore();
+}
+// spotlight: dims everything but a rounded cutout, with a bright edge
+function spotlight(c, x, y, w, h, a) {
+  if (a <= 0) return; c.save(); c.fillStyle = `rgba(10,12,24,${0.42 * a})`; c.beginPath(); c.rect(-600, -600, W + 1200, HH + 1200); c.roundRect(x, y, w, h, 14); c.fill('evenodd');
+  c.strokeStyle = `rgba(255,214,10,${a})`; c.lineWidth = 3; rr(c, x, y, w, h, 14); c.stroke(); c.restore();
+}
+function cursor(c, t) {
+  if (t < CURSOR[0][0]) return; const [x, y] = track(CURSOR, t), a = span(t, CURSOR[0][0], CURSOR[0][0] + 0.3) * (1 - span(t, CURSOR_OUT, CURSOR_OUT + 0.3)); if (a <= 0) return;
+  c.save(); c.globalAlpha = a;
+  for (const ct of TL.clicks) { const r = span(t, ct, ct + 0.5); if (r > 0 && r < 1) { c.strokeStyle = `rgba(91,91,246,${0.9 * (1 - r)})`; c.lineWidth = 3; c.beginPath(); c.arc(x, y, 8 + 30 * ez.out3(r), 0, 7); c.stroke(); c.fillStyle = `rgba(91,91,246,${0.18 * (1 - r)})`; c.fill(); } }
+  // wheel gesture: two chevrons slide down beside the cursor while the page scrolls
+  for (const st of TL.scrolls) { const u = span(t, st, st + 0.6); if (u > 0 && u < 1) { c.save(); c.globalAlpha *= Math.sin(Math.PI * u); c.strokeStyle = C.acc; c.lineWidth = 3; c.lineCap = 'round'; c.lineJoin = 'round'; for (let j = 0; j < 2; j++) { const yy = y + 34 + j * 10 + u * 10; c.beginPath(); c.moveTo(x + 22, yy); c.lineTo(x + 30, yy + 7); c.lineTo(x + 38, yy); c.stroke(); } c.restore(); } }
+  cursorArrow(c, x, y, pressed(t) ? 1.12 : 1.3); c.restore();
+}
+
+// ---------- screen-space overlays ----------
+function titleCard(c, t) {
+  const I = TL.intro, out = ez.in3(span(t, I.out[0], I.out[1])); if (out >= 1) return;
+  c.save(); c.globalAlpha = 1 - out; c.translate(0, -60 * out);
+  c.font = MONO(22, 500); c.fillStyle = 'rgba(255,255,255,0.75)'; c.letterSpacing = '5px'; c.textAlign = 'center'; c.globalAlpha *= span(t, I.tag, I.tag + 0.3); c.fillText('CEORAYYAN.NETLIFY.APP', 640, 250); c.restore();
+  c.save(); c.globalAlpha = 1 - out; c.translate(0, -60 * out); const F = SANS(96, 700);
+  riseLine(c, [['Rayyan’s', I.w1[0]], ['new', I.w1[1]]], 640, 360, F, '#ffffff', t, { align: 'center' });
+  riseLine(c, [['portfolio', I.w2[0]]], 640, 462, F, '#ffffff', t, { align: 'center' });
+  const m = ez.outExpo(span(t, I.meta, I.meta + 0.5)); if (m > 0) { c.globalAlpha *= m; c.font = MONO(22, 500); c.letterSpacing = '4px'; const s = '18 SCENES · ONE SCROLL', w = c.measureText(s).width + 48; c.fillStyle = 'rgba(255,255,255,0.14)'; rr(c, 640 - w / 2, 510, w, 46, 23); c.fill(); c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(s, 640 + 2, 541); }
+  c.restore();
+}
+function stepCallout(c, t) {
+  const S = TL.steps; let i = -1; S.forEach((s, j) => { if (t >= s) i = j; }); if (i < 0) return;
+  const inn = ez.outExpo(span(t, S[i], S[i] + 0.45)), out = ez.in3(span(t, TL.stepsOut, TL.stepsOut + 0.3)), a = (i === 0 ? inn : 1) * (1 - out); if (a <= 0) return;
+  const label = STEP_NAMES[i]; c.save(); c.font = SANS(28, 700); const w = c.measureText(label).width + 150;
+  c.globalAlpha = a; c.translate(-50 * (1 - (i === 0 ? inn : 1)) - 60 * out, 0);
+  c.fillStyle = C.dark; rr(c, 48, 612, w, 64, 32); c.fill();
+  const sw = i > 0 ? inn : 1; c.save(); c.translate(80, 644); c.scale(ez.back(sw, 2), ez.back(sw, 2)); c.fillStyle = C.acc; c.beginPath(); c.arc(0, 0, 20, 0, 7); c.fill(); c.font = MONO(22, 500); c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(String(i + 1), 0, 8); c.restore();
+  c.save(); c.beginPath(); c.rect(110, 616, w - 60, 56); c.clip(); c.font = SANS(28, 700); c.fillStyle = '#fff'; c.fillText(label, 116, 654 + (1 - sw) * 40);
+  const lw = c.measureText(label).width; c.font = MONO(16, 500); c.fillStyle = 'rgba(255,255,255,0.5)'; c.fillText(`${i + 1}/${STEP_NAMES.length}`, 116 + lw + 16, 652 + (1 - sw) * 40); c.restore();
+  c.restore();
+}
+function notification(c, t) {
+  const [n0, n1] = TL.notif, a = ez.outExpo(span(t, n0, n0 + 0.45)) * (1 - ez.in3(span(t, n1, n1 + 0.3))); if (a <= 0) return;
+  c.save(); c.translate((1 - a) * 420, 0); c.fillStyle = 'rgba(250,250,252,0.97)'; c.shadowColor = 'rgba(0,0,0,0.3)'; c.shadowBlur = 30; c.shadowOffsetY = 10; rr(c, 850, 22, 400, 82, 18); c.fill(); c.shadowColor = 'transparent';
+  c.fillStyle = '#000'; rr(c, 868, 40, 46, 46, 12); c.fill(); c.font = SITE(17, 800); c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText('RA', 891, 69); c.textAlign = 'left';
+  c.font = SANS(18, 700); c.fillStyle = C.ink; c.fillText('Email copied', 928, 58); c.font = SANS(17, 400); c.fillStyle = C.mute; c.fillText('devrayyan1@gmail.com', 928, 84);
+  checkMark(c, 1222, 52, 11, span(t, n0 + 0.2, n0 + 0.5), C.green); c.restore();
+}
+function outroCard(c, t) {
+  const O = TL.outro, a = ez.outExpo(span(t, O.card, O.card + 0.5)); if (a <= 0) return;
+  const l1 = '18 scenes, one scroll.', l2 = 'ceorayyan.netlify.app', cw = Math.max(textW(c, l1, SANS(40, 700)), textW(c, l2, SANS(24, 500))) + 180;
+  c.save(); c.globalAlpha = a; c.translate(-60 * (1 - a), 0); c.fillStyle = C.dark; rr(c, 48, 548, cw, 128, 24); c.fill();
+  checkMark(c, 102, 612, 26, span(t, O.card + 0.15, O.card + 0.5), C.green);
+  rise(c, l1, 146, 610, SANS(40, 700), '#fff', O.w1, t);
+  rise(c, l2, 148, 648, SANS(24, 500), 'rgba(255,255,255,0.62)', O.w2, t);
+  c.restore();
+}
+
+function explainer(ctx, t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.filter = 'none';
+  const [cx, cy, z] = track(CAM, t);
+  ctx.save(); ctx.translate(640, 360); ctx.scale(z, z); ctx.translate(-cx, -cy);
+  wallpaper(ctx, t);
+  const I = TL.intro, wa = ez.outExpo(span(t, I.win[0], I.win[1]));
+  if (wa > 0) { ctx.save(); ctx.globalAlpha = Math.min(1, wa * 1.4); ctx.translate(640, 360 + 50 * (1 - wa)); const s = 0.9 + 0.1 * wa; ctx.scale(s, s); ctx.translate(-640, -360); appWindow(ctx, t); ctx.restore(); }
+  // spotlights: the work card text, the Play demo button, the stack numbers, the Copy email button
+  spotlight(ctx, ...scr(64, 236), 300 * S, 236 * S, span(t, 10.5, 10.75) * (1 - span(t, 11.9, 12.2)));
+  spotlight(ctx, ...scr(758, 380), 164 * S, 64 * S, span(t, 15.6, 15.85) * (1 - span(t, 16.15, 16.4)));
+  spotlight(ctx, ...scr(52, 194), 770 * S, 60 * S, span(t, 19.9, 20.1) * (1 - span(t, 20.5, 20.75)));
+  spotlight(ctx, ...scr(58, 321), 142 * S, 54 * S, span(t, 25.1, 25.3) * (1 - span(t, 25.55, 25.8)));
+  cursor(ctx, t);
+  ctx.restore();
+  titleCard(ctx, t); stepCallout(ctx, t); notification(ctx, t); outroCard(ctx, t);
+  const v = ctx.createRadialGradient(640, 360, 420, 640, 360, 860); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.18)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, HH);
+}
+
+// =================================== SOUND SCORE ===================================
+// Calm and tactile: a warm, slow pad, crisp mouse clicks, soft wheel ticks, pops as chips and cards land,
+// a small two-note chime for each new step, a smooth swell on every camera move, a ping for the copied email.
+function scoreSound(k) {
+  { const k0 = k, G = 2.0; k = Object.assign({}, k0, { voice: (t, p) => k0.voice(t, Object.assign({}, p, { gain: (p.gain == null ? 0.3 : p.gain) * G })), hiss: (t, p) => k0.hiss(t, Object.assign({}, p, { gain: (p.gain == null ? 0.3 : p.gain) * G })), play: (n, t, o = {}) => k0.play(n, t, Object.assign({}, o, { gain: (o.gain == null ? 1 : o.gain) * G })) }); }
+  const I = TL.intro;
+  const rise1 = (t, g = 1) => { k.voice(t, { f: [[0, 700], [0.05, 1050]], dur: 0.07, gain: 0.06 * g, soft: true }); k.hiss(t, { dur: 0.012, filter: 'highpass', ff: 6000, gain: 0.04 * g, soft: true }); };
+  const chime = (t, n1 = 'E6', n2 = 'B6', g = 1, pan = 0) => { k.voice(t, { f: n1, dur: 0.5, gain: 0.07 * g, a: 0.003, verb: 0.3, pan }); k.voice(t + 0.08, { f: n2, dur: 0.7, gain: 0.06 * g, a: 0.003, verb: 0.3, pan }); };
+  const camMove = (t, dir = 1, g = 1) => k.hiss(t, { color: 'pink', dur: 0.6, filter: 'bandpass', ff: dir > 0 ? [[0, 400], [0.4, 1500]] : [[0, 1500], [0.5, 400]], q: 0.8, gain: 0.07 * g, a: 0.3, soft: true });
+  padBed(k, 0.1, TL.D - 0.2, { bpm: 80, gain: 1, cut: 1200, chords: [['D3', 'F#3', 'A3', 'C#4'], ['B2', 'D3', 'F#3', 'A3'], ['G2', 'B2', 'D3', 'F#3'], ['A2', 'C#3', 'E3', 'G#3']], hats: [2.6, 28.4] });
+  // title
+  k.play('tick', I.tag, { f: 3800, gain: 0.3, soft: true }); I.w1.concat(I.w2).forEach((t) => rise1(t)); k.play('pop', I.meta, { f: 820, gain: 0.4 });
+  k.play('whoosh', I.out[0], { dur: 0.6, gain: 0.45, dir: 1, top: 2200 }); k.play('pop', I.win[0] + 0.2, { f: 520, gain: 0.35 });
+  // step callouts (climbing)
+  TL.steps.forEach((t, i) => { chime(t + 0.05, ['E6', 'F#6', 'A6', 'B6', 'C#7'][i], ['B6', 'C#7', 'E7', 'F#7', 'G#7'][i], 0.9, -0.5); k.play('whoosh', t, { dur: 0.35, gain: 0.18, dir: 1, top: 1600, soft: true }); });
+  // clicks
+  TL.clicks.forEach((t) => k.play('click', t, { gain: 0.9 }));
+  // camera moves
+  for (let i = 1; i < CAM.length; i++) { const [a, , , za] = CAM[i - 1], [b, , , zb] = CAM[i]; if (Math.abs(zb - za) > 0.05 && b - a < 1) camMove(a, zb > za ? 1 : -1); }
+  // hello glitch cuts
+  TL.hello.slice(1).forEach((t, i) => { k.play('tick', t, { f: 2400 + i * 500, gain: 0.3, soft: true }); k.hiss(t, { dur: 0.05, filter: 'bandpass', ff: 3000, q: 1, gain: 0.05, soft: true }); });
+  // wheel ticks while the page scrolls
+  TL.scrolls.forEach((t) => { for (let j = 0; j < 4; j++) k.play('tick', t + j * 0.07, { f: 3000 - j * 200, gain: 0.22, soft: true }); k.play('whoosh', t + 0.1, { dur: 0.45, gain: 0.14, dir: -1, top: 1300, soft: true }); });
+  // nav jumps slide the page
+  [TL.clicks[0], TL.clicks[1], TL.clicks[3]].forEach((t) => k.play('whoosh', t + 0.1, { dur: 0.5, gain: 0.2, dir: -1, top: 1500, soft: true }));
+  // skills burst: chips pop out, smaller ones higher
+  k.play('whoosh', TL.burst, { dur: 0.3, gain: 0.2, dir: 1, top: 2600, soft: true });
+  CHIPS.forEach((ch, i) => { if (i % 2 === 0) k.play('pop', TL.burst + 0.05 + i * 0.03, { f: 820 + i * 45, gain: 0.26, pan: ch[2] < 600 ? -0.4 : 0.4 }); });
+  k.play('sparkle', TL.burst + 0.1, { gain: 0.7 });
+  // work: heading, cards, next project
+  k.play('pop', TL.workHead[1], { f: 640, gain: 0.4 }); k.play('whoosh', TL.card[0], { dur: 0.45, gain: 0.25, dir: -1, top: 1800 }); k.play('pop', TL.card[0] + 0.3, { f: 900, gain: 0.35 });
+  // game lab: play demo starts the run
+  k.hiss(TL.play + 0.02, { dur: 0.16, filter: 'bandpass', ff: [[0, 1800], [0.15, 4200]], q: 1.5, gain: 0.08 }); chime(TL.play + 0.15, 'A5', 'E6', 0.8, 0.3);
+  // stack: preview card pops on hover
+  k.play('pop', TL.hover[0] + 0.03, { f: 1000, gain: 0.35 }); k.play('tick', TL.hover[1], { f: 2600, gain: 0.2, soft: true });
+  // founder monogram draws
+  k.hiss(21.95, { color: 'pink', dur: 0.7, filter: 'bandpass', ff: [[0, 800], [0.7, 2400]], q: 1.2, gain: 0.05, a: 0.3, soft: true });
+  // result: email copied
+  chime(TL.copied[0] + 0.05, 'D6', 'A6', 1.1, 0.3); k.voice(TL.copied[0] + 0.2, { f: 'A6', dur: 0.8, gain: 0.04, a: 0.003, verb: 0.4, pan: 0.3 });
+  k.play('ping', TL.notif[0] + 0.1, { gain: 0.6, pan: 0.4 });
+  // outro
+  k.play('whoosh', TL.outro.card, { dur: 0.5, gain: 0.3, dir: 1, top: 1800 }); rise1(TL.outro.w1); rise1(TL.outro.w2, 0.7);
+  ['D4', 'F#4', 'A4', 'C#5'].forEach((n, i) => k.voice(TL.outro.card + 0.2 + i * 0.07, { f: n, dur: 1.8, gain: 0.045, a: 0.01, verb: 0.4, pan: (i - 1.5) * 0.25 }));
+}
+
+
+const BEATS = [
+  { t: 1.4, s: 0, e: 2.3, words: 'CEORAYYAN.NETLIFY.APP · “Rayyan’s new portfolio” · 18 SCENES · ONE SCROLL', cam: 'Full frame, title rises word by word', tr: 'Opening', snd: 'Pad starts, tick, word rises, pop on the pill' },
+  { t: 3.0, s: 2.4, e: 4.2, words: 'Hello → Hola → Bonjour → Hello. · Scroll · step 1 “Scroll the story”', cam: 'Full window; glitch cut on each word', tr: 'Title lifts away, browser window rises in', snd: 'Whoosh, step chime, glitch ticks' },
+  { t: 4.7, s: 4.2, e: 5.5, words: 'I am Rayyan Ahmed · Full-stack · Games · Apps · Karachi, Pakistan', cam: 'Full window', tr: 'Wheel scroll: page slides up (chevrons by cursor)', snd: 'Wheel ticks, soft whoosh' },
+  { t: 6.8, s: 5.5, e: 7.9, words: 'Laravel ✦ Next.js … → 14 skill chips burst out with confetti', cam: 'Zoom 1.4× into the left chip cluster, eases back', tr: 'Wheel scroll; marquee bursts into chips', snd: 'Swell, chip pops, sparkle' },
+  { t: 11.7, s: 7.9, e: 13.9, words: 'Web, AI & apps. → click Work → Built, shipped, live. → 01/08 UZMIYA → 02/08 Statanex · Research SaaS · Next.js Laravel MySQL · Live site', cam: 'Zoom 1.45× on the card text, yellow spotlight', tr: 'Scroll to devices, click “Work”, cards float in', snd: 'Click, whoosh, card whoosh + pop, step chime' },
+  { t: 16.9, s: 13.9, e: 18.6, words: 'More on GitHub. → click Lab → I build worlds. · Download APK 44 MB · Orb Runner · Play demo → Time counts', cam: 'Zoom 1.4× on the Orb Runner panel, spotlight on Play demo', tr: 'Click “Lab”, page slides', snd: 'Clicks, swish + chime on start' },
+  { t: 20.3, s: 18.6, e: 21.9, words: 'My stack. · Team 40+ · Shipped 9 · Founder since 2023 · hover Laravel → preview', cam: 'Zoom 1.5× on the numbers with spotlight, back out for the hover', tr: 'Wheel scroll from the lab', snd: 'Step chime, swell, pop on preview' },
+  { t: 23.1, s: 21.9, e: 23.4, words: 'Founder · Building Raynuc. · Rayyan Ahmed · Founder & CEO · 40+ team · 2023 founded · FAST-NUCES BS SE · Download CV', cam: 'Full window; RA monogram draws in', tr: 'Wheel scroll', snd: 'Ticks, soft draw swell' },
+  { t: 26.4, s: 23.4, e: 28.3, words: 'click Contact → Say hello. devrayyan1@gmail.com → Copy email → Copied ✓ · notification “Email copied”', cam: 'Zoom 1.28× on email + button, spotlight on Copy email', tr: 'Click “Contact”, page slides', snd: 'Click, chime on Copied, ping for the notification' },
+  { t: 30.6, s: 28.3, e: 31.5, words: '18 scenes, one scroll. · ceorayyan.netlify.app', cam: 'Ease out to 0.93×, lower third slides in', tr: 'Step pill and cursor leave', snd: 'Whoosh, soft four-note chord, pad fades' },
+];
+(async () => {
+  try { await Promise.all(['700 30px "DM Sans"', '600 30px "DM Sans"', '500 30px "DM Sans"', '400 30px "DM Sans"', '500 20px "DM Mono"', '800 30px "Inter"', '700 30px "Inter"', '600 30px "Inter"', '500 30px "Inter"', '400 30px "Inter"', 'italic 400 30px "Instrument Serif"', '400 30px "Instrument Serif"'].map((f) => document.fonts.load(f, 'AaZz09'))); await document.fonts.ready; } catch (e) {}
+  const grid = document.getElementById('grid');
+  BEATS.forEach((b, i) => {
+    const el = document.createElement('article'); el.className = 'beat';
+    const cv = document.createElement('canvas'); cv.width = 1280; cv.height = 720; cv.setAttribute('aria-label', `Beat ${i + 1}: ${b.words}`);
+    explainer(cv.getContext('2d'), b.t);
+    const info = document.createElement('div'); info.className = 'info';
+    info.innerHTML = `<div class="n">BEAT ${i + 1} · ${b.s.toFixed(1)}–${b.e.toFixed(1)} s · frame at ${b.t.toFixed(1)} s</div><dl><dt>On screen</dt><dd></dd><dt>Camera</dt><dd></dd><dt>From prev.</dt><dd></dd><dt>Sound</dt><dd></dd></dl>`;
+    const dds = info.querySelectorAll('dd'); [b.words, b.cam, b.tr, b.snd].forEach((s, j) => { dds[j].textContent = s; });
+    el.append(cv, info); grid.append(el);
+  });
+  window.__ready = true;
+})();
+</script>
