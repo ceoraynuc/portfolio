@@ -25,6 +25,10 @@ npx serve out      # preview the build
 
 `public/_headers` is copied into `out/`, so the APK and CV headers still apply.
 
+## Vercel (alternative host)
+
+`vercel.json` is included (Next.js, build `npm run build`, output `out`, plus the APK/CV headers). To host on Vercel: vercel.com → Add New → Project → import `ceoraynuc/portfolio` → project name `therayyan` (gives therayyan.vercel.app) → Deploy. Production branch: `main`.
+
 ## Scenes (in order)
 
 | # | Scene | What moves |
