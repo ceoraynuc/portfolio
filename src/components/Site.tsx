@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import dynamic from 'next/dynamic';
 import {
-  person, hellos, skillsA, skillsB, chips, projects, steps, stack, journey, places, quotes, stats, nav,
+  person, hellos, skillsA, skillsB, chips, projects, moreWork, games, gamesPlanned, gamesRepo, steps, stack, journey, places, quotes, stats, nav,
 } from '@/lib/data';
 import { live, subscribe } from '@/lib/store';
 import silhouette from '@/lib/silhouette.json';
@@ -194,11 +194,11 @@ export default function Site() {
 
   const navActive = (() => {
     const map: Record<string, string> = {
-      work: 'work', gallery: 'work', lab: 'lab', stack: 'stack', about: 'about', journey: 'about', places: 'about', words: 'about', together: 'contact', contact: 'contact', footer: 'contact',
+      work: 'work', gallery: 'work', lab: 'lab', games: 'games', stack: 'stack', about: 'about', journey: 'about', places: 'about', words: 'about', together: 'contact', contact: 'contact', footer: 'contact',
     };
     return map[scene] ?? '';
   })();
-  const dark = ['hello', 'work', 'gallery', 'lab', 'stack', 'together', 'footer'].includes(scene);
+  const dark = ['hello', 'work', 'gallery', 'lab', 'games', 'stack', 'together', 'footer'].includes(scene);
 
   return (
     <>
@@ -383,9 +383,14 @@ export default function Site() {
                   <p className="work__meta">{String(i + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')} · {p.kind}</p>
                   <h3 className="work__name">{p.name}</h3>
                   <ul className="tags">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
-                  <a className="pill pill--dark" href={p.href} target="_blank" rel="noopener noreferrer">
-                    {p.cta} <span className="pill__dot" aria-hidden="true"><Arrow /></span>
-                  </a>
+                  <div className="work__links">
+                    <a className="pill pill--dark" href={p.href} target="_blank" rel="noopener noreferrer">
+                      {p.cta} <span className="pill__dot" aria-hidden="true"><Arrow /></span>
+                    </a>
+                    {p.alt2 && (
+                      <a className="pill pill--ghost" href={p.alt2.href} target="_blank" rel="noopener noreferrer">{p.alt2.label}</a>
+                    )}
+                  </div>
                 </div>
               </li>
             ))}
@@ -397,6 +402,13 @@ export default function Site() {
           <div className="gal__head">
             <p className="eyebrow eyebrow--lemon">@{person.githubLabel}</p>
             <h2 id="gal-h" className="h-l">More on <Em>GitHub.</Em></h2>
+            <ul className="more">
+              {moreWork.map((m) => (
+                <li key={m.name}>
+                  <a href={m.href} target="_blank" rel="noopener noreferrer"><b>{m.name}</b> <span>{m.kind}</span></a>
+                </li>
+              ))}
+            </ul>
             <a className="pill pill--solid" href={person.github} target="_blank" rel="noopener noreferrer">Follow <Arrow /></a>
           </div>
           <div className="fan" aria-hidden="true">
@@ -411,6 +423,29 @@ export default function Site() {
         {/* 10 · Game lab */}
         <section id="lab" className="scene s-lab" data-scene="lab" aria-labelledby="lab-h">
           <GameLab />
+        </section>
+
+        {/* 10b · Games gallery */}
+        <section id="games" className="scene s-games" data-scene="games" aria-labelledby="games-h">
+          <div className="games">
+            <header className="games__head">
+              <p className="eyebrow eyebrow--lemon">{games.length} of {gamesPlanned} · Android</p>
+              <h2 id="games-h" className="h-l">3D <Em>games.</Em></h2>
+              <a className="pill pill--solid" href={gamesRepo} target="_blank" rel="noopener noreferrer">All games <Arrow /></a>
+            </header>
+            <ol className="games__grid">
+              {games.map((g) => (
+                <li key={g.n} className="game">
+                  <img src={g.img} alt={`${g.name} gameplay`} loading="lazy" decoding="async" />
+                  <div className="game__info">
+                    <h3>{g.name}</h3>
+                    <p>{g.tag}</p>
+                  </div>
+                  <a className="game__apk" href={g.apk} target="_blank" rel="noopener noreferrer" aria-label={`Download ${g.name} APK`}>APK</a>
+                </li>
+              ))}
+            </ol>
+          </div>
         </section>
 
         {/* 11 · Stack (menu list) */}

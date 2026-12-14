@@ -47,18 +47,47 @@ export type Project = {
   tags: string[];
   href: string;
   cta: string;
+  /** Optional second link (source code, APK). */
+  alt2?: { href: string; label: string };
 };
 
+const GH = 'https://github.com/ceoraynuc';
+
+/** Featured work, strongest first (AI + full stack + mobile + 3D). */
 export const projects: Project[] = [
-  { name: 'UZMIYA', kind: 'Fashion store', img: '/img/uzmiya.webp', alt: 'UZMIYA online store home page', tags: ['JavaScript SPA', 'PHP', 'JSON API'], href: 'https://uzmiya.great-site.net', cta: 'Live site' },
+  { name: 'Raynuc Learning', kind: 'AI test prep', img: '/img/raynuc-learning.webp', alt: 'Raynuc Learning home page with a practice question and the Raynuc AI panel', tags: ['Next.js', 'Laravel', 'AI tutor'], href: 'https://raynuclearning.vercel.app', cta: 'Live site', alt2: { href: `${GH}/raynuclearning`, label: 'Code' } },
+  { name: 'MK Volunteers', kind: 'Education portal', img: '/img/mkv-portal.webp', alt: 'MK Volunteers portal landing page', tags: ['Next.js', 'Express', 'MongoDB'], href: `${GH}/frontendatmkv`, cta: 'Code' },
+  { name: 'Kharcha Kro', kind: 'Money tracker app', img: '/img/kharcha-kro.webp', alt: 'Kharcha Kro app cover', tags: ['Flutter', 'iOS', 'Android'], href: `${GH}/kharchakro`, cta: 'Code' },
+  { name: 'UZMIYA 3D', kind: '3D fashion store', img: '/img/uzmiya-3d.webp', alt: 'UZMIYA 3D store with clothes on a rail', tags: ['React', 'Three.js', 'R3F'], href: 'https://ceoraynuc.github.io/uzmiya-3d/', cta: 'Live site', alt2: { href: `${GH}/uzmiya-3d`, label: 'Code' } },
   { name: 'Statanex', kind: 'Research SaaS', img: '/img/statanex.webp', alt: 'Statanex systematic review platform', tags: ['Next.js', 'Laravel', 'MySQL'], href: 'https://statanex.com/', cta: 'Live site' },
-  { name: 'Pansari Inn', kind: 'Herbal store', img: '/img/pansari-inn.webp', alt: 'Pansari Inn product catalogue', tags: ['Next.js', 'E-commerce'], href: 'https://www.pansariinn.pk/shop', cta: 'Live site' },
+  { name: 'Delegate Suite', kind: 'Model UN platform', img: '/img/tds.webp', alt: 'The Delegate Suite Model UN listings', tags: ['JavaScript', 'Postgres plan'], href: 'https://tds-two-zeta.vercel.app', cta: 'Live site', alt2: { href: `${GH}/tds`, label: 'Code' } },
+  { name: 'TCF tribute', kind: 'Unofficial concept', img: '/img/tcf-concept.webp', alt: 'Unofficial student concept site about The Citizens Foundation', tags: ['React', 'GSAP', 'Leaflet'], href: 'https://ceoraynuc.github.io/tcf-web/', cta: 'Live site', alt2: { href: `${GH}/tcf-web`, label: 'Code' } },
   { name: 'Raynuc AI', kind: 'AI chatbot', img: '/img/raynuc-ai.webp', alt: 'Raynuc AI chat interface', tags: ['JavaScript', 'Vite'], href: 'https://raynuc.vercel.app/', cta: 'Live site' },
   { name: 'CareerChat', kind: 'Career assistant', img: '/img/careerchat.webp', alt: 'CareerChat counselling chatbot', tags: ['JavaScript', 'Bootstrap'], href: 'https://careerchat.netlify.app/', cta: 'Live site' },
-  { name: 'Saadoova', kind: 'Watch shop', img: '/img/saadoova.webp', alt: 'Saadoova watch shop hero', tags: ['HTML', 'CSS', 'JavaScript'], href: 'https://saadoova.netlify.app/', cta: 'Live site' },
-  { name: 'BoxNBow', kind: 'Gift store', img: '/img/boxnbow.webp', alt: 'BoxNBow arts and stationery logo', tags: ['PHP', 'MySQL'], href: 'https://drive.google.com/file/d/19yAeV945_WEBpqELIVlM0nqWra8oMzWI/view', cta: 'Watch demo' },
-  { name: 'Unit Digit', kind: 'Math tool', img: '/img/unit-digit.webp', alt: 'Unit Place Digit Calculator', tags: ['JavaScript', 'Bootstrap'], href: 'https://unitdigitcalculator.vercel.app/', cta: 'Live site' },
 ];
+
+/** Smaller work, shown as a compact list. */
+export const moreWork: { name: string; kind: string; href: string }[] = [
+  { name: 'Pansari Inn', kind: 'Herbal store', href: 'https://www.pansariinn.pk/shop' },
+  { name: 'Saadoova', kind: 'Watch shop', href: 'https://saadoova.netlify.app/' },
+  { name: 'BoxNBow', kind: 'Gift store', href: 'https://drive.google.com/file/d/19yAeV945_WEBpqELIVlM0nqWra8oMzWI/view' },
+  { name: 'Unit Digit', kind: 'Math tool', href: 'https://unitdigitcalculator.vercel.app/' },
+  { name: 'Cheese Escape', kind: 'Unity game', href: '/downloads/the-great-cheese-escape.apk' },
+];
+
+export type Game = { n: number; name: string; tag: string; img: string; apk: string };
+const REL = `${GH}/android_games_phase/releases/tag`;
+/** 3D Android games (Babylon.js + Capacitor). Only games with a real APK release. */
+export const games: Game[] = [
+  { n: 1, name: 'Lava Escape 3D', tag: 'Volcano story run', img: '/img/game-lava-escape.webp', apk: `${REL}/01-lava-escape-3d` },
+  { n: 2, name: 'Ball Run 3D', tag: 'Neon night racing', img: '/img/game-ball-run.webp', apk: `${REL}/02-ball-run-3d` },
+  { n: 3, name: 'Floor Is Disappearing', tag: 'Game-show chaos', img: '/img/game-floor.webp', apk: `${REL}/03-floor-is-disappearing` },
+  { n: 4, name: 'Mini Golf World', tag: 'Storybook golf', img: '/img/game-mini-golf.webp', apk: `${REL}/04-mini-golf-world` },
+  { n: 5, name: 'Tower Climber', tag: 'Castle climb', img: '/img/game-tower.webp', apk: `${REL}/05-tower-climber` },
+  { n: 6, name: 'Treasure Island', tag: 'Island puzzles', img: '/img/game-treasure.webp', apk: `${REL}/06-treasure-island` },
+];
+export const gamesPlanned = 10;
+export const gamesRepo = `${GH}/android_games_phase`;
 
 export const steps = [
   { n: '01', word: 'Idea', label: 'Idea' },
@@ -115,6 +144,7 @@ export const stats = [
 export const nav = [
   { id: 'work', label: 'Work' },
   { id: 'lab', label: 'Lab' },
+  { id: 'games', label: 'Games' },
   { id: 'stack', label: 'Stack' },
   { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' },
