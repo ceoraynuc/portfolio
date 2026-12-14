@@ -29,10 +29,10 @@ npx serve out      # preview the build
 
 | # | Scene | What moves |
 | --- | --- | --- |
-| 1 | Hello | Hello in 8 languages, each fading in and out calmly, ending on "Hello." |
-| 2 | Hero | "I am Rayyan Ahmed" in huge type behind Rayyan's full-length photo |
+| 1 | Hello | Hello in 8 languages, fading calmly (no glitch), over a darkened photo seen through black stripes that slide open to reveal the hero |
+| 2 | Hero | "I am Rayyan Ahmed" behind Rayyan: a line draws his outline → fills into a black silhouette → his full-length photo (each stage is its own scroll stop) |
 | 3 | Colour wipe | Ember circle wipe, floating triangles/circles/squares, "Build." |
-| 4 | Skills | Two skill marquees behind a cobalt R disc burst into colour chips with confetti, then collapse into the disc, which grows to fill the screen |
+| 4 | Skills | Two skill marquees behind his black silhouette burst into colour chips with confetti, then collapse into a cobalt blob that fills the screen |
 | 5 | Devices | Blob fills the screen; laptop + phones with real project screenshots |
 | 6 | Orb | "Code that feels alive." + a particle orb that swirls under the pointer/finger; "Reset" pours it again |
 | 7 | Process ring | Idea → Design → Code → Ship; a dot travels the ring, big number in the centre |

@@ -81,3 +81,11 @@ Plan: remove sound · bring back one full photo · scroll that follows the desig
 - Driver: native (hidden) scroll scrubs the timeline again; ScrollTrigger snap settles on the next stop in the scroll direction; moves under ~60 px are ignored; nav links cancel any snap in progress.
 
 Tests (built `out/`, headless Chromium): 1, 2, 3, 5 and 8 wheel notches all come to rest exactly on a stop (1 notch = next scene); arrows, Page Down and a touch swipe settle on stops; wheel and touch reach all 18 scenes in order; nav links Work/Lab/About/Contact land on their scenes; no scrollbar; no sound button; game locks scrolling; reduced motion shows the stacked page; no console errors.
+
+## Loop 7 (14 Dec, Rayyan's screen recording of the first version)
+
+He asked for the black silhouette effect and the opening line effect back.
+- Hello: black stripes over his darkened photo slide open from the centre to reveal the hero (calm hello text, no glitch).
+- Hero: outline line draws → black silhouette → full-length photo, traced from the new photo; each stage is a scroll stop (1.85, 2.4, 3.1) so one scroll shows one stage.
+- Skills: his black silhouette behind the marquees and chip burst; chips collapse into the cobalt blob again.
+Tests: frames checked at each stage (1440×900, 390×844), scroll + snap suite re-run (wheel/keys/touch settle on stops, all scenes in order, no console errors); the Work nav link re-tested 4× during snapping.

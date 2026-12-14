@@ -182,7 +182,7 @@ html.motion #hello { z-index: 5; }
 }
 
 /* ---------- 1 · Hello ---------- */
-.s-hello { background: #000; color: #fff; }
+.s-hello { background: transparent; color: #fff; }
 html:not(.motion) .s-hello { background: #000; min-height: 70svh; display: grid; place-items: center; }
 .hello__words { position: absolute; inset: 0; display: grid; place-items: center; font-size: clamp(56px, 11vw, 176px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
 html:not(.motion) .hello__words { position: static; }
@@ -200,7 +200,20 @@ html:not(.motion) .hello__w:not(:first-child) { display: none; }
 /* ---------- 2 · Hero ---------- */
 .person { position: absolute; z-index: 2; bottom: 0; left: 58%; translate: -50% 0; height: min(86svh, 150vw); aspect-ratio: 359 / 850; pointer-events: none;
   -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent 100%); mask-image: linear-gradient(to bottom, #000 86%, transparent 100%); }
-.person__photo { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.18)); }
+.person__svg, .person__photo { position: absolute; inset: 0; width: 100%; height: 100%; }
+.person__photo { object-fit: contain; object-position: 50% 100%; }
+.person__fill { fill: #000; }
+.person__line { fill: none; stroke: #000; stroke-width: 2.2; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+html:not(.motion) .person--draw .person__fill, html:not(.motion) .person--draw .person__line { display: none; }
+.s-skills .person { left: 50%; z-index: 3; -webkit-mask-image: none; mask-image: none; }
+.blob { position: absolute; z-index: 6; left: 50%; top: 46%; width: 120px; height: 120px; translate: -50% -50%; border-radius: 50%; background: var(--cobalt); transform: scale(0); }
+html:not(.motion) .blob { display: none; }
+.hello__bg { position: absolute; inset: 0; background: #000; }
+.hello__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) brightness(0.4) contrast(1.15); transform: scale(1.08); }
+.hello__bars { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 3.2svh; pointer-events: none; }
+.hello__bars i { flex: 1; background: #000; transform-origin: 50% 50%; }
+html:not(.motion) .hello__bars, html:not(.motion) .hello__bg { display: none; }
+.hello__words { z-index: 2; }
 html:not(.motion) .s-hero .person { position: absolute; }
 .hero__mark { position: absolute; z-index: 2; right: max(3vw, calc(var(--gut) - 30px)); top: 50%; translate: 0 -46%; width: min(31vw, 60svh); aspect-ratio: 1; color: var(--cobalt); pointer-events: none; }
 .hero__mark .mk { width: 100%; height: 100%; }
@@ -513,6 +526,7 @@ html:not(.motion) .s-foot { min-height: 80svh; }
   .bar__name { font-size: 14px; }
   .bar__name { display: none; }
   .person { left: 50%; height: min(66svh, 150vw); }
+  .s-skills .person { height: min(60svh, 140vw); }
   .skills__core { width: min(46vw, 30svh); }
 
   .hero__type { top: calc(var(--bar-h) + 34px); }

@@ -65,20 +65,25 @@ export function initMotion(): Api {
     if (i < words.length - 1) helloLoop.to(w, { autoAlpha: 0, yPercent: -30, duration: 0.26, ease: 'power2.in' }, at + 0.38);
   });
   to('.hello__words', { y: -40, opacity: 0 }, 0.1, 0.35);
-  to('.hello__hint', { opacity: 0 }, 0.1, 0.25);
-  fromTo('.s-hello', { backgroundColor: 'rgba(0,0,0,1)' }, { backgroundColor: 'rgba(0,0,0,0)' }, 0.35, 0.55);
+  to('.hello__bg, .hello__hint', { opacity: 0 }, 0.15, 0.35);
+  // The "opening" lines: black stripes slide open from the centre and reveal the hero.
+  tl.to('.hello__bars i', { scaleX: 0, duration: 0.45, stagger: { each: 0.05, from: 'center' } }, 0.45);
 
   /* ---------------- 2 · Hero ---------------- */
-  scene('home', 0.4, 4.3, 2.0);
+  scene('home', 0.4, 4.3, 3.1);
   fromTo('.s-hero .hero__iam', { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1 }, 0.55, 0.3);
   fromTo('.s-hero .hero__l1', { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1 }, 0.6, 0.4);
   fromTo('.s-hero .hero__l2', { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1 }, 0.7, 0.4);
-  fromTo('.s-hero .person', { yPercent: 18, opacity: 0 }, { yPercent: 0, opacity: 1, ease: 'power2.out' }, 0.8, 0.8);
-  fromTo('.s-hero .person__photo', { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', ease: 'power2.out' }, 0.8, 0.9);
+  // Outline draws → fills into a black silhouette → the photo appears.
+  fromTo('.s-hero .person__line', { strokeDashoffset: 1, opacity: 1 }, { strokeDashoffset: 0 }, 0.8, 1.0);
+  fromTo('.s-hero .person__fill', { opacity: 0 }, { opacity: 1 }, 1.95, 0.4);
+  fromTo('.s-hero .person__photo', { opacity: 0, clipPath: 'inset(100% 0 0 0)' }, { opacity: 1, clipPath: 'inset(0% 0 0 0)' }, 2.55, 0.5);
+  to('.s-hero .person__line', { opacity: 0 }, 2.7, 0.3);
+  stop(1.85); // outline fully drawn
+  stop(2.4); // black silhouette
   fromTo('.hero__roles li, .hero__where', { y: 16, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.06 }, 1.2, 0.4);
-  stop(2.0);
-  to('.s-hero .hero__type', { scale: 1.06 }, 2.3, 1.4);
-  to('.s-hero .person', { scale: 1.04, transformOrigin: '50% 100%' }, 2.3, 1.4);
+  stop(3.1);
+  to('.s-hero .hero__type', { scale: 1.04 }, 3.1, 0.4);
 
 /* ---------------- 3 · Colour wipe ---------------- */
   scene('wipe', 3.4, 5.3);
@@ -92,8 +97,7 @@ export function initMotion(): Api {
 
   /* ---------------- 4 · Skills ---------------- */
   scene('skills', 4.7, 8.5);
-  fromTo('.skills__core', { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, ease: 'back.out(1.6)' }, 4.7, 0.45);
-  fromTo('.skills__core .mk-line', { strokeDashoffset: 1 }, { strokeDashoffset: 0, stagger: 0.15 }, 4.9, 0.6);
+  fromTo('.s-skills .person', { scale: 1.08, opacity: 0, transformOrigin: '50% 100%' }, { scale: 1, opacity: 1 }, 4.7, 0.4);
   fromTo('.marquee--ink .marquee__track', { xPercent: 0 }, { xPercent: -45 }, 4.7, 2.2);
   fromTo('.marquee--cobalt .marquee__track', { xPercent: -45 }, { xPercent: 0 }, 4.7, 2.2);
   stop(5.9);
@@ -109,8 +113,9 @@ export function initMotion(): Api {
   });
   fromTo('.confetti', { scale: 0.3, opacity: 0 }, { scale: 1.15, opacity: 1 }, 6.6, 0.45);
   to('.confetti', { scale: 1.6, opacity: 0 }, 7.1, 0.4);
-  to('.skills__core svg', { opacity: 0, scale: 0.6 }, 7.55, 0.25);
-  to('.skills__core', { scale: 14, ease: 'power2.in' }, 7.8, 0.6);
+  to('.s-skills .person', { opacity: 0, scale: 0.9 }, 7.6, 0.3);
+  fromTo('.blob', { scale: 0 }, { scale: 1, ease: 'back.out(2)' }, 7.65, 0.3);
+  to('.blob', { scale: 40, ease: 'power2.in' }, 7.95, 0.5);
 
   /* ---------------- 5 · Blue devices ---------------- */
   scene('apps', 8.35, 10.8, 9.3);
@@ -362,7 +367,7 @@ export function initMotion(): Api {
         if (dir > 0) return ps.find((p) => p > v) ?? ps[ps.length - 1];
         return [...ps].reverse().find((p) => p < v) ?? ps[0];
       },
-      duration: { min: 0.3, max: 0.9 },
+      duration: { min: 0.35, max: 1.1 },
       delay: 0.12,
       ease: 'power2.inOut',
       inertia: false,

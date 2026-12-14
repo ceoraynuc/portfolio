@@ -6,6 +6,7 @@ import {
   person, hellos, skillsA, skillsB, chips, projects, steps, stack, journey, places, quotes, stats, nav,
 } from '@/lib/data';
 import { live, subscribe } from '@/lib/store';
+import silhouette from '@/lib/silhouette.json';
 import MapPanel from './MapPanel';
 import GameLab from './GameLab';
 
@@ -59,6 +60,22 @@ function Mark({ className = '', label }: { className?: string; label?: string })
       <path className="mk-line" pathLength={1} d={R_LEG} />
       <circle className="mk-dot" cx="77" cy="24" r="6" />
     </svg>
+  );
+}
+
+const SIL = silhouette as { w: number; h: number; d: string };
+/** Rayyan's full-length photo with its traced outline (line-draw → black silhouette → photo). */
+function Person({ variant }: { variant: 'draw' | 'solid' }) {
+  return (
+    <div className={`person person--${variant}`}>
+      <svg className="person__svg" viewBox={`0 0 ${SIL.w} ${SIL.h}`} preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <path className="person__fill" d={SIL.d} />
+        {variant === 'draw' && <path className="person__line" d={SIL.d} pathLength={1} />}
+      </svg>
+      {variant === 'draw' && (
+        <img className="person__photo" src="/img/rayyan-full.webp" width={SIL.w} height={SIL.h} alt="Rayyan Ahmed" fetchPriority="high" />
+      )}
+    </div>
   );
 }
 
@@ -219,6 +236,10 @@ export default function Site() {
       <main id="main" className="stage">
         {/* 1 · Hello */}
         <section id="hello" className="scene s-hello" data-scene="hello" aria-label="Hello">
+          <div className="hello__bg" aria-hidden="true"><img src="/img/rayyan-hello.webp" alt="" /></div>
+          <div className="hello__bars" aria-hidden="true">
+            {Array.from({ length: 7 }, (_, i) => <i key={i} />)}
+          </div>
           <p className="hello__words">
             {hellos.map((h, i) => (
               <span key={i} lang={h.lang} dir={'dir' in h ? h.dir : undefined} className="hello__w" aria-hidden={i > 0 ? 'true' : undefined}>
@@ -238,9 +259,7 @@ export default function Site() {
               <span className="hero__l2">{person.last}</span>
             </h1>
           </div>
-          <div className="person">
-            <img className="person__photo" src="/img/rayyan-full.webp" width={359} height={850} alt="Rayyan Ahmed" fetchPriority="high" />
-          </div>
+          <Person variant="draw" />
           <ul className="hero__roles" aria-label="Roles">
             {person.roles.map((x) => <li key={x}>{x}</li>)}
           </ul>
@@ -268,12 +287,13 @@ export default function Site() {
               <line key={i} x1={c.x} y1={c.y} x2={c.x + Math.cos((c.rot * Math.PI) / 180) * c.len * 0.1} y2={c.y + Math.sin((c.rot * Math.PI) / 180) * c.len * 0.1} stroke={c.c} />
             ))}
           </svg>
-          <div className="skills__core" aria-hidden="true"><Mark /></div>
+          <Person variant="solid" />
           <ul className="chips" aria-label="Skills">
             {chips.map((c, i) => (
               <li key={c.t} className={`chip chip--${c.c}`} style={{ left: `${chipPos[i][0]}%`, top: `${chipPos[i][1]}%` }}>{c.t}</li>
             ))}
           </ul>
+          <div className="blob" aria-hidden="true" />
         </section>
 
         {/* 5 · Blue devices */}
