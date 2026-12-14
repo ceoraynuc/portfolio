@@ -50,3 +50,25 @@
 - Games 7–10 + diversity audit: only the nightly 1:21 AM run is left to build games (one per run).
 - Kharcha Kro push, Pages switch-on for uzmiya-3d and tcf-web: need Rayyan.
 - TCF round 3 onto main.
+
+## Check-up 3/5 — Tue Dec 15, 1:19 AM PKT
+
+Running at the same time: final-day 1/2 (started 1:23 AM, already made `claude/portfolio-projects`), nightly game run with the movement/physics fix (1:21 AM, nothing pushed yet), Raynuc redesign (2:00 AM). This check-up stayed out of their folders.
+
+| Repo | State | Missing |
+|---|---|---|
+| android_games_phase | 🚧 | Games 1–6 have APKs, CI green. Game 6 still 🚧. Games 7–10 not built. Diversity audit not done. Movement/physics fix (no walking through blocks / on sea, walk ≠ run, legs not crossing) is being done by the 1:21 AM run now; not checked yet. |
+| portfolio | 🚧 | PR #1 preview + main: 0 console errors, 0 overflow at 1440x900 and 390x844. All-projects page in progress (final-day runs). |
+| tcf-web | ✅ code / ⚠️ live | **Fixed:** rounds 3 + 4 now on `main`. Live site still 404: Pages is off. |
+| uzmiya-3d | ✅ code / ⚠️ live | Live site 404: Pages is off. |
+| raynuclearning + backendatraynuc | 🚧 | CI/Vercel green. Redesign + day planner + habits: 2:00 AM run. |
+| frontendatmkv + backendatmkv | ✅ | PRs #4 / #1 open, CI green. |
+| kharchakro | ❌ | Still "Initial commit"; code only in Rayyan's `kharchakro.bundle`. |
+| tds | ⏳ | Not started; 7:00 AM run (`claude/full-stack`). |
+
+### Fixed this run
+- tcf-web: the round 3 + 4 source (project doc) is now on `main` (Pakistan district map, Leaflet Karachi map with 198 campuses, TCF logo, notice only in footer). Build ok, Playwright check at both sizes + reduced motion: all interactions pass, 0 console errors, 0 overflow. New `media/screens/` + 55 s walkthrough. Deploy to gh-pages green.
+
+### Still broken / for next check-up
+- Check the movement/physics fix landed in every game (1:21 AM run) and that its CI is green.
+- Pages switch-on for uzmiya-3d + tcf-web, Kharcha Kro push: need Rayyan.
