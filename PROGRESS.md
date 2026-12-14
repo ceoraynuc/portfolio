@@ -58,3 +58,16 @@ Not covered: real iOS Safari / Android Chrome devices (only emulated), and frame
 - Hero photo replaced with Rayyan's passport-size photo (suit, white background) from the `claude/meet-rayyan-video` branch: background removed with rembg, black and white, outline re-traced for the line-draw and silhouette, bottom softly faded. The intro background is now his standing arms-crossed photo.
 - Logo changed from "RA" to "R" (top bar and founder monogram).
 - Checked at 1440×900 and 390×844: hero, skills silhouette, founder scene.
+
+## Loop 5 (14 Dec, Rayyan's feedback)
+
+Plan: scroll one scene at a time · better navbar logo · premium sounds on by default · calm hello · no photo · no overlapping cards.
+
+- Scroll replaced with scene stepping (no Lenis/ScrollTrigger): 35 stops on desktop, 36 on phones (extra stop scrolls the stack list). Inertial trackpad tails are ignored (one gesture = one step).
+- New geometric R mark: cobalt badge in the navbar with "Rayyan Ahmed", large drawn mark in the hero, white R in the skills disc, founder monogram, new favicons and share image.
+- New sound engine: soft plucks with reverb, filtered-noise whoosh per step, chime on copy; compressor and low master gain; throttled. On by default; unlocked on the first click, tap or key press.
+- Hello: glitch, stripes and photo removed; smooth fade/slide.
+- All photos of Rayyan removed (hero, silhouettes, hello background, share image).
+- Work cards laid out side by side with a gap (active full size, neighbours smaller and dimmer); gallery ring radius increased. The hero name and mark no longer overlap.
+
+Tests (built `out/`, headless Chromium): one wheel notch, a fast 6-notch flick, a trackpad swipe with a long inertial tail, ArrowDown, PageDown and one touch swipe each move exactly one stop; ArrowUp and a swipe back move one stop back; Home/End reach the ends; all 18 scenes reached in order by wheel and by touch; nav links land on their scenes; no scrollbar; game locks stepping; reduced motion shows the stacked page; sound pill shows "on" by default, audio runs after a click and not after a wheel alone, and "off" is remembered after reload; no console errors. Cards checked at 1280×720, 1440×900, 1920×1080 and 390×844.

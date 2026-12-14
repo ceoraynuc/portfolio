@@ -25,18 +25,26 @@ function Cards() {
       if (!m) return;
       const o = i - f;
       const a = Math.abs(o);
-      const baseX = portrait ? 0 : viewport.width * 0.16;
+      // Cards sit side by side and never overlap: the active one is full size,
+      // neighbours are smaller, tilted and dimmer, with a clear gap between them.
+      const gap = W * 0.16;
+      const sN = 0.62;
+      const sc = 1 - Math.min(a, 1) * (1 - sN) - Math.max(a - 1, 0) * 0.06;
+      const first = W / 2 + gap + (W * sN) / 2;
+      const dist = a <= 1 ? a * first : first + (a - 1) * (W * sN + gap);
+      const baseX = portrait ? 0 : viewport.width * 0.14;
       const baseY = portrait ? viewport.height * 0.14 : 0.05;
       m.position.set(
-        baseX + o * (portrait ? W * 0.95 : W * 0.78) + Math.sin(t * 0.6 + i) * 0.05,
-        baseY - o * (portrait ? 0.1 : 0.32) + Math.cos(t * 0.5 + i * 2) * 0.06,
-        -a * 3.2 - Math.min(a, 1) * 0.6,
+        baseX + Math.sign(o) * dist,
+        baseY + Math.cos(t * 0.5 + i * 2) * 0.04 * sc,
+        -Math.min(a, 1) * 0.8,
       );
-      m.rotation.set(Math.sin(t * 0.4 + i) * 0.03 + o * 0.05, -o * 0.42, o * 0.05);
-      m.scale.set(W, H, 1);
-      const op = THREE.MathUtils.clamp(1 - a * 0.42, 0, 1);
+      m.rotation.set(Math.sin(t * 0.4 + i) * 0.02, -Math.sign(o) * Math.min(a, 1) * 0.32, 0);
+      m.scale.set(W * sc, H * sc, 1);
+      // Cards already shown fade away quickly so they never cover the text on the left.
+      const op = o < 0 ? THREE.MathUtils.clamp(1 + o * 1.8, 0, 1) : THREE.MathUtils.clamp(1 - Math.max(a - 1, 0) * 0.5, 0, 1);
       m.material.opacity = op;
-      const shade = THREE.MathUtils.clamp(1 - a * 0.35, 0.35, 1);
+      const shade = THREE.MathUtils.clamp(1 - Math.min(a, 1) * 0.42 - Math.max(a - 1, 0) * 0.15, 0.3, 1);
       m.material.color.setRGB(shade, shade, shade);
       m.visible = op > 0.01;
     });

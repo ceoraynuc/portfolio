@@ -2,12 +2,11 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import dynamic from 'next/dynamic';
-import silhouette from '@/lib/silhouette.json';
 import {
   person, hellos, skillsA, skillsB, chips, projects, steps, stack, journey, places, quotes, stats, nav,
 } from '@/lib/data';
 import { live, subscribe } from '@/lib/store';
-import { setSound, sfx } from '@/lib/sound';
+import { setSound, sfx, loadSoundPref, unlockAudio } from '@/lib/sound';
 import MapPanel from './MapPanel';
 import GameLab from './GameLab';
 
@@ -48,20 +47,19 @@ function useLive<T>(pick: () => T) {
   return useSyncExternalStore(subscribe, pick, pick);
 }
 
-function Person({ id, variant }: { id: string; variant: 'draw' | 'solid' }) {
-  const { w, h, d } = silhouette as { w: number; h: number; d: string };
+/** Rayyan's "R" mark: a single-weight geometric R (stem, bowl, leg) with a dot. */
+const R_STEM = 'M 30 20 V 80';
+const R_BOWL = 'M 30 20 H 51 A 18 18 0 0 1 51 56 H 30';
+const R_LEG = 'M 46 56 L 67 80';
+function Mark({ className = '', label }: { className?: string; label?: string }) {
   return (
-    <div className={`person person--${variant}`} data-person={id}>
-      <svg className="person__svg" viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-        <path className="person__fill" d={d} />
-        {variant === 'draw' && <path className="person__line" d={d} pathLength={1} />}
-      </svg>
-      {variant === 'draw' && (
-        <picture>
-          <img className="person__photo" src="/img/rayyan-cut-bw.webp" width={w} height={h} alt="Rayyan Ahmed" fetchPriority="high" />
-        </picture>
-      )}
-    </div>
+    <svg className={`mk ${className}`} viewBox="0 0 100 100" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
+      <circle className="mk-disc" cx="50" cy="50" r="48" />
+      <path className="mk-line" pathLength={1} d={R_STEM} />
+      <path className="mk-line" pathLength={1} d={R_BOWL} />
+      <path className="mk-line" pathLength={1} d={R_LEG} />
+      <circle className="mk-dot" cx="77" cy="24" r="6" />
+    </svg>
   );
 }
 
@@ -79,11 +77,16 @@ function Arrow() {
 
 function Monogram() {
   return (
-    <svg className="mono" viewBox="0 0 300 300" role="img" aria-label="R monogram">
+    <svg className="mono" viewBox="0 0 300 300" role="img" aria-label="R mark">
       <circle className="mono__disc" cx="150" cy="150" r="138" />
       <path className="mono__ring" pathLength={1} d="M 60 214 A 105 105 0 1 1 232 96" />
       <path className="mono__ring mono__ring--2" pathLength={1} d="M 246 132 A 98 98 0 0 1 98 236" />
-      <path className="mono__glyph" pathLength={1} d="M 114 210 V 90 H 162 A 30 30 0 0 1 162 150 H 114 M 150 150 L 188 210" />
+      <g transform="translate(60 60) scale(1.8)">
+        <path className="mono__glyph" pathLength={1} d={R_STEM} />
+        <path className="mono__glyph" pathLength={1} d={R_BOWL} />
+        <path className="mono__glyph" pathLength={1} d={R_LEG} />
+        <circle className="mono__dot" cx="77" cy="24" r="5" />
+      </g>
     </svg>
   );
 }
@@ -115,7 +118,20 @@ function Phone({ img, alt, cls }: { img: string; alt: string; cls: string }) {
 
 export default function Site() {
   const scene = useLive(() => live.scene);
-  const [sound, setSoundState] = useState(false);
+  const [sound, setSoundState] = useState(true);
+  useEffect(() => {
+    setSoundState(loadSoundPref());
+    // Audio may only start after a real user gesture (click, tap or key press; a wheel doesn't count).
+    const unlock = () => unlockAudio();
+    window.addEventListener('pointerdown', unlock);
+    window.addEventListener('keydown', unlock);
+    window.addEventListener('touchend', unlock);
+    return () => {
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('keydown', unlock);
+      window.removeEventListener('touchend', unlock);
+    };
+  }, []);
   const [menu, setMenu] = useState(false);
   const [copied, setCopied] = useState(false);
   const [preview, setPreview] = useState<number | null>(null);
@@ -164,7 +180,7 @@ export default function Site() {
     const next = !sound;
     setSound(next);
     setSoundState(next);
-    if (next) sfx.click();
+    if (next) setTimeout(() => sfx.on(), 30);
   };
 
   const copy = async () => {
@@ -197,8 +213,8 @@ export default function Site() {
 
       <header className={`bar ${dark ? 'bar--dark' : ''} ${menu ? 'bar--open' : ''}`}>
         <a className="bar__brand" href="#home" onClick={go('home')} aria-label="Rayyan Ahmed, home">
-          <span className="bar__mark" aria-hidden="true">R</span>
-          <span className="bar__name">Rayyan</span>
+          <Mark className="bar__mark" />
+          <span className="bar__name"><b>Rayyan</b> Ahmed</span>
         </a>
         <nav className="bar__nav" aria-label="Sections">
           {nav.map((n) => (
@@ -225,20 +241,13 @@ export default function Site() {
         </nav>
       </header>
 
-      <div className="spacer" aria-hidden="true" />
 
       <main id="main" className="stage">
         {/* 1 · Hello */}
         <section id="hello" className="scene s-hello" data-scene="hello" aria-label="Hello">
-          <div className="hello__bg" aria-hidden="true">
-            <img src="/img/rayyan.webp" alt="" />
-          </div>
-          <div className="hello__bars" aria-hidden="true">
-            {Array.from({ length: 7 }, (_, i) => <i key={i} />)}
-          </div>
           <p className="hello__words">
             {hellos.map((h, i) => (
-              <span key={i} lang={h.lang} dir={'dir' in h ? h.dir : undefined} className="hello__w" data-text={h.text} aria-hidden={i > 0 ? 'true' : undefined}>
+              <span key={i} lang={h.lang} dir={'dir' in h ? h.dir : undefined} className="hello__w" aria-hidden={i > 0 ? 'true' : undefined}>
                 {h.text}
               </span>
             ))}
@@ -255,7 +264,7 @@ export default function Site() {
               <span className="hero__l2">{person.last}</span>
             </h1>
           </div>
-          <Person id="hero" variant="draw" />
+          <div className="hero__mark"><Mark label="R, Rayyan's mark" /></div>
           <ul className="hero__roles" aria-label="Roles">
             {person.roles.map((x) => <li key={x}>{x}</li>)}
           </ul>
@@ -283,13 +292,12 @@ export default function Site() {
               <line key={i} x1={c.x} y1={c.y} x2={c.x + Math.cos((c.rot * Math.PI) / 180) * c.len * 0.1} y2={c.y + Math.sin((c.rot * Math.PI) / 180) * c.len * 0.1} stroke={c.c} />
             ))}
           </svg>
-          <Person id="skills" variant="solid" />
+          <div className="skills__core" aria-hidden="true"><Mark /></div>
           <ul className="chips" aria-label="Skills">
             {chips.map((c, i) => (
               <li key={c.t} className={`chip chip--${c.c}`} style={{ left: `${chipPos[i][0]}%`, top: `${chipPos[i][1]}%` }}>{c.t}</li>
             ))}
           </ul>
-          <div className="blob" aria-hidden="true" />
         </section>
 
         {/* 5 · Blue devices */}
@@ -422,7 +430,7 @@ export default function Site() {
             <ul className="stack__list">
               {stack.map((s, i) => (
                 <li key={s.name} className="stack__row" tabIndex={0}
-                  onMouseEnter={(e) => { movePreview(e.clientX, e.clientY); setPreview(i); sfx.tick(); }} onMouseLeave={() => setPreview(null)}
+                  onMouseEnter={(e) => { movePreview(e.clientX, e.clientY); setPreview(i); sfx.hover(); }} onMouseLeave={() => setPreview(null)}
                   onFocus={(e) => { const r = e.currentTarget.getBoundingClientRect(); movePreview(r.right - 280, r.top); setPreview(i); }} onBlur={() => setPreview(null)}
                   onMouseMove={(e) => movePreview(e.clientX, e.clientY)}>
                   <span className="stack__icon" aria-hidden="true">{s.icon}</span>
