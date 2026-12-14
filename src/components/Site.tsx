@@ -6,7 +6,6 @@ import {
   person, hellos, skillsA, skillsB, chips, projects, steps, stack, journey, places, quotes, stats, nav,
 } from '@/lib/data';
 import { live, subscribe } from '@/lib/store';
-import { setSound, sfx, loadSoundPref, unlockAudio } from '@/lib/sound';
 import MapPanel from './MapPanel';
 import GameLab from './GameLab';
 
@@ -118,20 +117,6 @@ function Phone({ img, alt, cls }: { img: string; alt: string; cls: string }) {
 
 export default function Site() {
   const scene = useLive(() => live.scene);
-  const [sound, setSoundState] = useState(true);
-  useEffect(() => {
-    setSoundState(loadSoundPref());
-    // Audio may only start after a real user gesture (click, tap or key press; a wheel doesn't count).
-    const unlock = () => unlockAudio();
-    window.addEventListener('pointerdown', unlock);
-    window.addEventListener('keydown', unlock);
-    window.addEventListener('touchend', unlock);
-    return () => {
-      window.removeEventListener('pointerdown', unlock);
-      window.removeEventListener('keydown', unlock);
-      window.removeEventListener('touchend', unlock);
-    };
-  }, []);
   const [menu, setMenu] = useState(false);
   const [copied, setCopied] = useState(false);
   const [preview, setPreview] = useState<number | null>(null);
@@ -171,16 +156,8 @@ export default function Site() {
   const go = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault();
     setMenu(false);
-    sfx.click();
     if (navApi.current) navApi.current.go(id);
     else document.getElementById(id)?.scrollIntoView();
-  };
-
-  const toggleSound = () => {
-    const next = !sound;
-    setSound(next);
-    setSoundState(next);
-    if (next) setTimeout(() => sfx.on(), 30);
   };
 
   const copy = async () => {
@@ -194,7 +171,6 @@ export default function Site() {
       document.execCommand('copy');
       t.remove();
     }
-    sfx.copy();
     setCopied(true);
     setTimeout(() => setCopied(false), 1800);
   };
@@ -223,10 +199,6 @@ export default function Site() {
             </a>
           ))}
         </nav>
-        <button type="button" className={`pill pill--ghost sound ${sound ? 'is-on' : ''}`} onClick={toggleSound} aria-pressed={sound} aria-label={sound ? 'Sound on' : 'Sound off'}>
-          <span className="sound__bars" aria-hidden="true"><i /><i /><i /><i /></span>
-          <span className="sound__label">Sound <b>{sound ? 'on' : 'off'}</b></span>
-        </button>
         <a className="pill pill--solid bar__cta" href="#contact" onClick={go('contact')}>
           Hire me <Arrow />
         </a>
@@ -241,6 +213,8 @@ export default function Site() {
         </nav>
       </header>
 
+
+      <div className="spacer" aria-hidden="true" />
 
       <main id="main" className="stage">
         {/* 1 · Hello */}
@@ -264,7 +238,9 @@ export default function Site() {
               <span className="hero__l2">{person.last}</span>
             </h1>
           </div>
-          <div className="hero__mark"><Mark label="R, Rayyan's mark" /></div>
+          <div className="person">
+            <img className="person__photo" src="/img/rayyan-full.webp" width={359} height={850} alt="Rayyan Ahmed" fetchPriority="high" />
+          </div>
           <ul className="hero__roles" aria-label="Roles">
             {person.roles.map((x) => <li key={x}>{x}</li>)}
           </ul>
@@ -336,7 +312,7 @@ export default function Site() {
             </div>
             <div className="orb__ui">
               <span>Move to stir</span>
-              <button type="button" className="pill pill--line pill--sm" onClick={() => { sfx.click(); setOrbKey((k) => k + 1); }}>Reset</button>
+              <button type="button" className="pill pill--line pill--sm" onClick={() => { setOrbKey((k) => k + 1); }}>Reset</button>
             </div>
           </div>
         </section>
@@ -430,7 +406,7 @@ export default function Site() {
             <ul className="stack__list">
               {stack.map((s, i) => (
                 <li key={s.name} className="stack__row" tabIndex={0}
-                  onMouseEnter={(e) => { movePreview(e.clientX, e.clientY); setPreview(i); sfx.hover(); }} onMouseLeave={() => setPreview(null)}
+                  onMouseEnter={(e) => { movePreview(e.clientX, e.clientY); setPreview(i); }} onMouseLeave={() => setPreview(null)}
                   onFocus={(e) => { const r = e.currentTarget.getBoundingClientRect(); movePreview(r.right - 280, r.top); setPreview(i); }} onBlur={() => setPreview(null)}
                   onMouseMove={(e) => movePreview(e.clientX, e.clientY)}>
                   <span className="stack__icon" aria-hidden="true">{s.icon}</span>

@@ -71,3 +71,13 @@ Plan: scroll one scene at a time · better navbar logo · premium sounds on by d
 - Work cards laid out side by side with a gap (active full size, neighbours smaller and dimmer); gallery ring radius increased. The hero name and mark no longer overlap.
 
 Tests (built `out/`, headless Chromium): one wheel notch, a fast 6-notch flick, a trackpad swipe with a long inertial tail, ArrowDown, PageDown and one touch swipe each move exactly one stop; ArrowUp and a swipe back move one stop back; Home/End reach the ends; all 18 scenes reached in order by wheel and by touch; nav links land on their scenes; no scrollbar; game locks stepping; reduced motion shows the stacked page; sound pill shows "on" by default, audio runs after a click and not after a wheel alone, and "off" is remembered after reload; no console errors. Cards checked at 1280×720, 1440×900, 1920×1080 and 390×844.
+
+## Loop 6 (14 Dec, Rayyan's follow-up)
+
+Plan: remove sound · bring back one full photo · scroll that follows the design with snapping (Rayyan chose "scroll + snap").
+
+- Sound removed completely (button, engine, all calls).
+- Hero uses Rayyan's full-length standing photo (arms crossed), name behind him; R mark stays in the navbar, skills disc, founder section and favicons.
+- Driver: native (hidden) scroll scrubs the timeline again; ScrollTrigger snap settles on the next stop in the scroll direction; moves under ~60 px are ignored; nav links cancel any snap in progress.
+
+Tests (built `out/`, headless Chromium): 1, 2, 3, 5 and 8 wheel notches all come to rest exactly on a stop (1 notch = next scene); arrows, Page Down and a touch swipe settle on stops; wheel and touch reach all 18 scenes in order; nav links Work/Lab/About/Contact land on their scenes; no scrollbar; no sound button; game locks scrolling; reduced motion shows the stacked page; no console errors.

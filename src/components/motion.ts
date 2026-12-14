@@ -1,9 +1,10 @@
-// Scene-stepping stage. The page never scrolls: a fixed stage holds every scene and one
-// master GSAP timeline. Each wheel gesture, touch swipe or key press moves exactly one
-// "stop" forward or back, plays the animation in between, and then rests there.
+// Scroll + snap stage. A fixed stage holds every scene and one master GSAP timeline.
+// The (hidden) native scroll position scrubs the timeline, so animations follow the
+// visitor's scroll; when scrolling stops, it settles on the nearest "stop" (a scene's
+// resting point). Long parts of the design (projects, lists) take more scrolling.
 import gsap from 'gsap';
-import { live, emit, setScene, setPlace } from '@/lib/store';
-import { sfx } from '@/lib/sound';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { live, emit, setScene, setPlace, subscribe } from '@/lib/store';
 
 type Api = { go: (id: string) => void; destroy: () => void };
 
@@ -25,8 +26,10 @@ export function initMotion(): Api {
   const html = document.documentElement;
   if (!html.classList.contains('motion')) return calm();
 
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  window.scrollTo(0, 0);
+  const small = () => window.innerWidth < 760;
   const vw = () => window.innerWidth;
   const vh = () => window.innerHeight;
 
@@ -66,17 +69,16 @@ export function initMotion(): Api {
   fromTo('.s-hello', { backgroundColor: 'rgba(0,0,0,1)' }, { backgroundColor: 'rgba(0,0,0,0)' }, 0.35, 0.55);
 
   /* ---------------- 2 · Hero ---------------- */
-  scene('home', 0.4, 4.3, 2.3);
+  scene('home', 0.4, 4.3, 2.0);
   fromTo('.s-hero .hero__iam', { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1 }, 0.55, 0.3);
   fromTo('.s-hero .hero__l1', { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1 }, 0.6, 0.4);
   fromTo('.s-hero .hero__l2', { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1 }, 0.7, 0.4);
-  fromTo('.hero__mark .mk-disc', { scale: 0.4, opacity: 0, transformOrigin: '50% 50%' }, { scale: 1, opacity: 1, ease: 'back.out(1.5)' }, 0.8, 0.5);
-  fromTo('.hero__mark .mk-line', { strokeDashoffset: 1 }, { strokeDashoffset: 0, stagger: 0.18, ease: 'power2.inOut' }, 1.0, 0.8);
-  fromTo('.hero__mark .mk-dot', { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, ease: 'back.out(3)' }, 1.85, 0.3);
+  fromTo('.s-hero .person', { yPercent: 18, opacity: 0 }, { yPercent: 0, opacity: 1, ease: 'power2.out' }, 0.8, 0.8);
+  fromTo('.s-hero .person__photo', { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', ease: 'power2.out' }, 0.8, 0.9);
   fromTo('.hero__roles li, .hero__where', { y: 16, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.06 }, 1.2, 0.4);
-  stop(2.3);
+  stop(2.0);
   to('.s-hero .hero__type', { scale: 1.06 }, 2.3, 1.4);
-  to('.hero__mark', { rotation: -8, scale: 1.08 }, 2.3, 1.4);
+  to('.s-hero .person', { scale: 1.04, transformOrigin: '50% 100%' }, 2.3, 1.4);
 
 /* ---------------- 3 · Colour wipe ---------------- */
   scene('wipe', 3.4, 5.3);
@@ -259,7 +261,7 @@ export function initMotion(): Api {
   let lastPlace = -1;
   tl.fromTo(pl, { v: 0 }, {
     v: 2.99, duration: 1.8, immediateRender: false,
-    onUpdate: () => { const i = Math.floor(pl.v); if (i !== lastPlace) { lastPlace = i; setPlace(i); sfx.tick(); } },
+    onUpdate: () => { const i = Math.floor(pl.v); if (i !== lastPlace) { lastPlace = i; setPlace(i); } },
   }, m0 + 0.6);
   to('.s-map .map', { opacity: 0, y: -30 }, m0 + 2.55, 0.3);
 
@@ -309,7 +311,6 @@ export function initMotion(): Api {
   stops.push(...uniq);
 
   let current = '';
-  const marqueeEls = $$('.marquee');
   // Active scene follows the timeline's playhead, so UI matches what's on screen.
   const onTick = () => {
     const t = tl.time();
@@ -330,108 +331,71 @@ export function initMotion(): Api {
   tl.time(0);
   onTick();
 
-  let idx = 0;
-  let anim: gsap.core.Tween | null = null;
-  const busy = () => !!anim && anim.isActive();
+  // ---- Scroll drives the timeline; snapping settles on the nearest stop ----
+  const total = tl.duration();
+  const UNIT = () => Math.max(460, vh() * (small() ? 0.7 : 0.6));
+  const spacer = $('.spacer');
+  const sizeSpacer = () => { spacer.style.height = `${total * UNIT() + vh()}px`; };
+  sizeSpacer();
+  ScrollTrigger.addEventListener('refreshInit', sizeSpacer);
+  const stopsP = () => stops.map((t) => t / total);
+  let jumping: gsap.core.Tween | null = null;
+  const busy = () => !!jumping?.isActive();
+  const marqueeEls = $$('.marquee');
+  const st = ScrollTrigger.create({
+    trigger: spacer,
+    start: 'top top',
+    end: () => `+=${total * UNIT()}`,
+    animation: tl,
+    scrub: 0.6,
+    invalidateOnRefresh: true,
+    snap: {
+      // Directional: after any real scroll it settles on the next scene in that direction,
+      // so a small scroll never springs back to where it started.
+      snapTo: (v: number, self?: ScrollTrigger) => {
+        const ps = stopsP();
+        if (busy()) return v;
+        const eps = 60 / (total * UNIT()); // ignore tiny accidental scrolls
+        const on = ps.find((p) => Math.abs(p - v) < eps);
+        if (on !== undefined) return on;
+        const dir = self?.direction ?? 1;
+        if (dir > 0) return ps.find((p) => p > v) ?? ps[ps.length - 1];
+        return [...ps].reverse().find((p) => p < v) ?? ps[0];
+      },
+      duration: { min: 0.3, max: 0.9 },
+      delay: 0.12,
+      ease: 'power2.inOut',
+      inertia: false,
+    },
+    onUpdate: (self) => {
+      const v = Math.min(Math.abs(self.getVelocity()) / 900, 5);
+      marqueeEls.forEach((m) => m.style.setProperty('--blur', `${v.toFixed(2)}px`));
+    },
+  });
+  const yFor = (t: number) => st.start + (t / total) * (st.end - st.start);
   const nearest = (t: number) => {
     let best = 0;
     stops.forEach((s, i) => { if (Math.abs(s - t) < Math.abs(stops[best] - t)) best = i; });
     return best;
   };
-  let lastT = 0;
-  let lastNow = 0;
-  const goTo = (i: number, opts: { duration?: number; sound?: boolean } = {}) => {
+  const idx = () => nearest(tl.time());
+  const goTo = (i: number, opts: { duration?: number } = {}) => {
     i = Math.max(0, Math.min(stops.length - 1, i));
-    const target = stops[i];
-    const from = tl.time();
-    if (Math.abs(target - from) < 0.001) { idx = i; return; }
-    const dist = Math.abs(target - from);
-    const duration = opts.duration ?? Math.min(2.2, Math.max(0.75, dist * 0.55));
-    idx = i;
-    anim?.kill();
-    if (opts.sound !== false) sfx.step(i, target > from ? 1 : -1);
-    lastT = from;
-    lastNow = performance.now();
-    anim = gsap.to(tl, {
-      time: target,
-      duration,
-      ease: dist > 4 ? 'power3.inOut' : 'power2.inOut',
-      onUpdate: () => {
-        const now = performance.now();
-        const v = Math.abs(tl.time() - lastT) / Math.max(1, now - lastNow);
-        lastT = tl.time(); lastNow = now;
-        const b = Math.min(v * 2200, 5).toFixed(2);
-        marqueeEls.forEach((m) => m.style.setProperty('--blur', `${b}px`));
-      },
-      onComplete: () => marqueeEls.forEach((m) => m.style.setProperty('--blur', '0px')),
-    });
-  };
-  const step = (dir: 1 | -1) => {
-    if (live.playing || busy()) return;
-    goTo(idx + dir);
-  };
-  const jump = (t: number, immediate = false) => {
-    const i = nearest(t);
-    if (immediate) { anim?.kill(); idx = i; tl.time(stops[i]); return; }
-    goTo(i);
-  };
-
-  // ---- Input: wheel / trackpad. One gesture = one step (inertia tail ignored). ----
-  let gestureEnd = 0;
-  let consumed = false;
-  let acc = 0;
-  const onWheel = (e: WheelEvent) => {
-    if ((e.target as Element)?.closest?.('.arena.is-playing')) return;
-    e.preventDefault();
-    const now = performance.now();
-    if (now > gestureEnd) { consumed = busy(); acc = 0; } // a new gesture starts after a quiet gap
-    gestureEnd = now + 240;
-    if (consumed) return;
-    acc += Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : 0;
-    if (Math.abs(acc) >= 24) {
-      consumed = true;
-      step(acc > 0 ? 1 : -1);
+    const target = yFor(stops[i]);
+    const dist = Math.abs(target - window.scrollY) / UNIT();
+    const duration = opts.duration ?? Math.min(2.2, 0.6 + dist * 0.06);
+    jumping?.kill();
+    { // cancel a snap that may still be settling
+      const sn = st.getTween(true) as unknown as { kill?: () => void; tween?: { kill: () => void } } | undefined;
+      if (sn?.tween) sn.tween.kill(); else if (typeof sn?.kill === 'function') sn.kill();
     }
+    const o = { y: window.scrollY };
+    if (duration < 0.05) { window.scrollTo(0, target); st.update(); return; }
+    jumping = gsap.to(o, { y: target, duration, ease: 'power3.inOut', onUpdate: () => window.scrollTo(0, o.y) });
   };
-  window.addEventListener('wheel', onWheel, { passive: false });
-
-  // ---- Input: touch swipes ----
-  let ty = 0, tx = 0, tOn = false;
-  const onTouchStart = (e: TouchEvent) => {
-    tOn = !(e.target as Element)?.closest?.('.arena.is-playing');
-    ty = e.touches[0].clientY; tx = e.touches[0].clientX;
-  };
-  const onTouchMove = (e: TouchEvent) => { if (tOn && e.cancelable) e.preventDefault(); };
-  const onTouchEnd = (e: TouchEvent) => {
-    if (!tOn) return;
-    const t = e.changedTouches[0];
-    const dy = ty - t.clientY, dx = tx - t.clientX;
-    if (Math.abs(dy) > 40 && Math.abs(dy) > Math.abs(dx)) step(dy > 0 ? 1 : -1);
-  };
-  window.addEventListener('touchstart', onTouchStart, { passive: true });
-  window.addEventListener('touchmove', onTouchMove, { passive: false });
-  window.addEventListener('touchend', onTouchEnd, { passive: true });
-
-  // ---- Input: keyboard ----
-  const onKey = (e: KeyboardEvent) => {
-    if (live.playing || e.altKey || e.ctrlKey || e.metaKey) return;
-    const t = e.target as HTMLElement;
-    if (t?.closest?.('input, textarea, select, [contenteditable="true"]')) return;
-    const onControl = !!t?.closest?.('button, a, [role="button"]');
-    let dir: 0 | 1 | -1 = 0;
-    if (e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !onControl && !e.shiftKey)) dir = 1;
-    else if (e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && !onControl && e.shiftKey)) dir = -1;
-    else if (e.key === 'Home') { e.preventDefault(); goTo(0); return; }
-    else if (e.key === 'End') { e.preventDefault(); goTo(stops.length - 1); return; }
-    if (!dir) return;
-    e.preventDefault();
-    if (!e.repeat || !busy()) step(dir);
-  };
-  window.addEventListener('keydown', onKey);
-
   const go = (id: string) => {
     const t = marks[id];
-    if (t !== undefined) jump(t);
+    if (t !== undefined) goTo(nearest(t));
   };
 
   // Keyboard focus into a scene that isn't on screen brings it on screen.
@@ -440,29 +404,26 @@ export function initMotion(): Api {
     if (!s || s.classList.contains('is-active')) return;
     const id = s.id || s.dataset.scene || '';
     const t = marks[id];
-    if (t !== undefined) jump(t, true);
+    if (t !== undefined) goTo(nearest(t), { duration: 0 });
   };
   document.addEventListener('focusin', onFocus);
 
+  // Game: freeze page scrolling while playing.
+  const unsub = subscribe(() => {
+    document.documentElement.classList.toggle('is-playing', live.playing);
+  });
+
   // Deep links (#work etc.)
   const hash = location.hash.slice(1);
-  if (hash && marks[hash] !== undefined) jump(marks[hash], true);
+  if (hash && marks[hash] !== undefined) requestAnimationFrame(() => go(hash));
+  else window.scrollTo(0, 0);
 
-  // Resize: recompute function-based values (chip positions, list offsets, fan radius).
-  let rz = 0;
-  const onResize = () => {
-    clearTimeout(rz);
-    rz = window.setTimeout(() => {
-      const t = tl.time();
-      placeFan();
-      tl.invalidate();
-      tl.time(0); tl.time(t);
-    }, 200);
-  };
-  window.addEventListener('resize', onResize);
+  ScrollTrigger.addEventListener('refreshInit', placeFan);
+  const onResize = () => ScrollTrigger.refresh();
+  window.addEventListener('orientationchange', onResize);
   // Small hook for automated tests / screenshots.
   (window as unknown as { __ra: unknown }).__ra = {
-    marks, stops, tl, go, step, goTo, idx: () => idx, busy,
+    marks, stops, tl, go, goTo, idx, busy, yFor,
     total: tl.duration(),
     ranges: ranges.map((r) => ({ id: r.id, start: r.start, end: r.end })),
   };
@@ -473,13 +434,12 @@ export function initMotion(): Api {
     go,
     destroy: () => {
       document.removeEventListener('focusin', onFocus);
-      window.removeEventListener('resize', onResize);
-      window.removeEventListener('wheel', onWheel);
-      window.removeEventListener('touchstart', onTouchStart);
-      window.removeEventListener('touchmove', onTouchMove);
-      window.removeEventListener('touchend', onTouchEnd);
-      window.removeEventListener('keydown', onKey);
-      anim?.kill();
+      window.removeEventListener('orientationchange', onResize);
+      ScrollTrigger.removeEventListener('refreshInit', sizeSpacer);
+      ScrollTrigger.removeEventListener('refreshInit', placeFan);
+      unsub();
+      jumping?.kill();
+      st.kill();
       tl.kill();
       helloLoop.kill();
     },

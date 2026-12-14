@@ -3,7 +3,6 @@
 import { useSyncExternalStore } from 'react';
 import map from '@/lib/map.json';
 import { live, subscribe, setPlace } from '@/lib/store';
-import { sfx } from '@/lib/sound';
 
 type Place = { readonly id: string; readonly name: string; readonly note: string; readonly detail: string };
 type MapData = { W: number; H: number; land: string; high: { pk: string; ng: string }; grat: string; pins: Record<string, [number, number]> };
@@ -35,7 +34,7 @@ export default function MapPanel({ places }: { places: readonly Place[] }) {
           {places.map((p, i) => (
             <li key={p.id}>
               <button type="button" className={`map__item ${i === idx ? 'is-on' : ''}`} aria-pressed={i === idx}
-                onClick={() => { sfx.tick(); setPlace(i); }}>
+                onClick={() => setPlace(i)}>
                 <span className="map__n">{String(i + 1).padStart(2, '0')}</span>
                 <span className="map__t"><b>{p.name}</b><small>{p.note}</small></span>
                 <i className="map__r" aria-hidden="true" />

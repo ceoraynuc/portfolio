@@ -2,9 +2,9 @@
 
 Live: [ceorayyan.netlify.app](https://ceorayyan.netlify.app)
 
-A scene-stepping portfolio. The page never scrolls: one fixed stage holds 18 full-screen scenes on a single GSAP timeline. Each wheel gesture, trackpad swipe, touch swipe or key press (arrows, Page Up/Down, Space; Home/End jump to the ends) moves exactly one stop, plays the animation in between, and rests there.
+A scroll-and-snap portfolio. One fixed stage holds 18 full-screen scenes on a single GSAP timeline, and the (hidden) scroll position drives it, so animations follow the visitor's scroll. When scrolling stops, the page settles on the next scene in the direction of travel (tiny accidental scrolls are ignored). Long parts of the design (projects, lists) take more scrolling. Wheel, trackpad, touch and keys all work.
 
-Built with Next.js 16 (App Router, TypeScript, static export), GSAP, React Three Fiber + drei (the orb and the floating work cards) and plain Three.js (the Orb Runner demo). Everything is bundled with npm; no runtime CDNs.
+Built with Next.js 16 (App Router, TypeScript, static export), GSAP + ScrollTrigger, React Three Fiber + drei (the orb and the floating work cards) and plain Three.js (the Orb Runner demo). Everything is bundled with npm; no runtime CDNs.
 
 ## Run locally
 
@@ -30,7 +30,7 @@ npx serve out      # preview the build
 | # | Scene | What moves |
 | --- | --- | --- |
 | 1 | Hello | Hello in 8 languages, each fading in and out calmly, ending on "Hello." |
-| 2 | Hero | "I am Rayyan Ahmed" in huge type with the R mark drawing itself |
+| 2 | Hero | "I am Rayyan Ahmed" in huge type behind Rayyan's full-length photo |
 | 3 | Colour wipe | Ember circle wipe, floating triangles/circles/squares, "Build." |
 | 4 | Skills | Two skill marquees behind a cobalt R disc burst into colour chips with confetti, then collapse into the disc, which grows to fill the screen |
 | 5 | Devices | Blob fills the screen; laptop + phones with real project screenshots |
@@ -54,7 +54,7 @@ npx serve out      # preview the build
 | --- | --- |
 | `src/lib/data.ts` | All text content (projects, stack, journey, places, quotes). Edit here. |
 | `src/components/Site.tsx` | Markup for every scene |
-| `src/components/motion.ts` | The master timeline, its stops (where each step rests), and wheel/touch/key input |
+| `src/components/motion.ts` | The master timeline, its stops (where scrolling settles), and the scroll + snap driver |
 | `src/components/three/` | R3F orb and work cards |
 | `src/components/MapPanel.tsx`, `src/lib/map.json` | Map; regenerate with `node scripts/make-map.mjs` (Natural Earth via `world-atlas`) |
 | `src/lib/game-demo.js` | Orb Runner (ported from the old site) |
@@ -65,15 +65,15 @@ npx serve out      # preview the build
 ## Common edits
 
 - **Add a project:** add an entry to `projects` in `src/lib/data.ts` and a 16:10 image to `public/img/`. The cards, dots and timeline adjust automatically.
-- **No photo for now** (Rayyan's choice, 14 Dec). The brand mark is the geometric R in `Site.tsx` (`Mark`); favicons are generated from `public/favicon.svg` with `node scripts/make-favicons.mjs`.
+- **Photo:** `public/img/rayyan-full.webp` is Rayyan's full-length standing photo (`p1.jpg` on the `claude/meet-rayyan-video` branch) with the background removed (rembg). The brand mark is the geometric R in `Site.tsx` (`Mark`); favicons come from `public/favicon.svg` via `node scripts/make-favicons.mjs`.
 - **CV:** `public/cv.pdf` is generated from `public/cv/cv.html` (print to PDF, A4).
 
 ## Accessibility and performance
 
-- No scrollbar: the page doesn't scroll at all; wheel, touch and keys step through scenes.
+- No visible scrollbar on any browser; native scrolling is kept, so keyboard and assistive tech still work.
 - Tabbing into an off-screen scene brings that scene on screen. Nav links, skip link and the mobile menu jump to scenes.
 - `prefers-reduced-motion`: the stage is switched off and the page becomes a normal stacked page with every scene in its final state.
 - 3D loads lazily (the orb mounts near its scene, the work cards near theirs, the game when the lab is reached). Images are WebP. The Chinese "你好" uses a 1 KB two-glyph subset of Noto Sans SC (OFL, licence in `public/fonts/`).
-- Sound is on by default (a saved "off" is remembered): soft synthesized plucks, whooshes and chimes, no audio files. Browsers only allow audio after a click, tap or key press, so it starts with the first one (a wheel alone doesn't count).
+- No sound (removed at Rayyan's request, 14 Dec).
 
 The previous static site is in git history (commit `4ac81f0` on `main`).

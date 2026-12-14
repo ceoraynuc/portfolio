@@ -158,8 +158,11 @@ h1, h2, h3, p, figure, blockquote, dl, dd { margin: 0; }
 /* ==========================================================================
    Stage mode (scroll scrubs one timeline; the stage never moves)
    ========================================================================== */
-html.motion, html.motion body { overflow: hidden; overscroll-behavior: none; height: 100%; }
-html.motion .stage { position: fixed; inset: 0; overflow: hidden; touch-action: none; }
+html.motion .spacer { display: block; width: 1px; }
+html:not(.motion) .spacer { display: none; }
+html.motion { overscroll-behavior-y: none; }
+html.motion.is-playing, html.motion.is-playing body { overflow: hidden; }
+html.motion .stage { position: fixed; inset: 0; overflow: hidden; }
 html.motion .scene { position: absolute; inset: 0; overflow: hidden; isolation: isolate; }
 html.motion.motion-ready .scene:not(.is-live) { opacity: 0 !important; pointer-events: none; }
 html.motion .scene:not(.is-live) * { pointer-events: none !important; }
@@ -195,6 +198,10 @@ html:not(.motion) .hello__w:not(:first-child) { display: none; }
 /* ---------- Person (hero, skills) ---------- */
 
 /* ---------- 2 · Hero ---------- */
+.person { position: absolute; z-index: 2; bottom: 0; left: 58%; translate: -50% 0; height: min(86svh, 150vw); aspect-ratio: 359 / 850; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent 100%); mask-image: linear-gradient(to bottom, #000 86%, transparent 100%); }
+.person__photo { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.18)); }
+html:not(.motion) .s-hero .person { position: absolute; }
 .hero__mark { position: absolute; z-index: 2; right: max(3vw, calc(var(--gut) - 30px)); top: 50%; translate: 0 -46%; width: min(31vw, 60svh); aspect-ratio: 1; color: var(--cobalt); pointer-events: none; }
 .hero__mark .mk { width: 100%; height: 100%; }
 .hero__mark .mk-disc { fill: rgba(43, 59, 255, 0.1); }
@@ -208,7 +215,7 @@ html:not(.motion) .skills__core { position: relative; left: auto; top: auto; tra
 html:not(.motion) .s-hero { min-height: 100svh; }
 .hero__type { position: absolute; z-index: 1; left: var(--gut); right: var(--gut); top: max(calc(var(--bar-h) + 40px), 15svh); transform-origin: 30% 40%; }
 .hero__iam { font-size: clamp(24px, 3vw, 52px); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.1em; }
-.hero__name { font-size: clamp(60px, 13.6vw, 206px); font-weight: 900; font-stretch: 112%; line-height: 0.84; letter-spacing: -0.045em; }
+.hero__name { font-size: clamp(60px, 18vw, 250px); font-weight: 900; font-stretch: 112%; line-height: 0.84; letter-spacing: -0.045em; }
 .hero__name span { display: block; }
 .hero__l2 { padding-left: 0.42em; }
 .hero__roles { position: absolute; z-index: 3; left: var(--gut); bottom: 6svh; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -505,8 +512,7 @@ html:not(.motion) .s-foot { min-height: 80svh; }
   .bar__cta { height: 38px; padding: 0 14px; }
   .bar__name { font-size: 14px; }
   .bar__name { display: none; }
-  .hero__name { font-size: 18.5vw; }
-  .hero__mark { right: 50%; top: auto; translate: 50% 0; width: min(70vw, 40svh); bottom: 13svh; }
+  .person { left: 50%; height: min(66svh, 150vw); }
   .skills__core { width: min(46vw, 30svh); }
 
   .hero__type { top: calc(var(--bar-h) + 34px); }
