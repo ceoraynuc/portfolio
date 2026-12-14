@@ -27,3 +27,26 @@
 - Kharcha Kro: push the Dec 8 bundle (`git pull kharchakro.bundle main && git push`), or a run must rebuild it.
 - TCF round 3 (globe, Karachi map, reels, light donate card, new footer) is in project doc `claude/tcf-web-src-latest.tar.gz.b64`, not yet on main.
 - Games 6–10, diversity audit, Raynuc 3/3, portfolio projects page: left for final-day runs (Dec 15 12:23 AM, 1:21 AM, 2:28 PM) — this run stayed light to save usage for them.
+
+## Check-up 2/5 — Mon Dec 14, 8:19 PM PKT
+
+### Missing / broken
+| Item | State |
+|---|---|
+| Rebuild chain (Rayyan's request, 3:41 PM) | ❌ its first run errored in 18 s (10:47 UTC) before making its safety-net, so the chain is dead. This check-up tried to recreate it for 4:41 AM; the scheduler blocked the action. |
+| Game 6 Treasure Island | 🚧 loop 1 pushed 11:26 UTC: sim 4/4, headless test ok:true, CI green, APK release exists. README still said ⏳, no media/. |
+| Games 7–10, diversity audit | ❌ not built |
+| Kharcha Kro | ❌ unchanged: repo still "Initial commit". Source exists only in Rayyan's `kharchakro.bundle` (Dec 8). Push access now OK (admin), Flutter downloads reachable, so a run could push it if given the bundle. |
+| TCF round 3 | ⚠️ still only in project doc `claude/tcf-web-src-latest.tar.gz.b64` (too big to move to disk from a run). Main has round 2. |
+| UZMIYA + TCF live sites | ❌ 404, Pages still off (API blocked for runs; Rayyan must switch it on). |
+| Portfolio | ✅ main + PR #1 preview load, 0 console errors at 1440x900 and 390x844 |
+| Raynuc Learning `claude/platform` | ✅ redesign + demo mode pushed today, Vercel preview green |
+| MKV, backendatraynuc CI | ✅ green |
+
+### Fixed this run
+- android_games_phase: Game 6 README row → 🚧 with APK link; CI screenshots (13) copied to `games/06-treasure-island/media/`. Tonight's 1:21 AM game run will now continue Game 6 instead of starting over.
+
+### Still broken / for next check-up
+- Games 7–10 + diversity audit: only the nightly 1:21 AM run is left to build games (one per run).
+- Kharcha Kro push, Pages switch-on for uzmiya-3d and tcf-web: need Rayyan.
+- TCF round 3 onto main.
