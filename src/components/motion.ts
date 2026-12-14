@@ -216,8 +216,22 @@ export function initMotion(): Api {
   fromTo('.arena', { scale: 0.9, opacity: 0, rotationX: 12 }, { scale: 1, opacity: 1, rotationX: 0, ease: 'power2.out' }, l0 + 0.2, 0.5);
   to('.lab', { opacity: 0, y: -40 }, l0 + 2.1, 0.35);
 
+  /* ---------------- 10b · Games gallery ---------------- */
+  const gm0 = l0 + 2.3;
+  scene('games', gm0, gm0 + 2.4, gm0 + 0.9);
+  stop(gm0 + 0.9);
+  fromTo('.s-games', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.inOut' }, gm0 - 0.1, 0.4);
+  fromTo('.games__head > *', { y: 40, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.07 }, gm0 + 0.15, 0.4);
+  fromTo('.game', { y: 60, opacity: 0, rotationX: 18 }, { y: 0, opacity: 1, rotationX: 0, stagger: 0.06, ease: 'power2.out' }, gm0 + 0.25, 0.5);
+  const gamesOver = () => { const el = $('.games'); return el ? vh() - 20 - (el.scrollHeight + el.offsetTop) : 0; };
+  if (gamesOver() < -10) {
+    stop(gm0 + 1.6);
+    tl.to('.games', { y: () => Math.min(0, gamesOver()), duration: 0.5, ease: 'none' }, gm0 + 1.0);
+  }
+  to('.games', { opacity: 0, y: -40 }, gm0 + 2.05, 0.3);
+
   /* ---------------- 11 · Stack ---------------- */
-  const k0 = l0 + 2.35;
+  const k0 = gm0 + 2.35;
   scene('stack', k0, k0 + 3.0, k0 + 1.0);
   stop(k0 + 1.0);
   const stackOver = () => { const el = $('.stack__inner'); return vh() - 40 - (el.scrollHeight + el.offsetTop); };
