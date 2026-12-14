@@ -89,3 +89,9 @@ He asked for the black silhouette effect and the opening line effect back.
 - Hero: outline line draws → black silhouette → full-length photo, traced from the new photo; each stage is a scroll stop (1.85, 2.4, 3.1) so one scroll shows one stage.
 - Skills: his black silhouette behind the marquees and chip burst; chips collapse into the cobalt blob again.
 Tests: frames checked at each stage (1440×900, 390×844), scroll + snap suite re-run (wheel/keys/touch settle on stops, all scenes in order, no console errors); the Work nav link re-tested 4× during snapping.
+
+## Loop 8 (14 Dec): live site lost all scroll animations after merge
+
+Cause: Netlify's edge injects an HTML comment ("This site is hosted on Netlify…") plus a line break into `<head>`. React saw nodes it didn't render, threw hydration error #418 and re-rendered the whole document, which removed the `motion` class set by the boot script, so the site fell back to the plain stacked (reduced-motion) layout. Reproduced locally by injecting the same comment into `out/index.html`.
+Fix: the boot script (runs before hydration) removes comment and blank text nodes from `<head>`; Site.tsx re-applies the `motion`/`calm` class if a re-render ever removes it.
+Tests: with the injected comment, no #418 and the stage runs; snap suite and all 39 stops screenshotted at 1440×900, no console errors.

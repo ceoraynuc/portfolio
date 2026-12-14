@@ -38,9 +38,12 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
 };
 
-// Decides before first paint whether the scroll-driven "stage" mode runs.
-// Reduced motion (or no JS) gets the plain stacked layout.
-const boot = `(function(){try{var d=document.documentElement;if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion')}else{d.classList.add('calm')}}catch(e){}})();`;
+// Runs before React hydrates.
+// 1) Netlify's edge inserts an HTML comment ("This site is hosted on Netlify…") into <head>.
+//    React sees an unexpected node, throws hydration error #418 and re-renders the page, which
+//    wiped the "motion" class and left the plain stacked page. Remove comment nodes in <head> first.
+// 2) Decide whether the scroll-driven stage runs (reduced motion gets the stacked layout).
+const boot = `(function(){try{var h=document.head;if(h){for(var n=h.firstChild;n;){var x=n.nextSibling;if(n.nodeType===8||(n.nodeType===3&&!/\\S/.test(n.nodeValue)))h.removeChild(n);n=x}}}catch(e){}try{var d=document.documentElement;if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion')}else{d.classList.add('calm')}}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
