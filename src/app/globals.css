@@ -108,7 +108,7 @@ h1, h2, h3, p, figure, blockquote, dl, dd { margin: 0; }
 }
 .bar--dark { background: rgba(14, 14, 16, 0.6); color: #fff; border-color: rgba(255, 255, 255, 0.08); }
 .bar__brand { display: flex; align-items: center; gap: 10px; font-weight: 700; margin-right: auto; }
-.bar__mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: 0.02em; }
+.bar__mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--ink); color: #fff; font-size: 17px; font-weight: 800; letter-spacing: 0.02em; }
 .bar--dark .bar__mark { background: #fff; color: #000; }
 .bar__nav { display: flex; gap: 26px; font-size: 14px; font-weight: 500; }
 .bar__nav a { position: relative; padding: 6px 0; opacity: 0.75; transition: opacity 0.2s; }
@@ -168,7 +168,7 @@ html.motion #hello { z-index: 5; }
 .s-hello { background: transparent; color: #fff; }
 html:not(.motion) .s-hello { background: #000; min-height: 70svh; display: grid; place-items: center; }
 .hello__bg { position: absolute; inset: 0; background: #000; }
-.hello__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; filter: grayscale(1) brightness(0.42) contrast(1.15); transform: scale(1.08); }
+.hello__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) brightness(0.42) contrast(1.15); transform: scale(1.08); }
 .hello__bars { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 3.2svh; pointer-events: none; }
 .hello__bars i { flex: 1; background: #000; transform-origin: 50% 50%; }
 html:not(.motion) .hello__bars, html:not(.motion) .hello__bg, html:not(.motion) .hello__hint { display: none; }
@@ -193,6 +193,7 @@ html:not(.motion) .hello__w:not(:first-child) { display: none; }
 /* ---------- Person (hero, skills) ---------- */
 .person { position: absolute; z-index: 2; bottom: 0; left: 50%; translate: -50% 0; height: min(88svh, 120vw); aspect-ratio: 900 / 1125; pointer-events: none; }
 .person__svg, .person__photo { position: absolute; inset: 0; width: 100%; height: 100%; }
+.person { -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 99%); mask-image: linear-gradient(to bottom, #000 80%, transparent 99%); }
 .person__photo { object-fit: contain; object-position: 50% 100%; }
 .person__fill { fill: #000; }
 .person__line { fill: none; stroke: #000; stroke-width: 4; stroke-dasharray: 1; stroke-dashoffset: 0; stroke-linejoin: round; }

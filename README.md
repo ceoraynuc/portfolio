@@ -40,7 +40,7 @@ npx serve out      # preview the build
 | 9 | GitHub fan | Screenshot cards on a 3D ring that turns with scroll |
 | 10 | Game lab | The Great Cheese Escape (APK download) + the playable Orb Runner demo |
 | 11 | Stack | Dark two-column list with icons; hover shows a floating preview card |
-| 12 | Founder | Line-drawn RA monogram, Raynuc facts, CV |
+| 12 | Founder | Line-drawn R monogram, Raynuc facts, CV |
 | 13 | Journey | Work + study timeline |
 | 14 | Places | Karachi · Orangi · Nigeria list + light map that moves and draws the route |
 | 15 | Kind words | Testimonial excerpts, one at a time |
@@ -65,7 +65,7 @@ npx serve out      # preview the build
 ## Common edits
 
 - **Add a project:** add an entry to `projects` in `src/lib/data.ts` and a 16:10 image to `public/img/`. The cards, dots and timeline adjust automatically.
-- **Portrait:** `public/img/rayyan-cut-bw.webp` is a background-removed cut-out (rembg, `isnet-general-use`) of the old `images/about-photo.jpeg`; `src/lib/silhouette.json` is its traced outline used for the line-draw and silhouette.
+- **Portrait:** `public/img/rayyan-cut-bw.webp` is a background-removed cut-out (rembg, `isnet-general-use`) of Rayyan's passport-size photo (`media/video/meet-rayyan/p3.jpg` on the `claude/meet-rayyan-video` branch); the intro background is his standing photo (`p1.jpg`). `src/lib/silhouette.json` is its traced outline used for the line-draw and silhouette.
 - **CV:** `public/cv.pdf` is generated from `public/cv/cv.html` (print to PDF, A4).
 
 ## Accessibility and performance

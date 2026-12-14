@@ -79,12 +79,11 @@ function Arrow() {
 
 function Monogram() {
   return (
-    <svg className="mono" viewBox="0 0 300 300" role="img" aria-label="RA monogram">
+    <svg className="mono" viewBox="0 0 300 300" role="img" aria-label="R monogram">
       <circle className="mono__disc" cx="150" cy="150" r="138" />
       <path className="mono__ring" pathLength={1} d="M 60 214 A 105 105 0 1 1 232 96" />
       <path className="mono__ring mono__ring--2" pathLength={1} d="M 246 132 A 98 98 0 0 1 98 236" />
-      <path className="mono__glyph" pathLength={1} d="M 92 202 V 98 H 134 A 26 26 0 0 1 134 150 H 92 M 124 150 L 154 202" />
-      <path className="mono__glyph" pathLength={1} d="M 150 202 L 186 98 L 222 202 M 163 166 H 209" />
+      <path className="mono__glyph" pathLength={1} d="M 114 210 V 90 H 162 A 30 30 0 0 1 162 150 H 114 M 150 150 L 188 210" />
     </svg>
   );
 }
@@ -198,7 +197,7 @@ export default function Site() {
 
       <header className={`bar ${dark ? 'bar--dark' : ''} ${menu ? 'bar--open' : ''}`}>
         <a className="bar__brand" href="#home" onClick={go('home')} aria-label="Rayyan Ahmed, home">
-          <span className="bar__mark" aria-hidden="true">RA</span>
+          <span className="bar__mark" aria-hidden="true">R</span>
           <span className="bar__name">Rayyan</span>
         </a>
         <nav className="bar__nav" aria-label="Sections">

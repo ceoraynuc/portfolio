@@ -52,3 +52,9 @@ Built everything. Tests found:
 - No console errors. Remaining console warning: `THREE.Clock` deprecation, printed by @react-three/fiber itself.
 
 Not covered: real iOS Safari / Android Chrome devices (only emulated), and frame rate on real GPUs (headless uses software WebGL).
+
+## Loop 4 (14 Dec, Rayyan's request)
+
+- Hero photo replaced with Rayyan's passport-size photo (suit, white background) from the `claude/meet-rayyan-video` branch: background removed with rembg, black and white, outline re-traced for the line-draw and silhouette, bottom softly faded. The intro background is now his standing arms-crossed photo.
+- Logo changed from "RA" to "R" (top bar and founder monogram).
+- Checked at 1440×900 and 390×844: hero, skills silhouette, founder scene.
