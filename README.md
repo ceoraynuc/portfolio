@@ -81,3 +81,6 @@ npx serve out      # preview the build
 - No sound (removed at Rayyan's request, 14 Dec).
 
 The previous static site is in git history (commit `4ac81f0` on `main`).
+
+## Hosting
+Git import on Vercel, Netlify, Railway, Wasmer or Render: see [HOSTING.md](HOSTING.md).
