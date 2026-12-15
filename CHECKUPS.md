@@ -93,3 +93,19 @@ Running at the same time: final-day 1/2 (started 1:23 AM, already made `claude/p
 
 ### Still broken / for the 2:28 PM run
 - TDS full stack, games 7–10, Raynuc media video + PROGRESS.md, Kharcha Kro (needs the bundle). Check the APK build on 73e5343 (the previous failure was a Maven 429, not code).
+
+## Check-up 5/5 — Tue Dec 15 (started 1:44 PM PKT, finished ~9:10 PM PKT after the usage limit)
+
+| Repo | State | Missing |
+|---|---|---|
+| uzmiya-3d, tcf-web | ✅ | Pages now on; live, 0 console errors at 1440x900 + 390x844. Now host-anywhere (root base path; Pages keeps its sub-path). |
+| portfolio | ✅ / ⚠️ | main live has React #418 on Netlify; PR #3 (fix + hosting) clean → merge it. |
+| android_games_phase | 🚧 | Movement/physics pass on games 5 + 6 pushed (sim ok, headless ok:true; Build APKs green). Games 1 + 3 from the nightly run. Games 7–10 not built. |
+| raynuclearning + backendatraynuc | 🚧 | App merged to main by another session; backend on Wasmer needs DB + secrets (docs/DEPLOY.md). |
+| frontendatmkv + backendatmkv | ✅ code | Vercel-ready PRs #11 / #9 (+ HOSTING.md) to merge; secrets to rotate. |
+| tds | ❌ | Full-stack run failed (usage limit). Static prototype live on Vercel; hosting PR #1. |
+| kharchakro | ❌ | Still empty; needs Rayyan's bundle. |
+
+### Fixed this run
+- Hosting by git import (Rayyan, 15 Dec evening): uzmiya-3d + tcf-web (main), portfolio PR #3, MKV PRs #9/#11, tds PR #1, backendatraynuc (main): `npm start`/container on `$PORT`, Staticfile, vercel.json/netlify.toml, HOSTING.md per repo.
+- Games 5 + 6 movement: weight, turn limits, no running on the spot, sea depth limit (6), boots never cross (5).
