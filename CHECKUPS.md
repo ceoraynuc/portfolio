@@ -73,24 +73,23 @@ Running at the same time: final-day 1/2 (started 1:23 AM, already made `claude/p
 - Check the movement/physics fix landed in every game (1:21 AM run) and that its CI is green.
 - Pages switch-on for uzmiya-3d + tcf-web, Kharcha Kro push: need Rayyan.
 
-## Check-up 4/5 — Tue Dec 15, 6:19 AM PKT (work finished ~2:25 PM)
+## Check-up 4/5 — Tue Dec 15, 6:19 AM PKT (work finished ~2:30 PM)
 
-**The usage limit stopped almost everything overnight:** the 1:21 AM game run (movement fix), the 2:00 AM Raynuc redesign (only the backend planner/habits API landed), the 7:00 AM TDS run (no `claude/full-stack` branch exists) and the 11:19 AM check-up (no log). This check-up's helpers were also cut off at ~7:30 AM; their unpushed work was saved to `android_games_phase` branch `claude/movement-wip` and tested after the limit reset.
+**The usage limit stopped most overnight runs** (and this check-up's helpers at ~7:30 AM). After the 11:20 AM reset, the **1:21 AM nightly game run resumed** and pushed its movement pass itself. The 7:00 AM TDS run left nothing (no `claude/full-stack` branch); the 11:19 AM check-up left no log.
 
 | Repo | State | Missing |
 |---|---|---|
-| android_games_phase | 🚧 | **Fixed:** movement/physics in games 1, 3, 5, 6 on main. Game 6 still 🚧 (palm camera, diversity row). Games 7–10 not built. Diversity audit not done. |
-| raynuclearning + backendatraynuc | 🚧→✅ mostly | **Fixed:** Khan-style redesign, new 6-item nav, onboarding, Today, day planner + habits (demo + API client), landing with real screens on `claude/platform`. Backend planner API on main (CI green). Media video/PROGRESS not refreshed. |
-| portfolio | ✅ / ⚠️ | PR #1 + #2 merged by Rayyan. PR #3 (scroll animations fix for the live site) and #4 (this log) open — merge #3. |
-| tcf-web | ✅ | Pages now on: ceoraynuc.github.io/tcf-web loads (200). |
-| uzmiya-3d | ✅ | Pages now on: ceoraynuc.github.io/uzmiya-3d loads (200). |
-| frontendatmkv + backendatmkv | ✅ | CI green; only dependabot PRs open (typescript-7 bump fails CI: don't merge it). |
-| kharchakro | ❌ | Still "Initial commit"; code only in Rayyan's `kharchakro.bundle`. |
-| tds | ❌ | 7:00 AM full-stack run never produced anything (usage limit). |
+| android_games_phase | 🚧 | Movement/physics pass for all games + Game 6 marked done were pushed by the resumed nightly run (12209b9..b6d500e). Games 7–10 not built. |
+| raynuclearning + backendatraynuc | ✅ mostly | Khan-style redesign, 6-item nav, onboarding, Today, day planner + habits on `claude/platform`; Vercel preview green. Backend planner API on main, CI green. Not refreshed: media video, PROGRESS.md. |
+| portfolio | ✅ / ⚠️ | PRs #1 + #2 merged. PR #3 (fixes missing scroll animations on the live site) open: merge it. |
+| tcf-web, uzmiya-3d | ✅ | Pages switched on; both live sites load. |
+| frontendatmkv + backendatmkv | ✅ | CI green; only dependabot PRs (don't merge the typescript-7 bump: CI fails). |
+| kharchakro | ❌ | Still empty; code only in Rayyan's `kharchakro.bundle`. |
+| tds | ❌ | Full-stack task never ran. |
 
 ### Fixed this run
-- Games 1, 3, 5, 6: movement/physics (walk ≠ run, no foot sliding, legs never cross, solid colliders, wading in the sea). All build, sims pass, headless ok:true locally; CI pending at time of writing.
-- Raynuc frontend: restyle committed and pushed; landing page screenshots were missing (400 errors), now real captures. tsc/lint/build pass, 0 console errors at 1440x900 and 390x844.
+- Raynuc frontend: saved and pushed the cut-off helper's restyle (bright Khan-style UI kit); landing page had 3 missing screenshots (400 errors), now real captures. tsc/lint/build pass; 0 console errors, no overflow at 1440x900 and 390x844; Vercel preview success.
+- Mistake, undone: this check-up pushed an older copy of the game movement work (8b3ee1e) over the nightly run's newer one; reverted in 73e5343, so main equals the nightly run's b6d500e.
 
 ### Still broken / for the 2:28 PM run
-- TDS full stack (whole task), Game 6 finish, games 7–10, diversity audit, Raynuc media video + PROGRESS.md, Kharcha Kro (needs Rayyan's bundle).
+- TDS full stack, games 7–10, Raynuc media video + PROGRESS.md, Kharcha Kro (needs the bundle). Check the APK build on 73e5343 (the previous failure was a Maven 429, not code).
