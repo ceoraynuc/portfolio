@@ -72,3 +72,25 @@ Running at the same time: final-day 1/2 (started 1:23 AM, already made `claude/p
 ### Still broken / for next check-up
 - Check the movement/physics fix landed in every game (1:21 AM run) and that its CI is green.
 - Pages switch-on for uzmiya-3d + tcf-web, Kharcha Kro push: need Rayyan.
+
+## Check-up 4/5 — Tue Dec 15, 6:19 AM PKT (work finished ~2:25 PM)
+
+**The usage limit stopped almost everything overnight:** the 1:21 AM game run (movement fix), the 2:00 AM Raynuc redesign (only the backend planner/habits API landed), the 7:00 AM TDS run (no `claude/full-stack` branch exists) and the 11:19 AM check-up (no log). This check-up's helpers were also cut off at ~7:30 AM; their unpushed work was saved to `android_games_phase` branch `claude/movement-wip` and tested after the limit reset.
+
+| Repo | State | Missing |
+|---|---|---|
+| android_games_phase | 🚧 | **Fixed:** movement/physics in games 1, 3, 5, 6 on main. Game 6 still 🚧 (palm camera, diversity row). Games 7–10 not built. Diversity audit not done. |
+| raynuclearning + backendatraynuc | 🚧→✅ mostly | **Fixed:** Khan-style redesign, new 6-item nav, onboarding, Today, day planner + habits (demo + API client), landing with real screens on `claude/platform`. Backend planner API on main (CI green). Media video/PROGRESS not refreshed. |
+| portfolio | ✅ / ⚠️ | PR #1 + #2 merged by Rayyan. PR #3 (scroll animations fix for the live site) and #4 (this log) open — merge #3. |
+| tcf-web | ✅ | Pages now on: ceoraynuc.github.io/tcf-web loads (200). |
+| uzmiya-3d | ✅ | Pages now on: ceoraynuc.github.io/uzmiya-3d loads (200). |
+| frontendatmkv + backendatmkv | ✅ | CI green; only dependabot PRs open (typescript-7 bump fails CI: don't merge it). |
+| kharchakro | ❌ | Still "Initial commit"; code only in Rayyan's `kharchakro.bundle`. |
+| tds | ❌ | 7:00 AM full-stack run never produced anything (usage limit). |
+
+### Fixed this run
+- Games 1, 3, 5, 6: movement/physics (walk ≠ run, no foot sliding, legs never cross, solid colliders, wading in the sea). All build, sims pass, headless ok:true locally; CI pending at time of writing.
+- Raynuc frontend: restyle committed and pushed; landing page screenshots were missing (400 errors), now real captures. tsc/lint/build pass, 0 console errors at 1440x900 and 390x844.
+
+### Still broken / for the 2:28 PM run
+- TDS full stack (whole task), Game 6 finish, games 7–10, diversity audit, Raynuc media video + PROGRESS.md, Kharcha Kro (needs Rayyan's bundle).
