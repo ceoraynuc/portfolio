@@ -151,6 +151,12 @@ export default function Site() {
   useEffect(() => {
     let cleanup: (() => void) | undefined;
     let alive = true;
+    // Safety net: if React ever had to re-render the document (hydration recovery),
+    // the class set by the boot script is gone. Restore it before the stage starts.
+    const html = document.documentElement;
+    if (!html.classList.contains('motion') && !html.classList.contains('calm')) {
+      html.classList.add(window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'calm' : 'motion');
+    }
     import('./motion').then((m) => {
       if (!alive) return;
       const api = m.initMotion();
